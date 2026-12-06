@@ -195,7 +195,7 @@ function footer(lang, t) {
       <ul class="footer-langs">${LANGS.map((l) => `<li><a href="${href(l, 'home')}" hreflang="${l}" lang="${l}" data-set-lang="${l}">${T[l].short}</a></li>`).join('')}</ul></div>
   </div>
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
-  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} Camelot · ${t.footer.rights}</p><p>${t.footer.madeBy}</p></div>
+  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} Camelot · ${t.footer.rights}</p><p>${t.footer.madeBy.replace(/\.$/, '')} · <a href="https://fastlabstudio.com/${lang}" target="_blank" rel="noopener">FastLab</a></p></div>
 </footer>`;
 }
 

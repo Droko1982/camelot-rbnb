@@ -195,7 +195,7 @@ function footer(lang, t) {
       <ul class="footer-langs">${LANGS.map((l) => `<li><a href="${href(l, 'home')}" hreflang="${l}" lang="${l}" data-set-lang="${l}">${T[l].short}</a></li>`).join('')}</ul></div>
   </div>
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
-  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} Camelot · ${t.footer.rights}</p><p>${t.footer.madeBy.replace(/\.$/, '')} · <a href="https://fastlabstudio.com/${lang}" target="_blank" rel="noopener">FastLab</a></p></div>
+  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} Camelot · ${t.footer.rights}</p><p>${t.footer.madeBy.replace(/\.$/, '')} · <a class="fl-credit" href="https://fastlabstudio.com/${lang}" target="_blank" rel="noopener" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p></div>
 </footer>`;
 }
 

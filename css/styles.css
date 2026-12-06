@@ -623,4 +623,6 @@ a.fl-credit .fl-arrow{transition:transform .18s ease}
 a.fl-credit:hover,a.fl-credit:focus-visible{transform:translateY(-1px);filter:brightness(1.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 4px 16px rgba(124,58,237,.5)}
 a.fl-credit:hover .fl-arrow,a.fl-credit:focus-visible .fl-arrow{transform:translate(2px,-2px)}
 a.fl-credit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+fl-credit-group{white-space:nowrap}
+footer:has(a.fl-credit){padding-bottom:170px}
 @media (prefers-reduced-motion:reduce){a.fl-credit,a.fl-credit .fl-arrow{transition:none}a.fl-credit:hover,a.fl-credit:focus-visible{transform:none}}

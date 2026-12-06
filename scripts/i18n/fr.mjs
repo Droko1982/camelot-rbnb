@@ -292,7 +292,7 @@ export default {
     rntPending: 'RNT en cours d’obtention',
     escnna: 'Camelot rejette l’exploitation et les abus sexuels envers les enfants et les adolescents. Loi 679 de 2001 et loi 1336 de 2009.',
     rights: 'Tous droits réservés.',
-    madeBy: 'Conçu et développé par le Dr Mauricio Rodríguez Herrera.',
+    madeBy: 'Site réalisé par',
     links: { privacy: 'Confidentialité', terms: 'Conditions d’hébergement', cancel: 'Annulation', rules: 'Règlement intérieur', escnna: 'Prévention ESCNNA', a11y: 'Accessibilité', credits: 'Crédits photos' },
   },
 

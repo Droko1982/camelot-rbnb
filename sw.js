@@ -1,6 +1,6 @@
-// Service worker de Camelot (generado por scripts/build.mjs). Versión b2153d57e3
-const CACHE = 'camelot-b2153d57e3';
-const CORE = ["/camelot-rbnb/","/camelot-rbnb/css/styles.css?v=1bb9400e","/camelot-rbnb/js/app.js?v=d0a53b84","/camelot-rbnb/js/theme.js?v=333404e2","/camelot-rbnb/assets/fonts/cormorant-latin.woff2","/camelot-rbnb/assets/fonts/manrope-latin.woff2","/camelot-rbnb/assets/icons/favicon.svg","/camelot-rbnb/404.html"];
+// Service worker de Camelot (generado por scripts/build.mjs). Versión b2787f7067
+const CACHE = 'camelot-b2787f7067';
+const CORE = ["/camelot-rbnb/","/camelot-rbnb/css/styles.css?v=8bc805c7","/camelot-rbnb/js/app.js?v=d0a53b84","/camelot-rbnb/js/theme.js?v=333404e2","/camelot-rbnb/assets/fonts/cormorant-latin.woff2","/camelot-rbnb/assets/fonts/manrope-latin.woff2","/camelot-rbnb/assets/icons/favicon.svg","/camelot-rbnb/404.html"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

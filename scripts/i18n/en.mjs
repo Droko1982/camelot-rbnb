@@ -292,7 +292,7 @@ export default {
     rntPending: 'RNT registration in progress',
     escnna: 'Camelot rejects the sexual exploitation and abuse of children and adolescents. Law 679 of 2001 and Law 1336 of 2009.',
     rights: 'All rights reserved.',
-    madeBy: 'Conceived and developed by Dr. Mauricio Rodríguez Herrera.',
+    madeBy: 'Website by',
     links: { privacy: 'Privacy', terms: 'Lodging terms', cancel: 'Cancellation', rules: 'House rules', escnna: 'Child protection (ESCNNA)', a11y: 'Accessibility', credits: 'Image credits' },
   },
 

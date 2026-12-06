@@ -292,7 +292,7 @@ export default {
     rntPending: 'RNT em tramitação',
     escnna: 'O Camelot repudia a exploração e o abuso sexual de crianças e adolescentes. Lei 679 de 2001 e Lei 1336 de 2009.',
     rights: 'Todos os direitos reservados.',
-    madeBy: 'Concebido e desenvolvido pelo Dr. Mauricio Rodríguez Herrera.',
+    madeBy: 'Site feito por',
     links: { privacy: 'Privacidade', terms: 'Termos de hospedagem', cancel: 'Cancelamento', rules: 'Regras da casa', escnna: 'Prevenção da ESCNNA', a11y: 'Acessibilidade', credits: 'Créditos das imagens' },
   },
 

@@ -292,7 +292,7 @@ export default {
     rntPending: 'RNT in Bearbeitung',
     escnna: 'Camelot lehnt die sexuelle Ausbeutung und den sexuellen Missbrauch von Kindern und Jugendlichen entschieden ab. Gesetz 679 von 2001 und Gesetz 1336 von 2009.',
     rights: 'Alle Rechte vorbehalten.',
-    madeBy: 'Konzipiert und entwickelt von Dr. Mauricio Rodríguez Herrera.',
+    madeBy: 'Website von',
     links: { privacy: 'Datenschutz', terms: 'Beherbergungsbedingungen', cancel: 'Stornierung', rules: 'Hausordnung', escnna: 'ESCNNA-Prävention', a11y: 'Barrierefreiheit', credits: 'Bildnachweise' },
   },
 

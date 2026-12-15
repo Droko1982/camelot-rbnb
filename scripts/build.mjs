@@ -1,4 +1,4 @@
-// Generador estático de Camelot: una página real por idioma (mejor SEO internacional).
+// Generador estático de Camelot City: una página real por idioma (mejor SEO internacional).
 // Uso: node scripts/build.mjs   → escribe index.html, en/, fr/, de/, pt/, sitemap.xml, etc.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,6 +36,9 @@ const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).re
 const hash = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 const V = { css: hash('css/styles.css'), js: hash('js/app.js'), theme: hash('js/theme.js') };
 const money = (lang, n) => new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+// Logotipo: «Camelot» y la última palabra del nombre en oro («City»).
+const NAME = SITE.name;
+const wordmark = () => { const w = NAME.split(' '); return w.length > 1 ? `${xml(w.slice(0, -1).join(' '))} <span class="brand-accent">${xml(w.at(-1))}</span>` : xml(NAME); };
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
 function img(name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
@@ -144,9 +147,9 @@ function header(lang, page, t) {
   return `<a class="skip-link" href="#main">${t.nav.skip}</a>
 <header class="site-header${page === 'home' ? ' is-over-hero' : ''}" data-header>
   <div class="container header-inner">
-    <a class="brand" href="${href(lang, 'home')}" aria-label="Camelot — ${attr(t.nav.home)}">
+    <a class="brand" href="${href(lang, 'home')}" aria-label="${attr(NAME)} — ${attr(t.nav.home)}">
       ${castleSvg('crest')}
-      <span class="brand-text"><span class="brand-name">Camelot</span><span class="brand-sub">Armenia · Quindío</span></span>
+      <span class="brand-text"><span class="brand-name">${wordmark()}</span><span class="brand-sub">Armenia · Quindío</span></span>
     </a>
     <nav class="main-nav" aria-label="${attr(t.nav.menu)}"><ul>${li(desk)}</ul></nav>
     <div class="header-actions">
@@ -180,7 +183,7 @@ function footer(lang, t) {
   return `<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="brand brand-footer" href="${href(lang, 'home')}">${castleSvg('crest')}<span class="brand-text"><span class="brand-name">Camelot</span><span class="brand-sub">Armenia · Quindío</span></span></a>
+      <a class="brand brand-footer" href="${href(lang, 'home')}">${castleSvg('crest')}<span class="brand-text"><span class="brand-name">${wordmark()}</span><span class="brand-sub">Armenia · Quindío</span></span></a>
       <p>${t.footer.tagline}</p>
       <p class="rnt">${SITE.legal.rnt ? `${t.footer.rnt} ${xml(SITE.legal.rnt)}` : t.footer.rntPending}</p>
     </div>
@@ -195,7 +198,7 @@ function footer(lang, t) {
       <ul class="footer-langs">${LANGS.map((l) => `<li><a href="${href(l, 'home')}" hreflang="${l}" lang="${l}" data-set-lang="${l}">${T[l].short}</a></li>`).join('')}</ul></div>
   </div>
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
-  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} Camelot · ${t.footer.rights}</p><p><fl-credit-group>${t.footer.madeBy.replace(/\.$/, '')}&nbsp;<a class="fl-credit" href="https://fastlabstudio.com/${lang}" target="_blank" rel="noopener" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></fl-credit-group></p></div>
+  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} ${xml(NAME)} · ${t.footer.rights} · <fl-credit-group>${t.footer.madeBy.replace(/\.$/, '')}&nbsp;<a class="fl-credit" href="https://fastlabstudio.com/${lang}" target="_blank" rel="noopener" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></fl-credit-group></p></div>
 </footer>`;
 }
 
@@ -224,7 +227,7 @@ function clientData(lang, page, t) {
   const gallery = ['room-escudero', 'room-caballero', 'room-hermandad', 'room-mesa', 'room-detalle', 'room-suite'];
   const galleryAlt = [...SITE.rooms.map((r) => t.rooms.items[r.id].alt), t.rooms.items.caballero.alt, t.rooms.items.mesa.alt];
   const data = {
-    lang, locale: LOCALE[lang], page, base: BASE,
+    name: NAME, lang, locale: LOCALE[lang], page, base: BASE,
     urls: { home: href(lang, 'home'), long: href(lang, 'long'), guide: href(lang, 'guide'), legal: href(lang, 'legal') },
     sw: `${BASE}sw.js`,
     cfg: {
@@ -282,7 +285,7 @@ function lodgingLd(lang, t) {
   const sameAs = [c.airbnbUrl, c.bookingUrl, c.instagram, c.facebook].filter(Boolean);
   const o = {
     '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id': `${ORIGIN}${BASE}#lodging`,
-    name: 'Camelot', alternateName: strip(t.seo.siteName), description: strip(t.seo.home.description),
+    name: NAME, alternateName: strip(t.seo.siteName), description: strip(t.seo.home.description),
     url: abs(lang, 'home'), image: [ORIGIN + full('hero-armenia'), ORIGIN + full('room-caballero')],
     logo: ORIGIN + asset('icons/icon-512.png'),
     address: { '@type': 'PostalAddress', ...(SITE.address.street ? { streetAddress: SITE.address.street } : {}), addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO', ...(SITE.address.postalCode ? { postalCode: SITE.address.postalCode } : {}) },
@@ -360,6 +363,7 @@ function homeBody(lang, t) {
       </article>`;
       }).join('')}
     </div>
+    <p class="swipe-hint" aria-hidden="true">${icon('arrow')}${t.nav.swipe}</p>
   </div>
 </section>
 
@@ -386,6 +390,7 @@ function homeBody(lang, t) {
       </article>`;
       }).join('')}
     </div>
+    <p class="swipe-hint" aria-hidden="true">${icon('arrow')}${t.nav.swipe}</p>
   </div>
 </section>
 
@@ -691,7 +696,7 @@ let count = 0;
 for (const lang of LANGS) {
   const t = deepFill(T[lang], vars(lang));
   const heroPre = `<link rel="preload" as="image" href="${asset('img/hero-armenia-1280.webp')}" imagesrcset="${CREDITS['hero-armenia'].widths.map((w) => `${asset(`img/hero-armenia-${w}.webp`)} ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">\n`;
-  const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Camelot', url: abs(lang, 'home'), inLanguage: lang, publisher: { '@id': `${ORIGIN}${BASE}#lodging` } };
+  const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, url: abs(lang, 'home'), inLanguage: lang, publisher: { '@id': `${ORIGIN}${BASE}#lodging` } };
 
   write(rel(lang, 'home') + 'index.html', page(lang, 'home', t, { title: t.seo.home.title, description: t.seo.home.description, preload: heroPre }, homeBody(lang, t), [site, lodgingLd(lang, t), faqLd(t.faq.items)]));
   write(rel(lang, 'long') + 'index.html', page(lang, 'long', t, { title: t.seo.long.title, description: t.seo.long.description }, longBody(lang, t), [breadcrumbLd(lang, t, 'long', t.nav.long), faqLd(t.long.faq)]));
@@ -722,12 +727,12 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}${BASE}sitemap
 
 const es = T[SITE.defaultLang];
 const en = T.en || es;
-write('llms.txt', `# Camelot — Armenia, Quindío, Colombia\n\n> ${strip(fill(es.seo.home.description, vars(SITE.defaultLang)))}\n\n> ${strip(fill(en.seo.home.description, vars(T.en ? 'en' : SITE.defaultLang)))}\n\n## Pages\n${PAGES.flatMap((p) => LANGS.map((l) => `- [${strip(T[l].seo[p].title)}](${abs(l, p)})`)).join('\n')}\n\n## Facts\n- Type: private hotel-style rooms with private bathroom (short, medium and long stays)\n- Location: city centre of Armenia, Quindío, Colombia (Coffee Cultural Landscape, UNESCO)\n- Check-in ${SITE.checkin} · Check-out ${SITE.checkout}\n- Rooms: ${SITE.totalRooms}\n- Medium stays (${SITE.tiers.mediumFrom}+ nights): ${Math.round(SITE.tiers.mediumDiscount * 100)}% off · Long stays (${SITE.tiers.longFrom}+ nights): monthly rate, utilities and Wi-Fi included\n- Languages on site: ${LANGS.join(', ')}\n`);
+write('llms.txt', `# ${NAME} — Armenia, Quindío, Colombia\n\n> ${strip(fill(es.seo.home.description, vars(SITE.defaultLang)))}\n\n> ${strip(fill(en.seo.home.description, vars(T.en ? 'en' : SITE.defaultLang)))}\n\n## Pages\n${PAGES.flatMap((p) => LANGS.map((l) => `- [${strip(T[l].seo[p].title)}](${abs(l, p)})`)).join('\n')}\n\n## Facts\n- Type: private hotel-style rooms with private bathroom (short, medium and long stays)\n- Location: city centre of Armenia, Quindío, Colombia (Coffee Cultural Landscape, UNESCO)\n- Check-in ${SITE.checkin} · Check-out ${SITE.checkout}\n- Rooms: ${SITE.totalRooms}\n- Medium stays (${SITE.tiers.mediumFrom}+ nights): ${Math.round(SITE.tiers.mediumDiscount * 100)}% off · Long stays (${SITE.tiers.longFrom}+ nights): monthly rate, utilities and Wi-Fi included\n- Languages on site: ${LANGS.join(', ')}\n`);
 
 write('humans.txt', `/* TEAM */\nConcepto y desarrollo: ${SITE.author}\nUbicación: Armenia, Quindío, Colombia\n\n/* SITE */\nÚltima actualización: ${TODAY}\nIdiomas: ${LANGS.join(', ')}\nEstándares: HTML5, CSS3, JavaScript sin dependencias\n`);
 
 write('manifest.webmanifest', JSON.stringify({
-  name: 'Camelot · Armenia, Quindío', short_name: 'Camelot', description: strip(fill(es.seo.home.description, vars(SITE.defaultLang))),
+  name: `${NAME} · Armenia, Quindío`, short_name: NAME, description: strip(fill(es.seo.home.description, vars(SITE.defaultLang))),
   lang: SITE.defaultLang, start_url: BASE, scope: BASE, display: 'standalone', background_color: '#0E1424', theme_color: '#0E1424',
   icons: [
     { src: `${BASE}assets/icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
@@ -741,7 +746,7 @@ write('assets/icons/favicon.svg', castleStandalone() + '\n');
 write('.nojekyll', '');
 
 const VERSION = crypto.createHash('sha1').update(V.css + V.js + V.theme + TODAY + count).digest('hex').slice(0, 10);
-write('sw.js', `// Service worker de Camelot (generado por scripts/build.mjs). Versión ${VERSION}
+write('sw.js', `// Service worker de ${NAME} (generado por scripts/build.mjs). Versión ${VERSION}
 const CACHE = 'camelot-${VERSION}';
 const CORE = ${JSON.stringify([BASE, `${BASE}css/styles.css?v=${V.css}`, `${BASE}js/app.js?v=${V.js}`, `${BASE}js/theme.js?v=${V.theme}`, `${BASE}assets/fonts/cormorant-latin.woff2`, `${BASE}assets/fonts/manrope-latin.woff2`, `${BASE}assets/icons/favicon.svg`, `${BASE}404.html`])};
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });

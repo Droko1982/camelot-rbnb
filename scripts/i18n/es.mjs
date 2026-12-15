@@ -11,24 +11,24 @@ export default {
   slugs: { guide: 'guia-armenia-quindio', long: 'estadias-largas', legal: 'politicas' },
 
   seo: {
-    siteName: 'Camelot · Hospedaje en Armenia, Quindío',
+    siteName: 'Camelot City · Hospedaje en Armenia, Quindío',
     home: {
-      title: 'Camelot | Hospedaje en Armenia, Quindío por noches o meses',
+      title: 'Camelot City | Hospedaje en Armenia, Quindío por noches o meses',
       description: 'Habitaciones privadas con baño propio y Wi-Fi en el centro de Armenia, Quindío. Estadías cortas, medianas y largas por noche, semana o mes. Reserva directa.',
     },
     guide: {
-      title: 'Qué hacer en Armenia y el Quindío: guía local | Camelot',
+      title: 'Qué hacer en Armenia y el Quindío: guía local | Camelot City',
       description: 'Guía local de Armenia y el Quindío: Valle de Cocora, Salento, Filandia, Parque del Café, PANACA y más, con tiempos desde el centro de Armenia.',
     },
     long: {
-      title: 'Habitaciones amobladas por meses en Armenia, Quindío | Camelot',
+      title: 'Habitaciones amobladas por meses en Armenia, Quindío | Camelot City',
       description: 'Habitación privada amoblada por meses en el centro de Armenia: servicios y Wi-Fi incluidos, sin fiador ni codeudor. Ideal para trabajo, salud o estudio.',
     },
     legal: {
-      title: 'Políticas, privacidad y normas de la casa | Camelot Armenia',
-      description: 'Política de privacidad (Ley 1581 de 2012), términos de hospedaje, cancelación, normas de la casa y prevención de la ESCNNA de Camelot, Armenia, Quindío.',
+      title: 'Políticas, privacidad y normas de la casa | Camelot City',
+      description: 'Política de privacidad (Ley 1581 de 2012), términos de hospedaje, cancelación, normas de la casa y prevención de la ESCNNA de Camelot City, Armenia, Quindío.',
     },
-    notFound: { title: 'Página no encontrada | Camelot', description: 'Esta página no existe. Vuelve al inicio de Camelot, hospedaje en Armenia.' },
+    notFound: { title: 'Página no encontrada | Camelot City', description: 'Esta página no existe. Vuelve al inicio de Camelot City, hospedaje en Armenia.' },
     keywords: 'hospedaje Armenia Quindío, hotel centro Armenia, habitaciones por noche Armenia, habitaciones amobladas por meses Armenia, estadías largas Armenia, alojamiento Eje Cafetero, dónde dormir en Armenia Colombia',
   },
 
@@ -51,10 +51,11 @@ export default {
     themeLabel: 'Cambiar entre modo claro y oscuro',
     backTop: 'Volver arriba',
     breadcrumbHome: 'Inicio',
+    swipe: 'Desliza para ver más',
   },
 
   hero: {
-    eyebrow: 'Hospedaje en el centro de Armenia · Quindío, Colombia',
+    eyebrow: 'Camelot City · Hospedaje en el centro de Armenia, Quindío',
     title: 'Tu castillo en el <em>corazón del Eje Cafetero</em>',
     lead: 'Habitaciones privadas tipo hotel para quedarte una noche, una temporada o varios meses. A pocas cuadras de la Plaza de Bolívar y con todo el Quindío a tu alcance.',
     ctaPrimary: 'Calcular mi estadía',
@@ -65,7 +66,7 @@ export default {
       'Palmas de cera en el Valle de Cocora, Salento, Quindío',
       'Fachadas de colores en Filandia, Quindío',
     ],
-    scroll: 'Descubre Camelot',
+    scroll: 'Descubre Camelot City',
   },
 
   stays: {
@@ -130,7 +131,7 @@ export default {
     lead: 'Tomamos lo mejor de la leyenda artúrica y lo convertimos en hospitalidad cafetera.',
     items: [
       { key: 'excalibur', name: 'Excalibur', title: 'Llegar es fácil', desc: 'Sin espadas en la piedra: antes de tu llegada te enviamos por WhatsApp la ubicación, el horario y las instrucciones paso a paso.' },
-      { key: 'grial', name: 'El Grial', title: 'Café de origen', desc: 'El verdadero grial del Quindío se sirve en taza. Te contamos dónde tomar el mejor café de especialidad cerca de Camelot.' },
+      { key: 'grial', name: 'El Grial', title: 'Café de origen', desc: 'El verdadero grial del Quindío se sirve en taza. Te contamos dónde tomar el mejor café de especialidad cerca de Camelot City.' },
       { key: 'mesa', name: 'Mesa Redonda', title: 'Trato de igual a igual', desc: 'Tarifas claras, sin letra pequeña ni cobros sorpresa. Lo que cotizamos es lo que pagas.' },
       { key: 'avalon', name: 'Avalon', title: 'Descanso de verdad', desc: 'Ropa de cama limpia, silencio nocturno y, si lo pides, una habitación interior lejos del ruido de la calle.' },
       { key: 'merlin', name: 'Merlín', title: 'Un conserje que sabe', desc: 'Merlín, nuestro asistente, responde al instante en cinco idiomas, y detrás hay un anfitrión real que conoce cada rincón del Quindío.' },
@@ -185,7 +186,7 @@ export default {
     invalid: 'Elige una fecha de salida posterior a la llegada.',
     capacity: 'Capacidad máxima de esta habitación: {n}. Te sugerimos la habitación {room} o dos habitaciones.',
     pickDates: 'Elige tus fechas para ver la tarifa.',
-    waIntro: 'Hola, Camelot. Quiero consultar disponibilidad:',
+    waIntro: 'Hola, Camelot City. Quiero consultar disponibilidad:',
     waLines: ['Llegada: {in}', 'Salida: {out} ({nights})', 'Huéspedes: {guests}', 'Habitación: {room}', 'Estadía: {tier}', 'Total estimado en la web: {total}'],
   },
 
@@ -200,7 +201,7 @@ export default {
   location: {
     eyebrow: 'Ubicación',
     title: 'En el centro, <em>a pocas cuadras de todo</em>',
-    lead: 'Camelot está en el centro de Armenia, la zona comercial y bancaria de la ciudad, a pocas cuadras de la Plaza de Bolívar. Desde aquí salen los buses y taxis hacia todo el Quindío.',
+    lead: 'Camelot City está en el centro de Armenia, la zona comercial y bancaria de la ciudad, a pocas cuadras de la Plaza de Bolívar. Desde aquí salen los buses y taxis hacia todo el Quindío.',
     items: [
       { label: 'Plaza de Bolívar y Catedral', value: '≈ 8 min a pie' },
       { label: 'Calle Real (Carrera 14 peatonal)', value: '≈ 5 min a pie' },
@@ -242,7 +243,7 @@ export default {
     eyebrow: 'Preguntas frecuentes',
     title: 'Lo que más <em>nos preguntan</em>',
     items: [
-      { q: '¿Dónde queda Camelot?', a: 'En el centro de Armenia, Quindío, a pocas cuadras de la Plaza de Bolívar, la Calle Real y la zona bancaria. Te enviamos la ubicación exacta y las indicaciones al confirmar la reserva.' },
+      { q: '¿Dónde queda Camelot City?', a: 'En el centro de Armenia, Quindío, a pocas cuadras de la Plaza de Bolívar, la Calle Real y la zona bancaria. Te enviamos la ubicación exacta y las indicaciones al confirmar la reserva.' },
       { q: '¿Qué diferencia hay entre estadía corta, mediana y larga?', a: 'Es la misma habitación con distinta tarifa: la corta (1 a 6 noches) se cobra por noche; la mediana (7 a 29 noches) tiene {mediumPct} % de descuento; la larga (30 noches o más) tiene tarifa mensual con servicios incluidos y un acuerdo por escrito.' },
       { q: '¿A qué hora es la llegada y la salida?', a: 'La llegada es desde las {checkin} y la salida hasta las {checkout}. Si llegas antes o sales más tarde, escríbenos: lo acomodamos según disponibilidad.' },
       { q: '¿Las habitaciones tienen baño privado?', a: 'Sí. Todas las habitaciones son privadas, con baño propio, ropa de cama, toallas y Wi-Fi.' },
@@ -290,14 +291,14 @@ export default {
     contactTitle: 'Contacto',
     rnt: 'RNT',
     rntPending: 'RNT en trámite',
-    escnna: 'Camelot rechaza la explotación y el abuso sexual de niñas, niños y adolescentes. Ley 679 de 2001 y Ley 1336 de 2009.',
+    escnna: 'Camelot City rechaza la explotación y el abuso sexual de niñas, niños y adolescentes. Ley 679 de 2001 y Ley 1336 de 2009.',
     rights: 'Todos los derechos reservados.',
     madeBy: 'Sitio hecho por',
     links: { privacy: 'Privacidad', terms: 'Términos de hospedaje', cancel: 'Cancelación', rules: 'Normas de la casa', escnna: 'Prevención ESCNNA', a11y: 'Accesibilidad', credits: 'Créditos de imágenes' },
   },
 
   places: {
-    plaza: { name: 'Plaza de Bolívar y Catedral', desc: 'El corazón de Armenia: la catedral de forma triangular, el Monumento al Esfuerzo y la vida del centro, a pocas cuadras de Camelot.', tip: 'Recórrela al atardecer y sigue por la Calle Real (Carrera 14) hasta el Parque Sucre.' },
+    plaza: { name: 'Plaza de Bolívar y Catedral', desc: 'El corazón de Armenia: la catedral de forma triangular, el Monumento al Esfuerzo y la vida del centro, a pocas cuadras de Camelot City.', tip: 'Recórrela al atardecer y sigue por la Calle Real (Carrera 14) hasta el Parque Sucre.' },
     parquevida: { name: 'Parque de la Vida', desc: 'El gran pulmón verde de la ciudad: lagos, cascadas, puentes y senderos entre guaduales.', tip: 'Ideal para caminar o trotar en la mañana.' },
     museo: { name: 'Museo del Oro Quimbaya', desc: 'Orfebrería y cerámica del pueblo Quimbaya en un edificio de ladrillo del arquitecto Rogelio Salmona.', tip: 'Revisa los horarios oficiales antes de ir; suele tener entrada gratuita.' },
     botanico: { name: 'Jardín Botánico y Mariposario', desc: 'En Calarcá: bosque andino, puentes colgantes y un mariposario con forma de mariposa.', tip: 'Ve temprano: las mariposas están más activas con el sol de la mañana.' },
@@ -309,7 +310,7 @@ export default {
 
   guide: {
     h1: 'Guía de Armenia y el Quindío',
-    lead: 'Todo lo que puedes hacer desde Camelot: del centro de Armenia a los pueblos y valles del Paisaje Cultural Cafetero.',
+    lead: 'Todo lo que puedes hacer desde Camelot City: del centro de Armenia a los pueblos y valles del Paisaje Cultural Cafetero.',
     introTitle: 'Armenia, la Ciudad Milagro',
     intro: [
       'Armenia es la capital del Quindío y una de las puertas de entrada al Paisaje Cultural Cafetero de Colombia, declarado Patrimonio de la Humanidad por la UNESCO en 2011. Está a unos 1.480 metros sobre el nivel del mar y tiene clima templado todo el año.',
@@ -321,7 +322,7 @@ export default {
       { title: 'En bus', text: 'La Terminal de Transportes de Armenia recibe buses desde Bogotá, Medellín, Cali y Pereira, y de ahí salen con frecuencia los buses hacia Salento, Filandia, Montenegro y Calarcá.' },
       { title: 'En carro', text: 'Armenia queda a unas 3 horas y media de Cali, alrededor de 6 de Medellín y entre 6 y 8 de Bogotá, según el tráfico y el clima. Pereira está a cerca de una hora.' },
     ],
-    placesTitle: 'Qué hacer cerca de Camelot',
+    placesTitle: 'Qué hacer cerca de Camelot City',
     placesLead: 'Tiempos aproximados desde el centro de Armenia. Verifica horarios y tarifas en las fuentes oficiales antes de ir.',
     walk: 'a pie',
     car: 'en carro',
@@ -399,7 +400,7 @@ export default {
       {
         id: 'privacidad',
         title: 'Política de privacidad y tratamiento de datos',
-        html: `<p>Esta política aplica a los datos personales que recolecta Camelot (en adelante, «Camelot»), hospedaje ubicado en Armenia, Quindío, Colombia, en cumplimiento de la Ley 1581 de 2012, el Decreto 1074 de 2015 y demás normas sobre protección de datos personales.</p>
+        html: `<p>Esta política aplica a los datos personales que recolecta Camelot City (en adelante, «Camelot City»), hospedaje ubicado en Armenia, Quindío, Colombia, en cumplimiento de la Ley 1581 de 2012, el Decreto 1074 de 2015 y demás normas sobre protección de datos personales.</p>
 <h3>Responsable del tratamiento</h3>
 <p>{businessName} · NIT/C.C. {nit} · Armenia, Quindío, Colombia · Correo: {email} · WhatsApp: {phone}.</p>
 <h3>Qué datos tratamos</h3>
@@ -439,8 +440,8 @@ export default {
       {
         id: 'escnna',
         title: 'Prevención de la explotación sexual de niñas, niños y adolescentes',
-        html: `<p><strong>Advertencia:</strong> en desarrollo de lo dispuesto en el artículo 17 de la Ley 679 de 2001, Camelot advierte al huésped que la explotación y el abuso sexual de menores de edad en el país son sancionados penal y administrativamente, conforme a las leyes vigentes.</p>
-<p>Camelot cumple la Ley 1336 de 2009 y el código de conducta contra la ESCNNA. No se permite el ingreso de menores de edad sin sus padres o un adulto autorizado. Denuncia cualquier sospecha: Línea 141 del ICBF, Línea 123 de la Policía Nacional o en <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
+        html: `<p><strong>Advertencia:</strong> en desarrollo de lo dispuesto en el artículo 17 de la Ley 679 de 2001, Camelot City advierte al huésped que la explotación y el abuso sexual de menores de edad en el país son sancionados penal y administrativamente, conforme a las leyes vigentes.</p>
+<p>Camelot City cumple la Ley 1336 de 2009 y el código de conducta contra la ESCNNA. No se permite el ingreso de menores de edad sin sus padres o un adulto autorizado. Denuncia cualquier sospecha: Línea 141 del ICBF, Línea 123 de la Policía Nacional o en <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
       },
       {
         id: 'accesibilidad',
@@ -457,10 +458,10 @@ export default {
 
   merlin: {
     name: 'Merlín',
-    role: 'Conserje digital de Camelot',
+    role: 'Conserje digital de Camelot City',
     open: 'Abrir el conserje Merlín',
     close: 'Cerrar el conserje',
-    greeting: '¡Bienvenido a Camelot! Soy Merlín. Pregúntame lo que quieras sobre tu estadía o elige un tema.',
+    greeting: '¡Bienvenido a Camelot City! Soy Merlín. Pregúntame lo que quieras sobre tu estadía o elige un tema.',
     placeholder: 'Escribe tu pregunta…',
     send: 'Enviar',
     fallback: 'Esa pregunta merece un anfitrión de carne y hueso. ¿Te comunico con él?',
@@ -477,11 +478,11 @@ export default {
       { id: 'parking', label: 'Parqueadero', kw: ['parqueadero', 'parqueo', 'carro', 'moto', 'estacionamiento'], a: 'Pregúntanos por la disponibilidad; en el centro hay parqueaderos públicos a pocas cuadras.' },
       { id: 'wifi', label: 'Wi-Fi y trabajo', kw: ['wifi', 'internet', 'trabajar', 'remoto', 'videollamada', 'senal'], a: 'El Wi-Fi es gratuito para todos los huéspedes. Si trabajas con videollamadas, pídenos la habitación con mejor señal.' },
       { id: 'cancel', label: 'Cancelación', kw: ['cancelar', 'cancelacion', 'reembolso', 'devolucion', 'cambiar'], a: 'Cortas: sin costo hasta 72 h antes. Medianas: hasta 7 días antes. Largas: hasta 14 días antes. El detalle está en las políticas.', action: 'legal' },
-      { id: 'todo', label: 'Qué hacer', kw: ['hacer', 'turismo', 'cocora', 'salento', 'filandia', 'parque', 'tour', 'visitar', 'cafe'], a: 'Valle de Cocora, Salento, Filandia, Parque del Café, PANACA, el Jardín Botánico… todo a menos de una hora. Mira nuestra guía con tiempos desde Camelot.', action: 'guide' },
+      { id: 'todo', label: 'Qué hacer', kw: ['hacer', 'turismo', 'cocora', 'salento', 'filandia', 'parque', 'tour', 'visitar', 'cafe'], a: 'Valle de Cocora, Salento, Filandia, Parque del Café, PANACA, el Jardín Botánico… todo a menos de una hora. Mira nuestra guía con tiempos desde Camelot City.', action: 'guide' },
       { id: 'access', label: 'Accesibilidad', kw: ['accesible', 'accesibilidad', 'silla', 'escaleras', 'movilidad', 'discapacidad'], a: 'Cuéntanos qué necesitas antes de reservar y te informamos con precisión sobre accesos, escaleras y la habitación más conveniente.' },
     ],
     actions: { calc: 'Abrir la calculadora', long: 'Ver estadías largas', legal: 'Ver políticas', guide: 'Abrir la guía' },
-    waMsg: 'Hola, Camelot. Vengo de la página web y tengo una pregunta:',
+    waMsg: 'Hola, Camelot City. Vengo de la página web y tengo una pregunta:',
   },
 
   toasts: {

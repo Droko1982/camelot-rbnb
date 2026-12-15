@@ -1,6 +1,6 @@
 # Créditos de imágenes
 
-Fotografías de Wikimedia Commons usadas según sus licencias. Todas fueron recortadas y redimensionadas (WebP) para el sitio. Las fotos de habitaciones son **ilustrativas** hasta tener fotos propias de Camelot.
+Fotografías de Wikimedia Commons usadas según sus licencias. Todas fueron recortadas y redimensionadas (WebP) para el sitio. Las fotos de habitaciones son **ilustrativas** hasta tener fotos propias de Camelot City.
 
 | Uso en el sitio | Archivo original | Autor | Licencia |
 |---|---|---|---|

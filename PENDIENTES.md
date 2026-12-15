@@ -1,4 +1,4 @@
-# Pendientes para lanzar Camelot
+# Pendientes para lanzar Camelot City
 
 Todo se llena en `scripts/config.mjs`; luego se corre `npm run build`. Mientras falten, el sitio funciona en modo vista previa: los botones de reserva muestran "canal en activación" y las políticas dicen "[dato por completar]".
 
@@ -26,6 +26,7 @@ Todo se llena en `scripts/config.mjs`; luego se corre `npm run build`. Mientras 
 ## Después del lanzamiento
 
 - [ ] Dominio propio (ver README) y Google Search Console + Bing Webmaster con `sitemap.xml`.
+- [ ] Con el nuevo nombre **Camelot City**: revisar que el dominio, el perfil de Google, Airbnb/Booking y las redes usen el mismo nombre (la vista previa sigue en `/camelot-rbnb/`).
 - [ ] **Perfil de Empresa en Google** (Google Maps) con fotos, horario y enlace al sitio: es lo que más reservas locales trae.
 - [ ] Publicar en Airbnb y Booking y poner los enlaces en `airbnbUrl` / `bookingUrl` (aparecen solos en Contacto y en los datos SEO).
 - [ ] Reseñas reales: cuando existan, agregar una sección con reseñas verificables. No se publican reseñas inventadas.

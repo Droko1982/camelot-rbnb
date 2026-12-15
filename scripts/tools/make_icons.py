@@ -1,4 +1,4 @@
-"""Genera los íconos PNG y la imagen para redes (og.jpg) a partir del castillo de Camelot.
+"""Genera los íconos PNG y la imagen para redes (og.jpg) a partir del castillo de Camelot City.
 
 Uso: python -I scripts/tools/make_icons.py
 Requiere: Pillow. Usa .work/og-base.jpg (lo crea process_images.py) o assets/img/hero-armenia-1280.webp.
@@ -74,14 +74,23 @@ def og():
     d = ImageDraw.Draw(img)
     k = 2.1
     castle(d, 80, 120, k, GOLD, (14, 20, 34))
-    serif = font(["GARABD.TTF", "georgiab.ttf", "constanb.ttf"], 118)
     sans = font(["segoeuib.ttf", "arialbd.ttf"], 26)
     sans2 = font(["segoeui.ttf", "arial.ttf"], 30)
-    text = "CAMELOT"
+    # "CAMELOT" en marfil y "CITY" en oro, con el tamaño que quepa en el ancho disponible
+    parts = [("CAMELOT", (243, 235, 220)), (" CITY", GOLD)]
+    size, track = 118, 14
+    while True:
+        serif = font(["GARABD.TTF", "georgiab.ttf", "constanb.ttf"], size)
+        width = sum(d.textlength(ch, font=serif) + track for txt, _ in parts for ch in txt)
+        if width <= W - 160 or size <= 60:
+            break
+        size -= 2
+        track = round(size * 0.12)
     xx = 80
-    for ch in text:  # espaciado de letras
-        d.text((xx, 270), ch, font=serif, fill=(243, 235, 220))
-        xx += d.textlength(ch, font=serif) + 14
+    for txt, color in parts:
+        for ch in txt:  # espaciado de letras
+            d.text((xx, 270 + (118 - size) * 0.6), ch, font=serif, fill=color)
+            xx += d.textlength(ch, font=serif) + track
     d.line([(84, 410), (300, 410)], fill=GOLD, width=2)
     d.text((80, 432), "HOSPEDAJE · ARMENIA, QUINDÍO · COLOMBIA", font=sans, fill=GOLD)
     d.text((80, 478), "Estadías cortas, medianas y largas", font=sans2, fill=(243, 235, 220))

@@ -1,11 +1,11 @@
 // Verifica que un idioma tenga exactamente la misma estructura que es.mjs:
 // mismas claves, mismas longitudes de listas, mismos marcadores {x} y mismas etiquetas HTML.
 // Uso: node scripts/check-i18n.mjs en   (sin argumento revisa todos)
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { SITE } from './config.mjs';
 
-const dir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const dir = path.dirname(fileURLToPath(import.meta.url)); // decodifica espacios y tildes de la ruta
 const load = async (code) => (await import(pathToFileURL(path.join(dir, 'i18n', `${code}.mjs`)).href)).default;
 
 const FREE = new Set(['code', 'locale', 'name', 'short', 'kw']); // claves que cambian libremente

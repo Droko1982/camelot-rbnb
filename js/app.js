@@ -1,4 +1,4 @@
-/* Camelot · interacción del sitio (sin dependencias). */
+/* Camelot City · interacción del sitio (sin dependencias). */
 (() => {
   'use strict';
   const D = document;
@@ -17,6 +17,7 @@
   const fmt = (s, v) => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const brand = S.name || 'Camelot City';
   const icon = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
   /* ---------- Cabecera ---------- */
@@ -99,14 +100,14 @@
 
   /* ---------- Avisos (toasts) ---------- */
   const toastBox = $('[data-toasts]');
-  function toast(text, actions = [], { timeout = 0, lang } = {}) {
+  function toast(text, actions = [], { timeout = 0, lang, onClose } = {}) {
     if (!toastBox) return null;
     const el = D.createElement('div');
     el.className = 'toast';
     el.setAttribute('role', 'status');
     if (lang) el.lang = lang;
     el.innerHTML = `<p>${text}</p>${actions.length ? '<div class="toast-actions"></div>' : ''}`;
-    const close = () => { el.classList.add('is-out'); setTimeout(() => el.remove(), 360); };
+    const close = () => { if (el.classList.contains('is-out')) return; el.classList.add('is-out'); setTimeout(() => { el.remove(); onClose?.(); }, 360); };
     actions.forEach((a) => {
       const b = D.createElement(a.href ? 'a' : 'button');
       b.className = a.primary ? 'btn btn-primary' : a.href ? '' : 'btn btn-ghost';
@@ -119,10 +120,15 @@
     if (timeout) setTimeout(close, timeout);
     return el;
   }
+  // Los avisos que piden respuesta salen de a uno: el siguiente espera a que se cierre el anterior.
+  const pending = [];
+  let showing = false;
+  const nextNotice = () => { const show = pending.shift(); showing = !!show; if (show) show(nextNotice); };
+  const notice = (text, actions, opts = {}) => { pending.push((done) => { if (!toast(text, actions, { ...opts, onClose: done })) done(); }); if (!showing) nextNotice(); };
 
   // Aviso de privacidad (una sola vez)
   if (!store.get('camelot-privacy') && t.toasts) {
-    setTimeout(() => toast(esc(t.toasts.privacy), [
+    setTimeout(() => notice(esc(t.toasts.privacy), [
       { label: t.toasts.privacyOk, primary: true, onClick: () => store.set('camelot-privacy', '1') },
       { label: t.toasts.privacyMore, href: `${S.urls.legal}#cookies`, onClick: () => store.set('camelot-privacy', '1') },
     ]), 1400);
@@ -134,7 +140,7 @@
     const match = prefs.find((l) => S.suggest[l]);
     if (match && match !== S.lang) {
       const s = S.suggest[match];
-      setTimeout(() => toast(esc(s.text), [
+      setTimeout(() => notice(esc(s.text), [
         { label: s.cta, href: s.url, primary: true, onClick: () => store.set('camelot-lang', match) },
         { label: s.close, onClick: () => store.set('camelot-lang', S.lang) },
       ], { lang: match }), 900);
@@ -243,7 +249,7 @@
     calcForm.addEventListener('input', computeQuote);
     calcForm.addEventListener('change', computeQuote);
     $('[data-calc-wa]', calcBox).addEventListener('click', () => openWhatsApp(quoteText()));
-    $('[data-calc-mail]', calcBox).addEventListener('click', () => openMail('Camelot — ' + (quote ? `${quote.tierName} · ${quote.nightsTxt}` : t.calc.title.replace(/<[^>]+>/g, '')), quoteText()));
+    $('[data-calc-mail]', calcBox).addEventListener('click', () => openMail(`${brand} — ` + (quote ? `${quote.tierName} · ${quote.nightsTxt}` : t.calc.title.replace(/<[^>]+>/g, '')), quoteText()));
     if (!calcForm.elements.in.value && !calcForm.elements.out.value) {
       const d0 = new Date(Date.now() + 7 * DAY);
       calcForm.elements.in.value = iso(d0);
@@ -286,6 +292,17 @@
       qb.elements.in.min = today;
       qb.elements.out.min = qb.elements.in.value ? iso(new Date(parseDate(qb.elements.in.value).getTime() + DAY)) : today;
     };
+    // Mismas fechas de ejemplo que la calculadora: el formulario nunca se ve vacío ni con "dd/mm/aaaa" cortado
+    if (calcForm && !qb.elements.in.value && !qb.elements.out.value) {
+      qb.elements.in.value = calcForm.elements.in.value;
+      qb.elements.out.value = calcForm.elements.out.value;
+    }
+    // La salida siempre queda después de la llegada
+    qb.elements.in.addEventListener('change', () => {
+      const din = parseDate(qb.elements.in.value);
+      const dout = parseDate(qb.elements.out.value);
+      if (din && (!dout || dout <= din)) qb.elements.out.value = iso(new Date(din.getTime() + 2 * DAY));
+    });
     qb.addEventListener('input', syncMin);
     syncMin();
     qb.addEventListener('submit', (e) => {
@@ -374,14 +391,14 @@
         try {
           const res = await fetch(cfg.formEndpoint, {
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ name: f.name.value, email: f.email.value, phone: f.phone.value, dates: f.dates.value, guests: f.guests.value, stay: stayLabel, message: f.message.value, lang: S.lang, _subject: `Camelot — ${stayLabel}`, _template: 'table', _captcha: 'false' }),
+            body: JSON.stringify({ name: f.name.value, email: f.email.value, phone: f.phone.value, dates: f.dates.value, guests: f.guests.value, stay: stayLabel, message: f.message.value, lang: S.lang, _subject: `${brand} — ${stayLabel}`, _template: 'table', _captcha: 'false' }),
           });
           if (!res.ok) throw new Error(res.status);
           status.textContent = C.success; status.classList.add('is-ok'); cf.reset();
         } catch { status.textContent = C.error; status.classList.add('is-err'); }
         btn.disabled = false;
       } else if (cfg.whatsapp) { openWhatsApp(text); status.textContent = C.success; status.classList.add('is-ok'); }
-      else if (cfg.email) { openMail(`Camelot — ${stayLabel}`, text); }
+      else if (cfg.email) { openMail(`${brand} — ${stayLabel}`, text); }
       else { status.textContent = C.channelPending; status.classList.add('is-err'); }
     });
   }

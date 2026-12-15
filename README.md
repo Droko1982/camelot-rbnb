@@ -1,6 +1,6 @@
-# Camelot · Hospedaje en Armenia, Quindío
+# Camelot City · Hospedaje en Armenia, Quindío
 
-Sitio web de **Camelot**: habitaciones privadas tipo hotel en el centro de Armenia (Quindío, Colombia) para **estadías cortas, medianas y largas**.
+Sitio web de **Camelot City**: habitaciones privadas tipo hotel en el centro de Armenia (Quindío, Colombia) para **estadías cortas, medianas y largas**.
 
 - **Vista previa:** https://droko1982.github.io/camelot-rbnb/
 - **Idiomas:** español (raíz), inglés `/en/`, francés `/fr/`, alemán `/de/`, portugués `/pt/`: una página real por idioma, con `hreflang`.

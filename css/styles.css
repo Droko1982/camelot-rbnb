@@ -1,5 +1,5 @@
 /* =========================================================================
-   CAMELOT · Hoja de estilos
+   CAMELOT CITY · Hoja de estilos
    Paleta: azul tinta (noche del castillo) + oro + marfil. Claro / oscuro.
    ========================================================================= */
 
@@ -163,18 +163,31 @@ main:focus { outline: none; }
 .crest { width: 38px; height: auto; color: var(--gold); }
 .site-header.is-over-hero:not(.is-scrolled):not(.menu-open) .crest { color: var(--gold-bright); }
 .brand-text { display: grid; line-height: 1; }
-.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; letter-spacing: .16em; text-transform: uppercase; }
+.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+.brand-accent { color: var(--gold-ink); }
+.site-header.is-over-hero:not(.is-scrolled):not(.menu-open) .brand-accent, .brand-footer .brand-accent { color: var(--gold-bright); }
 .brand-sub { font-size: .6rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; opacity: .75; margin-top: .35em; }
+/* Teléfonos: el nombre «Camelot City» y los botones caben en una sola fila */
+@media (max-width: 430px) {
+  .header-inner { gap: 10px; }
+  .brand { gap: .5em; } .crest { width: 30px; }
+  .brand-name { font-size: 1.04rem; letter-spacing: .08em; } .brand-sub { font-size: .52rem; letter-spacing: .18em; }
+  .header-actions { gap: 6px; }
+  .header-actions .icon-btn { min-width: 38px; height: 38px; padding: 0 .45em; }
+}
+@media (max-width: 389px) { .lang-btn .ico { display: none; } }
+@media (max-width: 349px) { .theme-btn { display: none; } }
 .main-nav { margin-left: auto; display: none; }
 .main-nav ul { display: flex; gap: 4px; }
-.main-nav a { position: relative; display: block; padding: .55em .8em; font-weight: 600; font-size: .92rem; text-decoration: none; border-radius: 999px; transition: background-color .25s; }
-.main-nav a::after { content: ''; position: absolute; left: .8em; right: .8em; bottom: .25em; height: 1.5px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.main-nav a { position: relative; display: block; white-space: nowrap; padding: .55em .7em; font-weight: 600; font-size: .92rem; text-decoration: none; border-radius: 999px; transition: background-color .25s; }
+.main-nav a::after { content: ''; position: absolute; left: .7em; right: .7em; bottom: .25em; height: 1.5px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 .main-nav a:hover::after, .main-nav a[aria-current="page"]::after, .main-nav a.is-active::after { transform: scaleX(1); }
 .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-actions > * { flex-shrink: 0; }
 .main-nav + .header-actions { margin-left: 8px; }
 .header-cta { display: none; }
 @media (min-width: 560px) { .header-cta { display: inline-flex; } }
-@media (min-width: 1180px) { .main-nav { display: block; } .menu-btn { display: none !important; } }
+@media (min-width: 1240px) { .main-nav { display: block; } .menu-btn { display: none !important; } }
 .lang-menu { position: relative; }
 .lang-list { position: absolute; right: 0; top: calc(100% + 10px); min-width: 210px; padding: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); animation: pop .25s var(--ease); }
 .lang-list a { display: flex; align-items: center; gap: .8em; padding: .6em .8em; border-radius: 10px; text-decoration: none; font-weight: 600; }
@@ -263,6 +276,16 @@ body.no-scroll { overflow: hidden; }
 .rooms-grid { display: grid; gap: 20px; }
 @media (min-width: 640px) { .rooms-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1120px) { .rooms-grid { grid-template-columns: repeat(4, 1fr); } }
+/* En el teléfono, estadías y habitaciones se deslizan de lado (como la guía) en vez de apilarse */
+@media (max-width: 639px) {
+  .stays-grid, .rooms-grid { grid-auto-flow: column; grid-auto-columns: 86%; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin-inline: -16px; padding: 8px 16px 26px; scrollbar-width: none; }
+  .rooms-grid { grid-auto-columns: 82%; }
+  .stays-grid::-webkit-scrollbar, .rooms-grid::-webkit-scrollbar { display: none; }
+  .stay-card, .room-card { scroll-snap-align: start; }
+  .stay-card:hover, .room-card:hover { transform: none; }
+}
+.swipe-hint { display: none; }
+@media (max-width: 639px) { .swipe-hint { display: flex; align-items: center; justify-content: center; gap: .5em; margin: -6px 0 0; font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--ink-soft); } .swipe-hint .ico { width: 1.1em; height: 1.1em; color: var(--gold); } }
 .room-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .5s var(--ease), box-shadow .5s var(--ease), opacity .9s var(--ease); }
 .room-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
 .room-media { position: relative; display: block; padding: 0; border: 0; background: var(--surface-2); cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; }
@@ -304,9 +327,12 @@ body.no-scroll { overflow: hidden; }
 .legend-item p:last-child { color: var(--on-night-soft); margin: 0; max-width: 56ch; }
 
 /* Servicios */
-.amenities { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-@media (min-width: 720px) { .amenities { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
-@media (min-width: 1040px) { .amenities { grid-template-columns: repeat(4, 1fr); } }
+.amenities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .amenities { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 1040px) { .amenities { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.amenities li > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.amenities li .ico { flex-shrink: 0; }
+@media (max-width: 400px) { .amenities li { gap: 10px; padding: 10px; font-size: .86rem; } .amenities .ico { width: 34px; height: 34px; padding: 7px; } }
 .amenities li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-size: .92rem; line-height: 1.3; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; font-weight: 600; transition: border-color .3s, transform .4s var(--ease), opacity .9s var(--ease); }
 .amenities li:hover { border-color: var(--gold); transform: translateY(-3px); }
 .amenities .ico { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--surface-2); color: var(--gold-ink); }
@@ -370,6 +396,8 @@ body.no-scroll { overflow: hidden; }
 .distances span { display: inline-flex; align-items: center; gap: .7em; font-weight: 600; }
 .distances .ico { color: var(--gold-ink); }
 .distances strong { font-size: .92rem; white-space: nowrap; color: var(--ink-soft); }
+.distances span { min-width: 0; }
+@media (max-width: 400px) { .distances strong { white-space: normal; text-align: right; max-width: 45%; } }
 .map-box { position: relative; aspect-ratio: 4 / 3.4; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-lg); background: var(--night); }
 .map-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .map-placeholder { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 28px; text-align: center; color: var(--on-night); background-image: linear-gradient(rgba(217, 181, 108, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(217, 181, 108, .08) 1px, transparent 1px), radial-gradient(circle at 50% 45%, rgba(217, 181, 108, .22), transparent 60%); background-size: 36px 36px, 36px 36px, 100% 100%; }
@@ -504,8 +532,12 @@ body.no-scroll { overflow: hidden; }
 .cta-inner .hero-ctas { justify-content: center; }
 
 /* Políticas */
-.legal-grid { display: grid; gap: 40px; }
-@media (min-width: 980px) { .legal-grid { grid-template-columns: 270px 1fr; gap: 64px; align-items: start; } .legal-toc { position: sticky; top: calc(var(--header-h) + 28px); } }
+.legal-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+/* Ningún bloque de dos columnas se sale de la pantalla con palabras largas (alemán, francés) */
+.loc-grid > *, .two-col > *, .contact-grid > *, .rules-grid > *, .legend-grid > *, .calc > * { min-width: 0; }
+.section-title, .page-title, .hero-title { overflow-wrap: break-word; hyphens: manual; }
+.legal-toc a, .legal-body { overflow-wrap: anywhere; }
+@media (min-width: 980px) { .legal-grid { grid-template-columns: 270px minmax(0, 1fr); gap: 64px; align-items: start; } .legal-toc { position: sticky; top: calc(var(--header-h) + 28px); } }
 .legal-toc ol { display: grid; gap: 4px; margin-top: 14px; counter-reset: toc; }
 .legal-toc a { display: block; padding: .5em .8em; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--ink-soft); border-left: 2px solid var(--line); }
 .legal-toc a:hover, .legal-toc a.is-active { color: var(--ink); border-left-color: var(--gold); background: var(--surface); }

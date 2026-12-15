@@ -1,11 +1,11 @@
 // ============================================================================
-//  CAMELOT · CONFIGURACIÓN CENTRAL  —  EDITA AQUÍ los datos del negocio.
+//  CAMELOT CITY · CONFIGURACIÓN CENTRAL  —  EDITA AQUÍ los datos del negocio.
 //  Después de editar:  npm run build   (o: node scripts/build.mjs)
 //  Lo que dice "PENDIENTE" está en PENDIENTES.md.
 // ============================================================================
 
 export const SITE = {
-  name: 'Camelot',
+  name: 'Camelot City',
 
   // URL pública SIN barra final y ruta base CON barras.
   // Hoy: vista previa en GitHub Pages. Con dominio propio:

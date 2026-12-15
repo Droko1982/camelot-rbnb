@@ -11,24 +11,24 @@ export default {
   slugs: { guide: 'armenia-quindio-guide', long: 'long-stays', legal: 'policies' },
 
   seo: {
-    siteName: 'Camelot · Lodging in Armenia, Quindío',
+    siteName: 'Camelot City · Lodging in Armenia, Quindío',
     home: {
-      title: 'Camelot | Downtown Armenia, Colombia Hotel Rooms · Nightly to Monthly',
+      title: 'Camelot City | Downtown Armenia, Colombia Hotel Rooms · Nightly to Monthly',
       description: 'Private hotel-style rooms with en-suite bath and Wi-Fi in downtown Armenia, Quindío, Colombia’s Coffee Region. Nightly, weekly and monthly rates. Book direct.',
     },
     guide: {
-      title: 'Things to Do in Armenia & Quindío: Coffee Region Guide | Camelot',
+      title: 'Things to Do in Armenia & Quindío: Coffee Region Guide | Camelot City',
       description: 'Things to do in Armenia and Colombia’s Coffee Region: Cocora Valley, Salento, Filandia, Parque del Café, PANACA and more, with travel times from downtown.',
     },
     long: {
-      title: 'Monthly Furnished Rooms in Armenia, Quindío, Colombia | Camelot',
+      title: 'Monthly Furnished Rooms in Armenia, Quindío, Colombia | Camelot City',
       description: 'Monthly stays in downtown Armenia, Colombia: furnished private room, utilities and Wi-Fi included, no co-signer. Ideal for work, health, study or remote work.',
     },
     legal: {
-      title: 'Policies, Privacy & House Rules | Camelot Armenia',
-      description: 'Privacy policy (Law 1581 of 2012), lodging terms, cancellation, house rules and child protection (ESCNNA) policy of Camelot in Armenia, Quindío, Colombia.',
+      title: 'Policies, Privacy & House Rules | Camelot City',
+      description: 'Privacy policy (Law 1581 of 2012), lodging terms, cancellation, house rules and child protection (ESCNNA) policy of Camelot City in Armenia, Quindío, Colombia.',
     },
-    notFound: { title: 'Page Not Found | Camelot', description: 'This page doesn’t exist. Head back to the Camelot home page to find private rooms in downtown Armenia, Quindío, for nightly, weekly or monthly stays.' },
+    notFound: { title: 'Page Not Found | Camelot City', description: 'This page doesn’t exist. Head back to the Camelot City home page to find private rooms in downtown Armenia, Quindío, for nightly, weekly or monthly stays.' },
     keywords: 'Armenia Colombia hotel, where to stay in Armenia Quindio, downtown Armenia hotel, Armenia Quindio lodging, hotel rooms Armenia Colombia, furnished room monthly Armenia Colombia, long stay Armenia Colombia, monthly rental Armenia Quindio, Coffee Region accommodation, Colombia Coffee Region hotel, digital nomad Armenia Colombia',
   },
 
@@ -51,10 +51,11 @@ export default {
     themeLabel: 'Switch between light and dark mode',
     backTop: 'Back to top',
     breadcrumbHome: 'Home',
+    swipe: 'Swipe to see more',
   },
 
   hero: {
-    eyebrow: 'Lodging in downtown Armenia · Quindío, Colombia',
+    eyebrow: 'Camelot City · Lodging in downtown Armenia, Quindío',
     title: 'Your castle in the <em>heart of the Coffee Region</em>',
     lead: 'Private hotel-style rooms for a night, a season or several months. Just a few blocks from Plaza de Bolívar, with all of Quindío within easy reach.',
     ctaPrimary: 'Estimate my stay',
@@ -65,7 +66,7 @@ export default {
       'Wax palms in the Cocora Valley (Valle de Cocora), Salento, Quindío',
       'Colorful facades in Filandia, Quindío',
     ],
-    scroll: 'Discover Camelot',
+    scroll: 'Discover Camelot City',
   },
 
   stays: {
@@ -130,7 +131,7 @@ export default {
     lead: 'We took the best of the Arthurian legend and turned it into Coffee Country hospitality.',
     items: [
       { key: 'excalibur', name: 'Excalibur', title: 'Arriving is easy', desc: 'No sword in the stone here: before you arrive, we send you the location, timing and step-by-step instructions via WhatsApp.' },
-      { key: 'grial', name: 'The Grail', title: 'Single-origin coffee', desc: 'Quindío’s true grail is served in a cup. We’ll tell you where to find the best specialty coffee near Camelot.' },
+      { key: 'grial', name: 'The Grail', title: 'Single-origin coffee', desc: 'Quindío’s true grail is served in a cup. We’ll tell you where to find the best specialty coffee near Camelot City.' },
       { key: 'mesa', name: 'Round Table', title: 'Everyone treated as an equal', desc: 'Clear rates, no fine print and no surprise charges. What we quote is what you pay.' },
       { key: 'avalon', name: 'Avalon', title: 'Truly restful nights', desc: 'Fresh bed linen, quiet nights and, if you ask, an interior room away from the street noise.' },
       { key: 'merlin', name: 'Merlin', title: 'A concierge in the know', desc: 'Merlin, our assistant, answers instantly in five languages, and behind him is a real host who knows every corner of Quindío.' },
@@ -185,7 +186,7 @@ export default {
     invalid: 'Please choose a check-out date after your check-in date.',
     capacity: 'Maximum occupancy for this room: {n}. We suggest the {room} room, or two rooms.',
     pickDates: 'Choose your dates to see the rate.',
-    waIntro: 'Hi Camelot! I’d like to check availability:',
+    waIntro: 'Hi Camelot City! I’d like to check availability:',
     waLines: ['Check-in: {in}', 'Check-out: {out} ({nights})', 'Guests: {guests}', 'Room: {room}', 'Stay: {tier}', 'Estimated total on the website: {total}'],
   },
 
@@ -200,7 +201,7 @@ export default {
   location: {
     eyebrow: 'Location',
     title: 'Downtown, <em>a few blocks from everything</em>',
-    lead: 'Camelot is in downtown Armenia, the city’s shopping and banking district, a few blocks from Plaza de Bolívar. Buses and taxis to every corner of Quindío leave from right here.',
+    lead: 'Camelot City is in downtown Armenia, the city’s shopping and banking district, a few blocks from Plaza de Bolívar. Buses and taxis to every corner of Quindío leave from right here.',
     items: [
       { label: 'Plaza de Bolívar & Cathedral', value: '≈ 8 min walk' },
       { label: 'Calle Real (pedestrian Carrera 14)', value: '≈ 5 min walk' },
@@ -242,7 +243,7 @@ export default {
     eyebrow: 'Frequently asked questions',
     title: 'What guests <em>ask us most</em>',
     items: [
-      { q: 'Where is Camelot located?', a: 'In downtown Armenia, Quindío, a few blocks from Plaza de Bolívar, Calle Real and the banking district. We’ll send you the exact location and directions once your booking is confirmed.' },
+      { q: 'Where is Camelot City located?', a: 'In downtown Armenia, Quindío, a few blocks from Plaza de Bolívar, Calle Real and the banking district. We’ll send you the exact location and directions once your booking is confirmed.' },
       { q: 'What’s the difference between a short, medium and long stay?', a: 'It’s the same room at a different rate: short stays (1 to 6 nights) are charged per night; medium stays (7 to 29 nights) get {mediumPct}% off; long stays (30 nights or more) have a monthly rate with utilities included and a written agreement.' },
       { q: 'What are the check-in and check-out times?', a: 'Check-in is from {checkin} and check-out is by {checkout}. If you’re arriving earlier or leaving later, just message us and we’ll accommodate you based on availability.' },
       { q: 'Do the rooms have a private bathroom?', a: 'Yes. Every room is private, with its own bathroom, bed linen, towels and Wi-Fi.' },
@@ -290,14 +291,14 @@ export default {
     contactTitle: 'Contact',
     rnt: 'RNT',
     rntPending: 'RNT registration in progress',
-    escnna: 'Camelot rejects the sexual exploitation and abuse of children and adolescents. Law 679 of 2001 and Law 1336 of 2009.',
+    escnna: 'Camelot City rejects the sexual exploitation and abuse of children and adolescents. Law 679 of 2001 and Law 1336 of 2009.',
     rights: 'All rights reserved.',
     madeBy: 'Website by',
     links: { privacy: 'Privacy', terms: 'Lodging terms', cancel: 'Cancellation', rules: 'House rules', escnna: 'Child protection (ESCNNA)', a11y: 'Accessibility', credits: 'Image credits' },
   },
 
   places: {
-    plaza: { name: 'Plaza de Bolívar & Cathedral', desc: 'The heart of Armenia: the triangular cathedral, the Monumento al Esfuerzo and the bustle of downtown, just a few blocks from Camelot.', tip: 'Stroll through at sunset and continue along Calle Real (Carrera 14) to Parque Sucre.' },
+    plaza: { name: 'Plaza de Bolívar & Cathedral', desc: 'The heart of Armenia: the triangular cathedral, the Monumento al Esfuerzo and the bustle of downtown, just a few blocks from Camelot City.', tip: 'Stroll through at sunset and continue along Calle Real (Carrera 14) to Parque Sucre.' },
     parquevida: { name: 'Parque de la Vida', desc: 'The city’s great green lung: lakes, waterfalls, bridges and trails winding through bamboo groves.', tip: 'Perfect for a morning walk or jog.' },
     museo: { name: 'Museo del Oro Quimbaya', desc: 'The Quimbaya Gold Museum showcases the goldwork and pottery of the Quimbaya people in a brick building designed by architect Rogelio Salmona.', tip: 'Check the official opening hours before you go; admission is usually free.' },
     botanico: { name: 'Jardín Botánico & Butterfly House', desc: 'In Calarcá: Andean forest, suspension bridges and a butterfly house shaped like a butterfly.', tip: 'Go early: the butterflies are most active in the morning sun.' },
@@ -309,7 +310,7 @@ export default {
 
   guide: {
     h1: 'Guide to Armenia and Quindío',
-    lead: 'Everything you can do from Camelot: from downtown Armenia to the towns and valleys of the Coffee Cultural Landscape.',
+    lead: 'Everything you can do from Camelot City: from downtown Armenia to the towns and valleys of the Coffee Cultural Landscape.',
     introTitle: 'Armenia, the Miracle City',
     intro: [
       'Armenia is the capital of Quindío and one of the gateways to Colombia’s Coffee Cultural Landscape, declared a UNESCO World Heritage Site in 2011. It sits about 1,480 meters (≈ 4,860 ft) above sea level and enjoys a mild climate year-round.',
@@ -321,7 +322,7 @@ export default {
       { title: 'By bus', text: 'Armenia’s Terminal de Transportes (bus station) receives buses from Bogotá, Medellín, Cali and Pereira, and frequent buses leave from there for Salento, Filandia, Montenegro and Calarcá.' },
       { title: 'By car', text: 'Armenia is about 3.5 hours from Cali, around 6 from Medellín and 6 to 8 from Bogotá, depending on traffic and weather. Pereira is about an hour away.' },
     ],
-    placesTitle: 'Things to do near Camelot',
+    placesTitle: 'Things to do near Camelot City',
     placesLead: 'Approximate times from downtown Armenia. Check opening hours and prices with official sources before you go.',
     walk: 'on foot',
     car: 'by car',
@@ -399,7 +400,7 @@ export default {
       {
         id: 'privacidad',
         title: 'Privacy and data processing policy',
-        html: `<p>This policy applies to the personal data collected by Camelot (hereinafter “Camelot”), a lodging establishment located in Armenia, Quindío, Colombia, in compliance with Law 1581 of 2012, Decree 1074 of 2015 and other personal data protection regulations.</p>
+        html: `<p>This policy applies to the personal data collected by Camelot City (hereinafter “Camelot City”), a lodging establishment located in Armenia, Quindío, Colombia, in compliance with Law 1581 of 2012, Decree 1074 of 2015 and other personal data protection regulations.</p>
 <h3>Data controller</h3>
 <p>{businessName} · NIT/C.C. {nit} · Armenia, Quindío, Colombia · Email: {email} · WhatsApp: {phone}.</p>
 <h3>What data we process</h3>
@@ -439,8 +440,8 @@ export default {
       {
         id: 'escnna',
         title: 'Prevention of the sexual exploitation of children and adolescents',
-        html: `<p><strong>Warning:</strong> pursuant to Article 17 of Law 679 of 2001, Camelot hereby informs its guests that the sexual exploitation and abuse of minors in Colombia are punishable under criminal and administrative law, in accordance with current legislation.</p>
-<p>Camelot complies with Law 1336 of 2009 and the code of conduct against the commercial sexual exploitation of children and adolescents (ESCNNA). Minors are not admitted without their parents or an authorized adult. Report any suspicion: ICBF Line 141, National Police Line 123, or at <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
+        html: `<p><strong>Warning:</strong> pursuant to Article 17 of Law 679 of 2001, Camelot City hereby informs its guests that the sexual exploitation and abuse of minors in Colombia are punishable under criminal and administrative law, in accordance with current legislation.</p>
+<p>Camelot City complies with Law 1336 of 2009 and the code of conduct against the commercial sexual exploitation of children and adolescents (ESCNNA). Minors are not admitted without their parents or an authorized adult. Report any suspicion: ICBF Line 141, National Police Line 123, or at <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
       },
       {
         id: 'accesibilidad',
@@ -457,10 +458,10 @@ export default {
 
   merlin: {
     name: 'Merlin',
-    role: 'Camelot’s digital concierge',
+    role: 'Camelot City’s digital concierge',
     open: 'Open Merlin, the concierge',
     close: 'Close the concierge',
-    greeting: 'Welcome to Camelot! I’m Merlin. Ask me anything about your stay, or choose a topic.',
+    greeting: 'Welcome to Camelot City! I’m Merlin. Ask me anything about your stay, or choose a topic.',
     placeholder: 'Type your question…',
     send: 'Send',
     fallback: 'That question deserves a flesh-and-blood host. Shall I put you in touch?',
@@ -477,11 +478,11 @@ export default {
       { id: 'parking', label: 'Parking', kw: ['parking', 'car', 'cars', 'motorcycle', 'motorbike', 'garage', 'vehicle'], a: 'Ask us about availability; there are public parking lots a few blocks away downtown.' },
       { id: 'wifi', label: 'Wi-Fi & work', kw: ['wifi', 'wi-fi', 'internet', 'work', 'remote', 'video', 'zoom', 'signal', 'connection'], a: 'Wi-Fi is free for all guests. If you work on video calls, ask us for the room with the best signal.' },
       { id: 'cancel', label: 'Cancellation', kw: ['cancel', 'cancellation', 'canceling', 'refund', 'refunds', 'change', 'reschedule', 'modify'], a: 'Short stays: free up to 72 h before. Medium stays: up to 7 days before. Long stays: up to 14 days before. Full details are in our policies.', action: 'legal' },
-      { id: 'todo', label: 'Things to do', kw: ['tourism', 'cocora', 'salento', 'filandia', 'park', 'tour', 'visit', 'coffee', 'sightseeing', 'attractions'], a: 'Cocora Valley, Salento, Filandia, Parque del Café, PANACA, the Botanical Garden… all less than an hour away. Check out our guide with travel times from Camelot.', action: 'guide' },
+      { id: 'todo', label: 'Things to do', kw: ['tourism', 'cocora', 'salento', 'filandia', 'park', 'tour', 'visit', 'coffee', 'sightseeing', 'attractions'], a: 'Cocora Valley, Salento, Filandia, Parque del Café, PANACA, the Botanical Garden… all less than an hour away. Check out our guide with travel times from Camelot City.', action: 'guide' },
       { id: 'access', label: 'Accessibility', kw: ['accessible', 'accessibility', 'wheelchair', 'stairs', 'steps', 'mobility', 'disability', 'elevator'], a: 'Tell us what you need before booking and we’ll give you accurate information about access, stairs and the most suitable room.' },
     ],
     actions: { calc: 'Open the calculator', long: 'See long stays', legal: 'See policies', guide: 'Open the guide' },
-    waMsg: 'Hi Camelot! I’m writing from your website and I have a question:',
+    waMsg: 'Hi Camelot City! I’m writing from your website and I have a question:',
   },
 
   toasts: {

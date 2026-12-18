@@ -8,28 +8,36 @@ export default {
   name: 'Deutsch',
   short: 'DE',
 
-  slugs: { guide: 'reisefuehrer-armenia-quindio', long: 'langzeitaufenthalte', legal: 'richtlinien' },
+  slugs: { guide: 'reisefuehrer-armenia-quindio', long: 'langzeitaufenthalte', legal: 'richtlinien', rates: 'guenstiges-hotel-armenia-quindio', near: 'hotel-zentrum-armenia-lage' },
 
   seo: {
-    siteName: 'Camelot City · Unterkunft in Armenia, Quindío',
+    siteName: 'Hotel Camelot Armenia · Hotel im Zentrum von Armenia, Quindío',
     home: {
-      title: 'Camelot City | Hotel & Unterkunft im Zentrum von Armenia, Kolumbien',
-      description: 'Private Hotelzimmer mit eigenem Bad und WLAN im Zentrum von Armenia, Quindío – Kolumbiens Kaffeeregion. Pro Nacht, Woche oder Monat. Direkt buchen.',
+      title: 'Hotel Camelot Armenia | Günstiges Hotel im Zentrum, Kolumbien',
+      description: 'Hotel Camelot Armenia: günstiges Hotel im Zentrum von Armenia, Quindío, in Kolumbiens Kaffeeregion. Private Zimmer mit eigenem Bad und WLAN ab {fromNight} pro Nacht.',
+    },
+    rates: {
+      title: 'Günstiges Hotel in Armenia, Kolumbien: Zimmerpreise | Hotel Camelot',
+      description: 'Preise im Hotel Camelot Armenia: Zimmer mit eigenem Bad und WLAN ab {fromNight} pro Nacht im Zentrum von Armenia. {mediumPct} % Rabatt ab {mediumFrom} Nächten und Monatspreis.',
+    },
+    near: {
+      title: 'Hotel im Zentrum von Armenia nahe Parque del Café | Hotel Camelot',
+      description: 'Hotel im Zentrum von Armenia, Quindío: 8 Min. zu Fuß zur Plaza de Bolívar, 10 Min. zum Busbahnhof, 25 Min. zum Flughafen El Edén und 30 Min. zum Parque del Café.',
     },
     guide: {
-      title: 'Armenia & Quindío: Reiseführer Kaffeeregion Kolumbien | Camelot City',
-      description: 'Reiseführer für Armenia und Kolumbiens Kaffeeregion: Valle de Cocora, Salento, Filandia, Parque del Café, PANACA und mehr – mit Fahrzeiten ab dem Zentrum.',
+      title: 'Armenia & Quindío: Reiseführer Kaffeeregion Kolumbien | Hotel Camelot',
+      description: 'Reiseführer für Armenia und das Quindío: Valle de Cocora, Salento, Filandia, Parque del Café, PANACA und mehr – mit Fahrzeiten ab dem Zentrum von Armenia.',
     },
     long: {
-      title: 'Möbliertes Zimmer monatlich in Armenia, Quindío | Camelot City',
-      description: 'Langzeitaufenthalt im Zentrum von Armenia: möbliertes Privatzimmer, Nebenkosten und WLAN inklusive, ohne Bürgen. Ideal für Arbeit, Studium oder Remote Work.',
+      title: 'Möblierte Zimmer monatsweise in Armenia, Quindío | Hotel Camelot',
+      description: 'Möbliertes Privatzimmer monatsweise im Zentrum von Armenia, Kolumbien: Nebenkosten und WLAN inklusive, ohne Bürgen. Ideal für Arbeit, Gesundheit oder Studium.',
     },
     legal: {
-      title: 'Richtlinien, Datenschutz und Hausordnung | Camelot City',
-      description: 'Datenschutzerklärung (Gesetz 1581 von 2012), Beherbergungsbedingungen, Stornierung, Hausordnung und ESCNNA-Prävention von Camelot City in Armenia, Quindío.',
+      title: 'Richtlinien, Datenschutz und Hausordnung | Hotel Camelot Armenia',
+      description: 'Datenschutzerklärung (Gesetz 1581 von 2012), Beherbergungsbedingungen, Stornierung, Hausordnung und ESCNNA-Prävention des Hotel Camelot Armenia, Quindío.',
     },
-    notFound: { title: 'Seite nicht gefunden | Camelot City', description: 'Diese Seite existiert leider nicht. Kehren Sie zur Startseite von Camelot City zurück, Ihrer Unterkunft im Zentrum von Armenia in Kolumbiens Kaffeeregion.' },
-    keywords: 'Hotel Armenia Kolumbien, Unterkunft Armenia Quindío, Hotel Zentrum Armenia, Zimmer pro Nacht Armenia, möbliertes Zimmer monatlich Armenia, Langzeitaufenthalt Armenia Kolumbien, Unterkunft Kaffeeregion Kolumbien, Übernachtung Eje Cafetero, wo übernachten in Armenia Kolumbien',
+    notFound: { title: 'Seite nicht gefunden | Hotel Camelot Armenia', description: 'Diese Seite existiert nicht. Kehren Sie zur Startseite des Hotel Camelot Armenia zurück, Ihrem Hotel im Zentrum von Armenia, Quindío.' },
+    keywords: 'Hotel Camelot Armenia, Hotel Camelot, Hotel Armenia Kolumbien, Hotels in Armenia Quindío, günstiges Hotel Armenia Kolumbien, preiswertes Hotel Armenia Quindío, Hotel Zentrum Armenia, Hotel nahe Plaza de Bolívar, Hotel nahe Parque del Café, Hotel nahe Flughafen El Edén, Unterkunft Armenia Quindío, Übernachten in Armenia Kolumbien, Familienhotel Armenia Kolumbien, möbliertes Zimmer monatsweise Armenia, Langzeitaufenthalt Armenia Kolumbien, Hotel Kaffeeregion Kolumbien, Hotel Kaffeedreieck Kolumbien, Eje Cafetero Hotel',
   },
 
   nav: {
@@ -55,18 +63,18 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Camelot City · Unterkunft im Zentrum von Armenia, Quindío',
+    eyebrow: 'Hotel Camelot Armenia · Hotel im Zentrum von Armenia, Quindío',
     title: 'Ihre Burg im <em>Herzen der Kaffeeregion</em>',
-    lead: 'Private Zimmer mit Hotelkomfort – für eine Nacht, eine Saison oder mehrere Monate. Nur wenige Gehminuten von der Plaza de Bolívar entfernt, mit dem ganzen Quindío vor der Tür.',
+    lead: 'Ein günstiges Hotel im Zentrum von Armenia: private Zimmer mit eigenem Bad – für eine Nacht, eine Saison oder mehrere Monate. Nur wenige Gehminuten von der Plaza de Bolívar entfernt, mit dem ganzen Quindío vor der Tür.',
     ctaPrimary: 'Meinen Aufenthalt berechnen',
     ctaSecondary: 'Zimmer ansehen',
-    chips: ['{rooms} private Zimmer', 'Eigenes Bad', 'WLAN', 'Preise pro Nacht, Woche oder Monat'],
+    chips: ['{rooms} private Zimmer', 'Eigenes Bad', 'WLAN', 'Ab {fromNight} pro Nacht'],
     slides: [
       'Luftaufnahme der Plaza de Bolívar im Zentrum von Armenia, Quindío',
       'Wachspalmen im Valle de Cocora (Cocora-Tal), Salento, Quindío',
       'Bunte Fassaden in Filandia, Quindío',
     ],
-    scroll: 'Camelot City entdecken',
+    scroll: 'Das Hotel Camelot entdecken',
   },
 
   stays: {
@@ -117,6 +125,7 @@ export default {
     illustrative: 'Beispielbild',
     indicative: 'Richtpreis',
     ask: 'Dieses Zimmer anfragen',
+    allRates: 'Preise aller Zimmer ansehen',
     items: {
       escudero: { name: 'Knappe', type: 'Einzelzimmer', desc: 'Kompakt und ruhig – ideal für Alleinreisende, ob beruflich oder privat unterwegs.', alt: 'Einzelzimmer mit Doppelbett und Nachttischlampen' },
       caballero: { name: 'Ritter', type: 'Doppelzimmer', desc: 'Ein Doppelbett und Platz für zwei. Der Favorit von Paaren und Langzeitgästen.', alt: 'Doppelzimmer mit großem Bett und warmem Licht' },
@@ -131,7 +140,7 @@ export default {
     lead: 'Wir haben das Beste aus der Artussage genommen und daraus Gastfreundschaft im Kaffeeland gemacht.',
     items: [
       { key: 'excalibur', name: 'Excalibur', title: 'Ganz einfach ankommen', desc: 'Kein Schwert im Stein: Vor Ihrer Ankunft senden wir Ihnen per WhatsApp den Standort, die Zeiten und eine Schritt-für-Schritt-Anleitung.' },
-      { key: 'grial', name: 'Der Gral', title: 'Kaffee mit Herkunft', desc: 'Der wahre Gral des Quindío wird in der Tasse serviert. Wir verraten Ihnen, wo Sie in der Nähe von Camelot City den besten Spezialitätenkaffee trinken.' },
+      { key: 'grial', name: 'Der Gral', title: 'Kaffee mit Herkunft', desc: 'Der wahre Gral des Quindío wird in der Tasse serviert. Wir verraten Ihnen, wo Sie in der Nähe des Hotel Camelot den besten Spezialitätenkaffee trinken.' },
       { key: 'mesa', name: 'Tafelrunde', title: 'Auf Augenhöhe', desc: 'Klare Preise, ohne Kleingedrucktes und ohne böse Überraschungen. Was in unserem Angebot steht, ist das, was Sie zahlen.' },
       { key: 'avalon', name: 'Avalon', title: 'Echte Erholung', desc: 'Frische Bettwäsche, Ruhe in der Nacht und auf Wunsch ein innen liegendes Zimmer, fernab vom Straßenlärm.' },
       { key: 'merlin', name: 'Merlin', title: 'Ein Concierge, der sich auskennt', desc: 'Merlin, unser Assistent, antwortet sofort in fünf Sprachen – und hinter ihm steht ein echter Gastgeber, der jeden Winkel des Quindío kennt.' },
@@ -186,7 +195,7 @@ export default {
     invalid: 'Bitte wählen Sie ein Abreisedatum nach dem Anreisedatum.',
     capacity: 'Maximale Belegung dieses Zimmers: {n}. Wir empfehlen Ihnen das Zimmer {room} oder zwei Zimmer.',
     pickDates: 'Wählen Sie Ihre Reisedaten, um den Preis zu sehen.',
-    waIntro: 'Hallo Camelot City, ich möchte gern die Verfügbarkeit anfragen:',
+    waIntro: 'Hallo Hotel Camelot, ich möchte gern die Verfügbarkeit anfragen:',
     waLines: ['Anreise: {in}', 'Abreise: {out} ({nights})', 'Gäste: {guests}', 'Zimmer: {room}', 'Aufenthalt: {tier}', 'Geschätzter Gesamtpreis laut Website: {total}'],
   },
 
@@ -201,7 +210,7 @@ export default {
   location: {
     eyebrow: 'Lage',
     title: 'Mitten im Zentrum, <em>alles in Gehweite</em>',
-    lead: 'Camelot City liegt im Zentrum von Armenia, dem Geschäfts- und Bankenviertel der Stadt, nur wenige Gehminuten von der Plaza de Bolívar entfernt. Von hier fahren Busse und Taxis in das ganze Quindío.',
+    lead: 'Das Hotel Camelot liegt im Zentrum von Armenia, dem Geschäfts- und Bankenviertel der Stadt, nur wenige Gehminuten von der Plaza de Bolívar entfernt. Von hier fahren Busse und Taxis in das ganze Quindío.',
     items: [
       { label: 'Plaza de Bolívar und Kathedrale', value: '≈ 8 Min. zu Fuß' },
       { label: 'Calle Real (Fußgängerzone Carrera 14)', value: '≈ 5 Min. zu Fuß' },
@@ -215,6 +224,7 @@ export default {
     mapTitle: 'Karte des Zentrums von Armenia, Quindío',
     exact: 'Den genauen Standort senden wir Ihnen mit der Buchungsbestätigung.',
     directions: 'Route planen',
+    more: 'Entfernungen und Anreise ansehen',
   },
 
   guideTeaser: {
@@ -243,7 +253,7 @@ export default {
     eyebrow: 'Häufige Fragen',
     title: 'Was wir <em>am häufigsten gefragt werden</em>',
     items: [
-      { q: 'Wo liegt Camelot City?', a: 'Im Zentrum von Armenia, Quindío, nur wenige Gehminuten von der Plaza de Bolívar, der Calle Real und dem Bankenviertel entfernt. Den genauen Standort und die Wegbeschreibung senden wir Ihnen mit der Buchungsbestätigung.' },
+      { q: 'Wo liegt das Hotel Camelot Armenia?', a: 'Im Zentrum von Armenia, Quindío, nur wenige Gehminuten von der Plaza de Bolívar, der Calle Real und dem Bankenviertel entfernt. Den genauen Standort und die Wegbeschreibung senden wir Ihnen mit der Buchungsbestätigung.' },
       { q: 'Was unterscheidet einen kurzen, mittleren und langen Aufenthalt?', a: 'Es ist dasselbe Zimmer zu unterschiedlichen Preisen: Kurzaufenthalte (1 bis 6 Nächte) werden pro Nacht berechnet, mittlere Aufenthalte (7 bis 29 Nächte) erhalten {mediumPct} % Rabatt, und Langzeitaufenthalte (ab 30 Nächten) haben einen Monatspreis inklusive Nebenkosten und eine schriftliche Vereinbarung.' },
       { q: 'Wann sind Check-in und Check-out?', a: 'Check-in ist ab {checkin} Uhr, Check-out bis {checkout} Uhr. Wenn Sie früher ankommen oder später abreisen möchten, schreiben Sie uns: Je nach Verfügbarkeit finden wir eine Lösung.' },
       { q: 'Haben die Zimmer ein eigenes Bad?', a: 'Ja. Alle Zimmer sind privat und verfügen über ein eigenes Bad, Bettwäsche, Handtücher und WLAN.' },
@@ -255,6 +265,10 @@ export default {
       { q: 'Gibt es Parkplätze?', a: 'Fragen Sie uns nach der Verfügbarkeit. Im Zentrum gibt es öffentliche Parkplätze nur wenige Straßen entfernt.' },
       { q: 'Wie lauten die Stornierungsbedingungen?', a: 'Kurzaufenthalte: kostenlos bis 72 Stunden vor Anreise. Mittlere Aufenthalte: bis 7 Tage vorher. Langzeitaufenthalte: bis 14 Tage vorher. Alle Einzelheiten finden Sie in unseren Richtlinien.' },
       { q: 'Ist das Zentrum von Armenia sicher?', a: 'Es ist das belebteste Viertel der Stadt, mit Geschäften, Banken und Verkehrsanbindung. Wie in jedem Stadtzentrum empfehlen wir nachts die üblichen Vorsichtsmaßnahmen; bei Ihrer Ankunft geben wir Ihnen gern ein paar Tipps.' },
+      { q: 'Was kostet eine Übernachtung im Hotel Camelot Armenia?', a: 'Ab {fromNight} pro Nacht im Einzelzimmer mit eigenem Bad und WLAN. Ab {mediumFrom} Nächten gibt es {mediumPct} % Rabatt und ab {longFrom} Nächten einen Monatspreis. Hier finden Sie alle <a href="{ratesUrl}">Preise des Hotels</a>.' },
+      { q: 'Ist es ein günstiges Hotel in Armenia, Quindío?', a: 'Ja. Wir bieten wettbewerbsfähige Preise für das Zentrum von Armenia, ohne versteckte Kosten: Der Preis, den wir Ihnen schriftlich bestätigen, ist der Preis, den Sie zahlen.' },
+      { q: 'Wie weit ist es zum Parque del Café, nach Salento und zum Flughafen?', a: 'Der Parque del Café liegt etwa 30 Autominuten entfernt, Salento und das Valle de Cocora etwa 55 Minuten und der Flughafen El Edén etwa 25 Minuten. Sehen Sie sich <a href="{nearUrl}">alle Entfernungen</a> an.' },
+      { q: 'Gibt es Zimmer für Familien und Gruppen?', a: 'Ja. Das Zimmer Tafelrunde bietet Platz für bis zu 5 Gäste, das Zimmer Bruderschaft für bis zu 3. Für größere Gruppen kombinieren wir mehrere Zimmer.' },
     ],
   },
 
@@ -285,20 +299,20 @@ export default {
   },
 
   footer: {
-    tagline: 'Unterkunft im Zentrum von Armenia, Quindío. Kurze, mittlere und lange Aufenthalte.',
+    tagline: 'Günstiges Hotel im Zentrum von Armenia, Quindío. Kurze, mittlere und lange Aufenthalte.',
     explore: 'Entdecken',
     legalTitle: 'Richtlinien',
     contactTitle: 'Kontakt',
     rnt: 'RNT',
     rntPending: 'RNT in Bearbeitung',
-    escnna: 'Camelot City lehnt die sexuelle Ausbeutung und den sexuellen Missbrauch von Kindern und Jugendlichen entschieden ab. Gesetz 679 von 2001 und Gesetz 1336 von 2009.',
+    escnna: 'Das Hotel Camelot lehnt die sexuelle Ausbeutung und den sexuellen Missbrauch von Kindern und Jugendlichen entschieden ab. Gesetz 679 von 2001 und Gesetz 1336 von 2009.',
     rights: 'Alle Rechte vorbehalten.',
     madeBy: 'Website von',
     links: { privacy: 'Datenschutz', terms: 'Beherbergungsbedingungen', cancel: 'Stornierung', rules: 'Hausordnung', escnna: 'ESCNNA-Prävention', a11y: 'Barrierefreiheit', credits: 'Bildnachweise' },
   },
 
   places: {
-    plaza: { name: 'Plaza de Bolívar und Kathedrale', desc: 'Das Herz von Armenia: die dreieckige Kathedrale, das Monumento al Esfuerzo und das lebendige Treiben im Zentrum – nur wenige Gehminuten von Camelot City entfernt.', tip: 'Schlendern Sie bei Sonnenuntergang über den Platz und folgen Sie der Calle Real (Carrera 14) bis zum Parque Sucre.' },
+    plaza: { name: 'Plaza de Bolívar und Kathedrale', desc: 'Das Herz von Armenia: die dreieckige Kathedrale, das Monumento al Esfuerzo und das lebendige Treiben im Zentrum – nur wenige Gehminuten vom Hotel Camelot entfernt.', tip: 'Schlendern Sie bei Sonnenuntergang über den Platz und folgen Sie der Calle Real (Carrera 14) bis zum Parque Sucre.' },
     parquevida: { name: 'Parque de la Vida', desc: 'Die grüne Lunge der Stadt: Seen, Wasserfälle, Brücken und Wege durch Haine aus Guadua-Bambus.', tip: 'Ideal für einen Spaziergang oder eine Joggingrunde am Morgen.' },
     museo: { name: 'Museo del Oro Quimbaya', desc: 'Goldschmiedekunst und Keramik des Quimbaya-Volkes in einem Backsteinbau des Architekten Rogelio Salmona.', tip: 'Prüfen Sie vor dem Besuch die offiziellen Öffnungszeiten; der Eintritt ist meist frei.' },
     botanico: { name: 'Jardín Botánico und Mariposario', desc: 'In Calarcá: Andenwald, Hängebrücken und ein Schmetterlingshaus in Form eines Schmetterlings.', tip: 'Kommen Sie früh: In der Morgensonne sind die Schmetterlinge am aktivsten.' },
@@ -310,7 +324,7 @@ export default {
 
   guide: {
     h1: 'Reiseführer für Armenia und das Quindío',
-    lead: 'Alles, was Sie von Camelot City aus unternehmen können: vom Zentrum Armenias bis zu den Dörfern und Tälern der Kaffeekulturlandschaft.',
+    lead: 'Alles, was Sie vom Hotel Camelot aus unternehmen können: vom Zentrum Armenias bis zu den Dörfern und Tälern der Kaffeekulturlandschaft.',
     introTitle: 'Armenia, die „Wunderstadt“',
     intro: [
       'Armenia ist die Hauptstadt des Departamento Quindío und eines der Tore zur Kaffeekulturlandschaft Kolumbiens (Paisaje Cultural Cafetero), die 2011 von der UNESCO zum Weltkulturerbe erklärt wurde. Die Stadt liegt auf rund 1.480 Metern über dem Meeresspiegel und genießt das ganze Jahr über ein mildes Klima.',
@@ -322,7 +336,7 @@ export default {
       { title: 'Mit dem Bus', text: 'Am Busbahnhof Terminal de Transportes de Armenia kommen Busse aus Bogotá, Medellín, Cali und Pereira an; von dort fahren regelmäßig Busse nach Salento, Filandia, Montenegro und Calarcá.' },
       { title: 'Mit dem Auto', text: 'Je nach Verkehr und Wetter liegt Armenia etwa dreieinhalb Stunden von Cali, rund 6 Stunden von Medellín und 6 bis 8 Stunden von Bogotá entfernt. Pereira erreichen Sie in etwa einer Stunde.' },
     ],
-    placesTitle: 'Was Sie rund um Camelot City unternehmen können',
+    placesTitle: 'Was Sie rund um das Hotel Camelot unternehmen können',
     placesLead: 'Ungefähre Zeiten ab dem Zentrum von Armenia. Bitte prüfen Sie vor dem Besuch Öffnungszeiten und Preise bei den offiziellen Quellen.',
     walk: 'zu Fuß',
     car: 'mit dem Auto',
@@ -390,6 +404,83 @@ export default {
     cta: 'Mein Monatsangebot anfordern',
   },
 
+  rates: {
+    h1: 'Günstiges Hotel im Zentrum von Armenia, Quindío',
+    lead: 'Private Zimmer mit eigenem Bad und WLAN ab {fromNight} pro Nacht. Klare, wettbewerbsfähige Preise für das Zentrum von Armenia – mit Rabatt ab {mediumFrom} Nächten und Monatspreis ab {longFrom} Nächten.',
+    introTitle: 'Fairer Preis, kein Kleingedrucktes',
+    intro: [
+      'Das Hotel Camelot Armenia ist für alle gedacht, die ein günstiges und gut gelegenes Hotel in Armenia, Quindío, suchen: ein privates, sauberes und ruhiges Zimmer mit eigenem Bad, Warmwasser und WLAN, nur wenige Gehminuten von der Plaza de Bolívar entfernt. Sie zahlen für das, was Sie nutzen – ohne Aufschläge für Leistungen, die Sie nicht brauchen.',
+      'Unsere Preise bleiben im Vergleich zu den Hotels im Zentrum von Armenia wettbewerbsfähig, und wir bestätigen Ihnen den Endpreis schriftlich vor der Buchung. Was wir anbieten, ist das, was Sie zahlen: keine Überraschungen bei der Anreise oder Abreise.',
+    ],
+    tableTitle: 'Preise pro Zimmer',
+    tableLead: 'Preise pro Zimmer, nicht pro Person. Der Preis für 7 Nächte enthält bereits den Rabatt von {mediumPct} %.',
+    cols: { room: 'Zimmer', night: 'Pro Nacht', week: '7 Nächte', month: 'Pro Monat' },
+    saveTitle: 'Drei Wege, weniger zu zahlen',
+    save: [
+      { title: 'Direkt buchen', text: 'Schreiben Sie uns per WhatsApp oder über diese Seite: ohne Plattformgebühren und mit schriftlich bestätigtem Preis.' },
+      { title: '{mediumFrom} Nächte oder länger bleiben', text: 'Ab {mediumFrom} Nächten ziehen wir automatisch {mediumPct} % vom Preis pro Nacht ab.' },
+      { title: 'Monatspreis', text: 'Ab {longFrom} Nächten zahlen Sie einen Monatspreis ab {fromMonth} – Nebenkosten, WLAN und Reinigung inklusive.' },
+    ],
+    includedTitle: 'In allen Preisen enthalten',
+    forTitle: 'Ein Zimmer für jede Reise',
+    for: [
+      { title: 'Alleinreisende und Geschäftsreisende', text: 'Das Zimmer Knappe ist die günstigste Option: kompakt und ruhig, mit WLAN zum Arbeiten. Wir stellen elektronische Rechnungen aus.' },
+      { title: 'Paare', text: 'Das Zimmer Ritter mit Doppelbett ist die ideale Basis, um die Kaffeeregion zu erkunden und sich danach im Zentrum zu erholen.' },
+      { title: 'Freunde und kleine Familien', text: 'Das Zimmer Bruderschaft verbindet ein Doppelbett und ein Einzelbett für drei Personen in einem Raum.' },
+      { title: 'Familien und Gruppen', text: 'Das Zimmer Tafelrunde bietet Platz für bis zu fünf Gäste. Für größere Gruppen fragen Sie uns nach mehreren Zimmern.' },
+    ],
+    faqTitle: 'Fragen zu den Preisen',
+    faq: [
+      { q: 'Was kostet eine Nacht im Hotel Camelot Armenia?', a: 'Die Preise liegen zwischen {fromNight} und {toNight} pro Nacht, je nach Zimmer und Anzahl der Gäste. Es sind Preise pro Zimmer, eigenes Bad und WLAN inklusive.' },
+      { q: 'Wie bekomme ich den besten Preis?', a: 'Buchen Sie direkt bei uns und bleiben Sie, wenn möglich, länger: Ab {mediumFrom} Nächten gibt es {mediumPct} % Rabatt, und ab {longFrom} Nächten gilt der Monatspreis.' },
+      { q: 'Sind Steuern im Preis enthalten?', a: 'Die Preise werden in kolumbianischen Pesos abgerechnet und enthalten die anfallenden Steuern. Wenn Sie als Ausländer nicht in Kolumbien ansässig sind, fragen Sie uns nach der im kolumbianischen Steuerrecht vorgesehenen Befreiung von der Mehrwertsteuer (IVA) auf Übernachtungen.' },
+      { q: 'Muss ich für die Buchung eine Anzahlung leisten?', a: 'Kurze und mittlere Aufenthalte werden mit einer Anzahlung von {deposit} % bestätigt. Langzeitaufenthalte mit der ersten Monatsmiete und einer rückzahlbaren Kaution.' },
+      { q: 'Ändern sich die Preise in der Hochsaison?', a: 'Sie können an langen Wochenenden, in der Karwoche, in den Ferien zur Jahresmitte und zum Jahresende variieren, wenn das Quindío mehr Besucher empfängt. Deshalb bestätigen wir Ihnen den Endpreis schriftlich, bevor Sie zahlen.' },
+      { q: 'Gibt es Preise für Unternehmen und Gruppen?', a: 'Ja. Nennen Sie uns Ihre Reisedaten und die Personenzahl, und wir senden Ihnen ein Angebot. Wir stellen elektronische Rechnungen auf den Namen Ihres Unternehmens aus.' },
+    ],
+    ctaTitle: 'Verfügbarkeit und Endpreis anfragen',
+    cta: 'Meinen Preis berechnen',
+  },
+
+  near: {
+    h1: 'Hotel im Zentrum von Armenia: Lage und Entfernungen',
+    lead: 'Das Hotel Camelot Armenia liegt mitten im Stadtzentrum: zu Fuß zur Plaza de Bolívar und zur Calle Real und nur Minuten vom Busbahnhof, vom Flughafen El Edén und vom Parque del Café entfernt.',
+    introTitle: 'Warum im Zentrum übernachten',
+    intro: [
+      'Das Zentrum ist der am besten angebundene Teil von Armenia: Hier liegen Banken, Geschäfte, Notariate, Behörden und Restaurants, und von hier fahren Taxis und Busse in alle Gemeinden des Quindío. Wer im Zentrum übernachtet, spart Zeit und Wege.',
+      'Vom Hotel Camelot aus erreichen Sie zu Fuß die Plaza de Bolívar, die Kathedrale und die Calle Real – und in weniger als einer Stunde Salento, das Valle de Cocora, Filandia, den Parque del Café und PANACA. Eine praktische und günstige Basis, um die Kaffeeregion zu erkunden, ohne das Hotel zu wechseln.',
+    ],
+    cityTitle: 'In Armenia',
+    cityLead: 'Ungefähre Zeiten ab dem Zentrum; sie hängen vom Verkehr ab.',
+    regionTitle: 'Sehenswürdigkeiten im Quindío',
+    regionLead: 'Ungefähre Zeiten und Entfernungen ab dem Zentrum von Armenia.',
+    places: {
+      terminal: 'Busbahnhof von Armenia (Terminal de Transportes)',
+      airport: 'Internationaler Flughafen El Edén (AXM)',
+      uniquindio: 'Universität des Quindío',
+      hospital: 'Universitätsklinikum San Juan de Dios',
+      convention: 'Kongresszentrum von Armenia',
+      stadium: 'Stadion Centenario',
+      malls: 'Einkaufszentren Unicentro und Portal del Quindío',
+      pereira: 'Pereira und Flughafen Matecaña (PEI)',
+    },
+    whoTitle: 'Eine Lage, die zu allem passt',
+    who: [
+      { title: 'Reisen durch die Kaffeeregion', text: 'Brechen Sie früh nach Salento, Cocora, Filandia oder zum Parque del Café auf und schlafen Sie wieder im Zentrum – mit Restaurants und Cafés gleich um die Ecke.' },
+      { title: 'Arbeit und Behördengänge', text: 'Banken, Notariate, Behörden und Geschäfte in wenigen Gehminuten. Ideal für Geschäftsreisen, Erledigungen und Kundenbesuche.' },
+      { title: 'Gesundheit und Studium', text: 'Die Kliniken, Krankenhäuser und Universitäten der Stadt sind vom Zentrum aus in wenigen Minuten mit Taxi oder Bus erreichbar.' },
+    ],
+    faqTitle: 'Fragen zur Lage',
+    faq: [
+      { q: 'Wo genau liegt das Hotel Camelot Armenia?', a: 'Im Zentrum von Armenia, Quindío, nur wenige Gehminuten von der Plaza de Bolívar und der Calle Real entfernt. Die genaue Adresse und den Standort senden wir Ihnen per WhatsApp, sobald Ihre Buchung bestätigt ist.' },
+      { q: 'Wie weit ist es zum Parque del Café?', a: 'Etwa 30 Minuten mit dem Auto (rund 13 km), in der Gemeinde Montenegro. Sie können ein Taxi nehmen oder die Busse, die am Busbahnhof abfahren.' },
+      { q: 'Wie weit ist der Flughafen El Edén entfernt?', a: 'Etwa 25 Minuten mit dem Taxi. Wenn Sie über den Flughafen Matecaña in Pereira anreisen, dauert die Fahrt etwa eine Stunde.' },
+      { q: 'Kann ich vom Hotel aus Salento und das Valle de Cocora besuchen?', a: 'Ja. Vom Busbahnhof fahren häufig Busse nach Salento; die Fahrt dauert etwa eine Stunde. Am Hauptplatz von Salento steigen Sie in einen Willys-Jeep zum Valle de Cocora um.' },
+      { q: 'Gibt es Restaurants, Banken und Supermärkte in der Nähe?', a: 'Ja. Das Zentrum ist das Geschäfts- und Bankenviertel von Armenia: Geldautomaten, Restaurants, Cafés, Apotheken und Supermärkte finden Sie in wenigen Gehminuten.' },
+    ],
+    cta: 'Ihr Hotel im Zentrum buchen',
+  },
+
   legal: {
     h1: 'Richtlinien und Hausordnung',
     lead: 'Klare Regeln für einen entspannten Aufenthalt. Bei Fragen schreiben Sie uns gern.',
@@ -400,7 +491,7 @@ export default {
       {
         id: 'privacidad',
         title: 'Datenschutzerklärung und Datenverarbeitung',
-        html: `<p>Diese Richtlinie gilt für die personenbezogenen Daten, die Camelot City (im Folgenden „Camelot City“), eine Unterkunft in Armenia, Quindío, Kolumbien, erhebt. Sie entspricht dem Gesetz 1581 von 2012, dem Dekret 1074 von 2015 und den übrigen Vorschriften zum Schutz personenbezogener Daten.</p>
+        html: `<p>Diese Richtlinie gilt für die personenbezogenen Daten, die das Hotel Camelot Armenia (im Folgenden „Hotel Camelot“), eine Unterkunft in Armenia, Quindío, Kolumbien, erhebt. Sie entspricht dem Gesetz 1581 von 2012, dem Dekret 1074 von 2015 und den übrigen Vorschriften zum Schutz personenbezogener Daten.</p>
 <h3>Verantwortliche Stelle</h3>
 <p>{businessName} · NIT/C.C. {nit} · Armenia, Quindío, Kolumbien · E-Mail: {email} · WhatsApp: {phone}.</p>
 <h3>Welche Daten wir verarbeiten</h3>
@@ -440,8 +531,8 @@ export default {
       {
         id: 'escnna',
         title: 'Prävention der sexuellen Ausbeutung von Kindern und Jugendlichen',
-        html: `<p><strong>Hinweis:</strong> In Umsetzung von Artikel 17 des Gesetzes 679 von 2001 weist Camelot City den Gast darauf hin, dass die sexuelle Ausbeutung und der sexuelle Missbrauch Minderjähriger in Kolumbien nach geltendem Recht straf- und verwaltungsrechtlich geahndet werden.</p>
-<p>Camelot City hält das Gesetz 1336 von 2009 und den Verhaltenskodex gegen die kommerzielle sexuelle Ausbeutung von Kindern und Jugendlichen (ESCNNA) ein. Minderjährigen ist der Zutritt ohne ihre Eltern oder einen bevollmächtigten Erwachsenen nicht gestattet. Melden Sie jeden Verdacht: ICBF-Linie 141 (kolumbianisches Familienwohlfahrtsinstitut), Notruf 123 der Nationalpolizei oder unter <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
+        html: `<p><strong>Hinweis:</strong> In Umsetzung von Artikel 17 des Gesetzes 679 von 2001 weist das Hotel Camelot den Gast darauf hin, dass die sexuelle Ausbeutung und der sexuelle Missbrauch Minderjähriger in Kolumbien nach geltendem Recht straf- und verwaltungsrechtlich geahndet werden.</p>
+<p>Das Hotel Camelot hält das Gesetz 1336 von 2009 und den Verhaltenskodex gegen die kommerzielle sexuelle Ausbeutung von Kindern und Jugendlichen (ESCNNA) ein. Minderjährigen ist der Zutritt ohne ihre Eltern oder einen bevollmächtigten Erwachsenen nicht gestattet. Melden Sie jeden Verdacht: ICBF-Linie 141 (kolumbianisches Familienwohlfahrtsinstitut), Notruf 123 der Nationalpolizei oder unter <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
       },
       {
         id: 'accesibilidad',
@@ -458,10 +549,10 @@ export default {
 
   merlin: {
     name: 'Merlin',
-    role: 'Digitaler Concierge von Camelot City',
+    role: 'Digitaler Concierge des Hotel Camelot',
     open: 'Concierge Merlin öffnen',
     close: 'Concierge schließen',
-    greeting: 'Willkommen in Camelot City! Ich bin Merlin. Fragen Sie mich alles rund um Ihren Aufenthalt oder wählen Sie ein Thema.',
+    greeting: 'Willkommen im Hotel Camelot! Ich bin Merlin. Fragen Sie mich alles rund um Ihren Aufenthalt oder wählen Sie ein Thema.',
     placeholder: 'Ihre Frage …',
     send: 'Senden',
     fallback: 'Diese Frage verdient einen Gastgeber aus Fleisch und Blut. Soll ich Sie mit ihm verbinden?',
@@ -478,11 +569,11 @@ export default {
       { id: 'parking', label: 'Parken', kw: ['parken', 'parkplatz', 'parkhaus', 'garage', 'auto', 'motorrad', 'stellplatz', 'mietwagen'], a: 'Fragen Sie uns nach der Verfügbarkeit; im Zentrum gibt es öffentliche Parkplätze nur wenige Straßen entfernt.' },
       { id: 'wifi', label: 'WLAN und Arbeiten', kw: ['wifi', 'wlan', 'internet', 'arbeiten', 'homeoffice', 'remote', 'videocall', 'videokonferenz', 'empfang', 'signal'], a: 'Das WLAN ist für alle Gäste kostenlos. Wenn Sie viel per Videocall arbeiten, fragen Sie uns nach dem Zimmer mit dem besten Empfang.' },
       { id: 'cancel', label: 'Stornierung', kw: ['stornieren', 'stornierung', 'storno', 'absagen', 'rueckerstattung', 'ruckerstattung', 'erstattung', 'umbuchen', 'aendern', 'andern'], a: 'Kurzaufenthalte: kostenlos bis 72 Std. vorher. Mittlere: bis 7 Tage vorher. Lange: bis 14 Tage vorher. Alle Einzelheiten finden Sie in den Richtlinien.', action: 'legal' },
-      { id: 'todo', label: 'Unternehmungen', kw: ['ausflug', 'tour', 'besichtigen', 'sehenswuerdigkeiten', 'sehenswurdigkeiten', 'unternehmungen', 'cocora', 'salento', 'filandia', 'kaffee'], a: 'Valle de Cocora, Salento, Filandia, Parque del Café, PANACA, der Jardín Botánico … alles in weniger als einer Stunde erreichbar. Werfen Sie einen Blick in unseren Reiseführer mit Fahrzeiten ab Camelot City.', action: 'guide' },
+      { id: 'todo', label: 'Unternehmungen', kw: ['ausflug', 'tour', 'besichtigen', 'sehenswuerdigkeiten', 'sehenswurdigkeiten', 'unternehmungen', 'cocora', 'salento', 'filandia', 'kaffee'], a: 'Valle de Cocora, Salento, Filandia, Parque del Café, PANACA, der Jardín Botánico … alles in weniger als einer Stunde erreichbar. Werfen Sie einen Blick in unseren Reiseführer mit Fahrzeiten ab dem Hotel Camelot.', action: 'guide' },
       { id: 'access', label: 'Barrierefreiheit', kw: ['barrierefrei', 'barrierefreiheit', 'rollstuhl', 'treppe', 'treppen', 'aufzug', 'mobilitaet', 'mobilitat', 'behinderung', 'gehbehindert'], a: 'Sagen Sie uns vor der Buchung, was Sie benötigen, und wir informieren Sie genau über Zugänge, Treppen und das am besten geeignete Zimmer.' },
     ],
     actions: { calc: 'Rechner öffnen', long: 'Langzeitaufenthalte ansehen', legal: 'Richtlinien ansehen', guide: 'Reiseführer öffnen' },
-    waMsg: 'Hallo Camelot City, ich komme über Ihre Website und habe eine Frage:',
+    waMsg: 'Hallo Hotel Camelot, ich komme über Ihre Website und habe eine Frage:',
   },
 
   toasts: {

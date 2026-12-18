@@ -8,28 +8,36 @@ export default {
   name: 'Español',
   short: 'ES',
 
-  slugs: { guide: 'guia-armenia-quindio', long: 'estadias-largas', legal: 'politicas' },
+  slugs: { guide: 'guia-armenia-quindio', long: 'estadias-largas', legal: 'politicas', rates: 'hotel-economico-armenia-quindio', near: 'hotel-centro-armenia-ubicacion' },
 
   seo: {
-    siteName: 'Camelot City · Hospedaje en Armenia, Quindío',
+    siteName: 'Hotel Camelot Armenia · Hotel en el centro de Armenia, Quindío',
     home: {
-      title: 'Camelot City | Hospedaje en Armenia, Quindío por noches o meses',
-      description: 'Habitaciones privadas con baño propio y Wi-Fi en el centro de Armenia, Quindío. Estadías cortas, medianas y largas por noche, semana o mes. Reserva directa.',
+      title: 'Hotel Camelot Armenia | Hotel económico en el centro, Quindío',
+      description: 'Hotel Camelot Armenia: hotel económico en el centro de Armenia, Quindío. Habitaciones privadas con baño propio y Wi-Fi desde {fromNight} la noche. Reserva directa.',
+    },
+    rates: {
+      title: 'Hotel económico en Armenia, Quindío: tarifas | Hotel Camelot',
+      description: 'Tarifas del Hotel Camelot Armenia: habitaciones con baño privado y Wi-Fi desde {fromNight} la noche en el centro de Armenia. {mediumPct} % menos desde {mediumFrom} noches y tarifa mensual.',
+    },
+    near: {
+      title: 'Hotel céntrico en Armenia, cerca del Parque del Café | Hotel Camelot',
+      description: 'Hotel en el centro de Armenia, Quindío: a 8 min a pie de la Plaza de Bolívar, a 10 min de la terminal, a 25 del aeropuerto El Edén y a 30 del Parque del Café.',
     },
     guide: {
-      title: 'Qué hacer en Armenia y el Quindío: guía local | Camelot City',
+      title: 'Qué hacer en Armenia y el Quindío: guía local | Hotel Camelot',
       description: 'Guía local de Armenia y el Quindío: Valle de Cocora, Salento, Filandia, Parque del Café, PANACA y más, con tiempos desde el centro de Armenia.',
     },
     long: {
-      title: 'Habitaciones amobladas por meses en Armenia, Quindío | Camelot City',
+      title: 'Habitaciones amobladas por meses en Armenia, Quindío | Hotel Camelot',
       description: 'Habitación privada amoblada por meses en el centro de Armenia: servicios y Wi-Fi incluidos, sin fiador ni codeudor. Ideal para trabajo, salud o estudio.',
     },
     legal: {
-      title: 'Políticas, privacidad y normas de la casa | Camelot City',
-      description: 'Política de privacidad (Ley 1581 de 2012), términos de hospedaje, cancelación, normas de la casa y prevención de la ESCNNA de Camelot City, Armenia, Quindío.',
+      title: 'Políticas, privacidad y normas de la casa | Hotel Camelot Armenia',
+      description: 'Política de privacidad (Ley 1581 de 2012), términos de hospedaje, cancelación, normas de la casa y prevención de la ESCNNA del Hotel Camelot Armenia, Quindío.',
     },
-    notFound: { title: 'Página no encontrada | Camelot City', description: 'Esta página no existe. Vuelve al inicio de Camelot City, hospedaje en Armenia.' },
-    keywords: 'hospedaje Armenia Quindío, hotel centro Armenia, habitaciones por noche Armenia, habitaciones amobladas por meses Armenia, estadías largas Armenia, alojamiento Eje Cafetero, dónde dormir en Armenia Colombia',
+    notFound: { title: 'Página no encontrada | Hotel Camelot Armenia', description: 'Esta página no existe. Vuelve al inicio del Hotel Camelot Armenia, hotel en el centro de Armenia, Quindío.' },
+    keywords: 'Hotel Camelot Armenia, hotel Camelot, hotel en Armenia Quindío, hoteles en Armenia Quindío, hotel económico Armenia, hoteles baratos en Armenia Quindío, hotel centro Armenia, hotel cerca de la Plaza de Bolívar Armenia, hotel cerca del Parque del Café, hotel cerca del aeropuerto El Edén, hotel cerca de la terminal de Armenia, hospedaje Armenia Quindío, alojamiento Armenia Quindío, habitaciones por noche Armenia, habitaciones amobladas por meses Armenia, estadías largas Armenia, hotel familiar Armenia, hotel para grupos Armenia, hotel Eje Cafetero, dónde dormir en Armenia Colombia',
   },
 
   nav: {
@@ -55,18 +63,18 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Camelot City · Hospedaje en el centro de Armenia, Quindío',
+    eyebrow: 'Hotel Camelot Armenia · Hotel en el centro de Armenia, Quindío',
     title: 'Tu castillo en el <em>corazón del Eje Cafetero</em>',
-    lead: 'Habitaciones privadas tipo hotel para quedarte una noche, una temporada o varios meses. A pocas cuadras de la Plaza de Bolívar y con todo el Quindío a tu alcance.',
+    lead: 'Hotel económico en el centro de Armenia: habitaciones privadas con baño propio para quedarte una noche, una temporada o varios meses. A pocas cuadras de la Plaza de Bolívar y con todo el Quindío a tu alcance.',
     ctaPrimary: 'Calcular mi estadía',
     ctaSecondary: 'Ver habitaciones',
-    chips: ['{rooms} habitaciones privadas', 'Baño privado', 'Wi-Fi', 'Tarifas por noche, semana o mes'],
+    chips: ['{rooms} habitaciones privadas', 'Baño privado', 'Wi-Fi', 'Desde {fromNight} la noche'],
     slides: [
       'Vista aérea de la Plaza de Bolívar en el centro de Armenia, Quindío',
       'Palmas de cera en el Valle de Cocora, Salento, Quindío',
       'Fachadas de colores en Filandia, Quindío',
     ],
-    scroll: 'Descubre Camelot City',
+    scroll: 'Descubre el Hotel Camelot',
   },
 
   stays: {
@@ -117,6 +125,7 @@ export default {
     illustrative: 'Imagen ilustrativa',
     indicative: 'Tarifa indicativa',
     ask: 'Consultar esta habitación',
+    allRates: 'Ver precios de todas las habitaciones',
     items: {
       escudero: { name: 'Escudero', type: 'Habitación sencilla', desc: 'Compacta y tranquila, pensada para quien viaja solo por trabajo o turismo.', alt: 'Habitación sencilla con cama doble y lámparas de noche' },
       caballero: { name: 'Caballero', type: 'Habitación doble', desc: 'Cama doble y espacio para dos. La favorita de las parejas y de las estadías largas.', alt: 'Habitación doble con cama amplia y luz cálida' },
@@ -131,7 +140,7 @@ export default {
     lead: 'Tomamos lo mejor de la leyenda artúrica y lo convertimos en hospitalidad cafetera.',
     items: [
       { key: 'excalibur', name: 'Excalibur', title: 'Llegar es fácil', desc: 'Sin espadas en la piedra: antes de tu llegada te enviamos por WhatsApp la ubicación, el horario y las instrucciones paso a paso.' },
-      { key: 'grial', name: 'El Grial', title: 'Café de origen', desc: 'El verdadero grial del Quindío se sirve en taza. Te contamos dónde tomar el mejor café de especialidad cerca de Camelot City.' },
+      { key: 'grial', name: 'El Grial', title: 'Café de origen', desc: 'El verdadero grial del Quindío se sirve en taza. Te contamos dónde tomar el mejor café de especialidad cerca del Hotel Camelot.' },
       { key: 'mesa', name: 'Mesa Redonda', title: 'Trato de igual a igual', desc: 'Tarifas claras, sin letra pequeña ni cobros sorpresa. Lo que cotizamos es lo que pagas.' },
       { key: 'avalon', name: 'Avalon', title: 'Descanso de verdad', desc: 'Ropa de cama limpia, silencio nocturno y, si lo pides, una habitación interior lejos del ruido de la calle.' },
       { key: 'merlin', name: 'Merlín', title: 'Un conserje que sabe', desc: 'Merlín, nuestro asistente, responde al instante en cinco idiomas, y detrás hay un anfitrión real que conoce cada rincón del Quindío.' },
@@ -186,7 +195,7 @@ export default {
     invalid: 'Elige una fecha de salida posterior a la llegada.',
     capacity: 'Capacidad máxima de esta habitación: {n}. Te sugerimos la habitación {room} o dos habitaciones.',
     pickDates: 'Elige tus fechas para ver la tarifa.',
-    waIntro: 'Hola, Camelot City. Quiero consultar disponibilidad:',
+    waIntro: 'Hola, Hotel Camelot. Quiero consultar disponibilidad:',
     waLines: ['Llegada: {in}', 'Salida: {out} ({nights})', 'Huéspedes: {guests}', 'Habitación: {room}', 'Estadía: {tier}', 'Total estimado en la web: {total}'],
   },
 
@@ -201,7 +210,7 @@ export default {
   location: {
     eyebrow: 'Ubicación',
     title: 'En el centro, <em>a pocas cuadras de todo</em>',
-    lead: 'Camelot City está en el centro de Armenia, la zona comercial y bancaria de la ciudad, a pocas cuadras de la Plaza de Bolívar. Desde aquí salen los buses y taxis hacia todo el Quindío.',
+    lead: 'El Hotel Camelot está en el centro de Armenia, la zona comercial y bancaria de la ciudad, a pocas cuadras de la Plaza de Bolívar. Desde aquí salen los buses y taxis hacia todo el Quindío.',
     items: [
       { label: 'Plaza de Bolívar y Catedral', value: '≈ 8 min a pie' },
       { label: 'Calle Real (Carrera 14 peatonal)', value: '≈ 5 min a pie' },
@@ -215,6 +224,7 @@ export default {
     mapTitle: 'Mapa del centro de Armenia, Quindío',
     exact: 'Te enviamos la ubicación exacta al confirmar tu reserva.',
     directions: 'Cómo llegar',
+    more: 'Ver distancias y cómo llegar',
   },
 
   guideTeaser: {
@@ -243,7 +253,7 @@ export default {
     eyebrow: 'Preguntas frecuentes',
     title: 'Lo que más <em>nos preguntan</em>',
     items: [
-      { q: '¿Dónde queda Camelot City?', a: 'En el centro de Armenia, Quindío, a pocas cuadras de la Plaza de Bolívar, la Calle Real y la zona bancaria. Te enviamos la ubicación exacta y las indicaciones al confirmar la reserva.' },
+      { q: '¿Dónde queda el Hotel Camelot Armenia?', a: 'En el centro de Armenia, Quindío, a pocas cuadras de la Plaza de Bolívar, la Calle Real y la zona bancaria. Te enviamos la ubicación exacta y las indicaciones al confirmar la reserva.' },
       { q: '¿Qué diferencia hay entre estadía corta, mediana y larga?', a: 'Es la misma habitación con distinta tarifa: la corta (1 a 6 noches) se cobra por noche; la mediana (7 a 29 noches) tiene {mediumPct} % de descuento; la larga (30 noches o más) tiene tarifa mensual con servicios incluidos y un acuerdo por escrito.' },
       { q: '¿A qué hora es la llegada y la salida?', a: 'La llegada es desde las {checkin} y la salida hasta las {checkout}. Si llegas antes o sales más tarde, escríbenos: lo acomodamos según disponibilidad.' },
       { q: '¿Las habitaciones tienen baño privado?', a: 'Sí. Todas las habitaciones son privadas, con baño propio, ropa de cama, toallas y Wi-Fi.' },
@@ -255,6 +265,10 @@ export default {
       { q: '¿Tienen parqueadero?', a: 'Pregúntanos por la disponibilidad. En el centro hay parqueaderos públicos a pocas cuadras.' },
       { q: '¿Cuál es la política de cancelación?', a: 'Estadías cortas: sin costo hasta 72 horas antes de la llegada. Medianas: hasta 7 días antes. Largas: hasta 14 días antes. Encuentra el detalle en nuestras políticas.' },
       { q: '¿Es seguro el centro de Armenia?', a: 'Es la zona más activa de la ciudad, con comercio, bancos y transporte. Como en cualquier centro urbano, recomendamos precauciones básicas de noche; con gusto te damos consejos al llegar.' },
+      { q: '¿Cuánto cuesta hospedarse en el Hotel Camelot Armenia?', a: 'Desde {fromNight} la noche en habitación sencilla con baño privado y Wi-Fi. Desde {mediumFrom} noches hay {mediumPct} % de descuento y desde {longFrom} noches, tarifa mensual. Mira todas las <a href="{ratesUrl}">tarifas del hotel</a>.' },
+      { q: '¿Es un hotel económico en Armenia, Quindío?', a: 'Sí. Ofrecemos tarifas competitivas para el centro de Armenia y sin cobros sorpresa: el valor que te confirmamos por escrito es el que pagas.' },
+      { q: '¿Qué tan cerca está del Parque del Café, de Salento y del aeropuerto?', a: 'El Parque del Café queda a unos 30 minutos en carro, Salento y el Valle de Cocora a cerca de 55 minutos y el aeropuerto El Edén a unos 25 minutos. Consulta <a href="{nearUrl}">todas las distancias</a>.' },
+      { q: '¿Tienen habitaciones para familias y grupos?', a: 'Sí. La habitación Mesa Redonda aloja hasta 5 huéspedes y la Hermandad hasta 3. Para grupos más grandes combinamos varias habitaciones.' },
     ],
   },
 
@@ -285,20 +299,20 @@ export default {
   },
 
   footer: {
-    tagline: 'Hospedaje en el centro de Armenia, Quindío. Estadías cortas, medianas y largas.',
+    tagline: 'Hotel económico en el centro de Armenia, Quindío. Estadías cortas, medianas y largas.',
     explore: 'Explora',
     legalTitle: 'Políticas',
     contactTitle: 'Contacto',
     rnt: 'RNT',
     rntPending: 'RNT en trámite',
-    escnna: 'Camelot City rechaza la explotación y el abuso sexual de niñas, niños y adolescentes. Ley 679 de 2001 y Ley 1336 de 2009.',
+    escnna: 'El Hotel Camelot rechaza la explotación y el abuso sexual de niñas, niños y adolescentes. Ley 679 de 2001 y Ley 1336 de 2009.',
     rights: 'Todos los derechos reservados.',
     madeBy: 'Sitio hecho por',
     links: { privacy: 'Privacidad', terms: 'Términos de hospedaje', cancel: 'Cancelación', rules: 'Normas de la casa', escnna: 'Prevención ESCNNA', a11y: 'Accesibilidad', credits: 'Créditos de imágenes' },
   },
 
   places: {
-    plaza: { name: 'Plaza de Bolívar y Catedral', desc: 'El corazón de Armenia: la catedral de forma triangular, el Monumento al Esfuerzo y la vida del centro, a pocas cuadras de Camelot City.', tip: 'Recórrela al atardecer y sigue por la Calle Real (Carrera 14) hasta el Parque Sucre.' },
+    plaza: { name: 'Plaza de Bolívar y Catedral', desc: 'El corazón de Armenia: la catedral de forma triangular, el Monumento al Esfuerzo y la vida del centro, a pocas cuadras del Hotel Camelot.', tip: 'Recórrela al atardecer y sigue por la Calle Real (Carrera 14) hasta el Parque Sucre.' },
     parquevida: { name: 'Parque de la Vida', desc: 'El gran pulmón verde de la ciudad: lagos, cascadas, puentes y senderos entre guaduales.', tip: 'Ideal para caminar o trotar en la mañana.' },
     museo: { name: 'Museo del Oro Quimbaya', desc: 'Orfebrería y cerámica del pueblo Quimbaya en un edificio de ladrillo del arquitecto Rogelio Salmona.', tip: 'Revisa los horarios oficiales antes de ir; suele tener entrada gratuita.' },
     botanico: { name: 'Jardín Botánico y Mariposario', desc: 'En Calarcá: bosque andino, puentes colgantes y un mariposario con forma de mariposa.', tip: 'Ve temprano: las mariposas están más activas con el sol de la mañana.' },
@@ -310,7 +324,7 @@ export default {
 
   guide: {
     h1: 'Guía de Armenia y el Quindío',
-    lead: 'Todo lo que puedes hacer desde Camelot City: del centro de Armenia a los pueblos y valles del Paisaje Cultural Cafetero.',
+    lead: 'Todo lo que puedes hacer desde el Hotel Camelot: del centro de Armenia a los pueblos y valles del Paisaje Cultural Cafetero.',
     introTitle: 'Armenia, la Ciudad Milagro',
     intro: [
       'Armenia es la capital del Quindío y una de las puertas de entrada al Paisaje Cultural Cafetero de Colombia, declarado Patrimonio de la Humanidad por la UNESCO en 2011. Está a unos 1.480 metros sobre el nivel del mar y tiene clima templado todo el año.',
@@ -322,7 +336,7 @@ export default {
       { title: 'En bus', text: 'La Terminal de Transportes de Armenia recibe buses desde Bogotá, Medellín, Cali y Pereira, y de ahí salen con frecuencia los buses hacia Salento, Filandia, Montenegro y Calarcá.' },
       { title: 'En carro', text: 'Armenia queda a unas 3 horas y media de Cali, alrededor de 6 de Medellín y entre 6 y 8 de Bogotá, según el tráfico y el clima. Pereira está a cerca de una hora.' },
     ],
-    placesTitle: 'Qué hacer cerca de Camelot City',
+    placesTitle: 'Qué hacer cerca del Hotel Camelot',
     placesLead: 'Tiempos aproximados desde el centro de Armenia. Verifica horarios y tarifas en las fuentes oficiales antes de ir.',
     walk: 'a pie',
     car: 'en carro',
@@ -390,6 +404,83 @@ export default {
     cta: 'Pedir mi propuesta mensual',
   },
 
+  rates: {
+    h1: 'Hotel económico en el centro de Armenia, Quindío',
+    lead: 'Habitaciones privadas con baño propio y Wi-Fi desde {fromNight} la noche. Tarifas claras y competitivas para el centro de Armenia, con descuento desde {mediumFrom} noches y tarifa mensual desde {longFrom}.',
+    introTitle: 'Buen precio, sin letra pequeña',
+    intro: [
+      'El Hotel Camelot Armenia está pensado para quien busca un hotel económico y bien ubicado en Armenia, Quindío: una habitación privada, limpia y tranquila, con baño propio, agua caliente y Wi-Fi, a pocas cuadras de la Plaza de Bolívar. Pagas por lo que usas, sin cargos por servicios que no necesitas.',
+      'Mantenemos tarifas competitivas frente a los hoteles del centro de Armenia y te confirmamos el valor final por escrito antes de reservar. Lo que cotizamos es lo que pagas: sin cobros sorpresa al llegar ni al salir.',
+    ],
+    tableTitle: 'Precios por habitación',
+    tableLead: 'Valores por habitación, no por persona. El precio de 7 noches ya incluye el {mediumPct} % de descuento.',
+    cols: { room: 'Habitación', night: 'Por noche', week: '7 noches', month: 'Por mes' },
+    saveTitle: 'Tres formas de pagar menos',
+    save: [
+      { title: 'Reserva directa', text: 'Escríbenos por WhatsApp o desde esta página: sin comisiones de plataformas y con la tarifa confirmada por escrito.' },
+      { title: 'Quédate {mediumFrom} noches o más', text: 'Desde {mediumFrom} noches aplicamos automáticamente {mediumPct} % de descuento sobre la tarifa por noche.' },
+      { title: 'Tarifa mensual', text: 'Desde {longFrom} noches pagas una tarifa mensual desde {fromMonth}, con servicios públicos, Wi-Fi y aseo incluidos.' },
+    ],
+    includedTitle: 'Incluido en todas las tarifas',
+    forTitle: 'Una habitación para cada viaje',
+    for: [
+      { title: 'Viajeros solos y de negocios', text: 'La habitación Escudero es la opción más económica: compacta y tranquila, con Wi-Fi para trabajar. Emitimos factura electrónica.' },
+      { title: 'Parejas', text: 'La habitación Caballero, con cama doble, es la base ideal para recorrer el Eje Cafetero y volver a descansar al centro.' },
+      { title: 'Amigos y familias pequeñas', text: 'La habitación Hermandad combina una cama doble y una sencilla para tres personas en un solo espacio.' },
+      { title: 'Familias y grupos', text: 'La habitación Mesa Redonda aloja hasta cinco huéspedes. Para grupos más grandes, pregúntanos por varias habitaciones.' },
+    ],
+    faqTitle: 'Preguntas sobre precios',
+    faq: [
+      { q: '¿Cuánto cuesta una noche en el Hotel Camelot Armenia?', a: 'Las tarifas van desde {fromNight} hasta {toNight} por noche, según la habitación y el número de huéspedes. Son valores por habitación, con baño privado y Wi-Fi incluidos.' },
+      { q: '¿Cómo consigo el mejor precio?', a: 'Reserva directo con nosotros y, si puedes, quédate más tiempo: desde {mediumFrom} noches hay {mediumPct} % de descuento y desde {longFrom} noches aplica la tarifa mensual.' },
+      { q: '¿Los precios incluyen impuestos?', a: 'Los precios se liquidan en pesos colombianos e incluyen los impuestos que apliquen. Si eres extranjero no residente, pregúntanos por la exención de IVA en alojamiento que contempla la ley tributaria colombiana.' },
+      { q: '¿Debo pagar un anticipo para reservar?', a: 'Las estadías cortas y medianas se confirman con un anticipo del {deposit} %. Las estadías largas, con el primer mes y un depósito reembolsable.' },
+      { q: '¿Las tarifas cambian en temporada alta?', a: 'Pueden variar en puentes festivos, Semana Santa, vacaciones de mitad de año y fin de año, cuando el Quindío recibe más visitantes. Por eso te confirmamos el valor final por escrito antes de que pagues.' },
+      { q: '¿Tienen tarifas para empresas y grupos?', a: 'Sí. Cuéntanos las fechas y el número de personas y te enviamos una propuesta. Emitimos factura electrónica a nombre de tu empresa.' },
+    ],
+    ctaTitle: 'Consulta disponibilidad y tarifa final',
+    cta: 'Calcular mi tarifa',
+  },
+
+  near: {
+    h1: 'Hotel en el centro de Armenia: ubicación y distancias',
+    lead: 'El Hotel Camelot Armenia queda en el centro de la ciudad: a pie de la Plaza de Bolívar y la Calle Real, y a minutos de la terminal, el aeropuerto El Edén y el Parque del Café.',
+    introTitle: 'Por qué hospedarte en el centro',
+    intro: [
+      'El centro es la zona mejor conectada de Armenia: aquí están los bancos, el comercio, las notarías, las oficinas públicas y los restaurantes, y desde aquí salen taxis y buses hacia todos los municipios del Quindío. Hospedarte en el centro te ahorra tiempo y transporte.',
+      'Desde el Hotel Camelot llegas caminando a la Plaza de Bolívar, la Catedral y la Calle Real, y en menos de una hora a Salento, el Valle de Cocora, Filandia, el Parque del Café y PANACA. Es una base práctica y económica para recorrer el Eje Cafetero sin cambiar de hotel.',
+    ],
+    cityTitle: 'Dentro de Armenia',
+    cityLead: 'Tiempos aproximados desde el centro; cambian según el tráfico.',
+    regionTitle: 'Atractivos del Quindío',
+    regionLead: 'Tiempos y distancias aproximados desde el centro de Armenia.',
+    places: {
+      terminal: 'Terminal de Transportes de Armenia',
+      airport: 'Aeropuerto Internacional El Edén (AXM)',
+      uniquindio: 'Universidad del Quindío',
+      hospital: 'Hospital Universitario San Juan de Dios',
+      convention: 'Centro de Convenciones de Armenia',
+      stadium: 'Estadio Centenario',
+      malls: 'Centros comerciales Unicentro y Portal del Quindío',
+      pereira: 'Pereira y Aeropuerto Matecaña (PEI)',
+    },
+    whoTitle: 'Una ubicación que sirve para todo',
+    who: [
+      { title: 'Turismo por el Eje Cafetero', text: 'Sal temprano hacia Salento, Cocora, Filandia o el Parque del Café y vuelve a dormir al centro, con restaurantes y cafés a pocos pasos.' },
+      { title: 'Trabajo y trámites', text: 'Bancos, notarías, oficinas públicas y comercio a pocas cuadras. Ideal para viajes de negocios, diligencias y visitas comerciales.' },
+      { title: 'Salud y estudio', text: 'Las clínicas, los hospitales y las universidades de la ciudad quedan a pocos minutos en taxi o bus desde el centro.' },
+    ],
+    faqTitle: 'Preguntas sobre la ubicación',
+    faq: [
+      { q: '¿Dónde queda exactamente el Hotel Camelot Armenia?', a: 'En el centro de Armenia, Quindío, a pocas cuadras de la Plaza de Bolívar y la Calle Real. Te enviamos la dirección exacta y la ubicación por WhatsApp al confirmar tu reserva.' },
+      { q: '¿A qué distancia está del Parque del Café?', a: 'A unos 30 minutos en carro (cerca de 13 km), en el municipio de Montenegro. Puedes ir en taxi o en los buses que salen de la Terminal de Transportes.' },
+      { q: '¿Qué tan lejos está del aeropuerto El Edén?', a: 'A unos 25 minutos en taxi. Si llegas por el aeropuerto Matecaña de Pereira, el trayecto es de cerca de una hora.' },
+      { q: '¿Puedo ir a Salento y al Valle de Cocora desde el hotel?', a: 'Sí. Desde la Terminal de Transportes salen buses frecuentes a Salento; el viaje toma cerca de una hora. En la plaza de Salento tomas un jeep Willys hasta el Valle de Cocora.' },
+      { q: '¿Hay restaurantes, bancos y supermercados cerca?', a: 'Sí. El centro es la zona comercial y bancaria de Armenia: encuentras cajeros, restaurantes, cafés, droguerías y supermercados a pocas cuadras.' },
+    ],
+    cta: 'Reserva tu hotel en el centro',
+  },
+
   legal: {
     h1: 'Políticas y normas',
     lead: 'Reglas claras para una estadía tranquila. Si tienes preguntas, escríbenos.',
@@ -400,7 +491,7 @@ export default {
       {
         id: 'privacidad',
         title: 'Política de privacidad y tratamiento de datos',
-        html: `<p>Esta política aplica a los datos personales que recolecta Camelot City (en adelante, «Camelot City»), hospedaje ubicado en Armenia, Quindío, Colombia, en cumplimiento de la Ley 1581 de 2012, el Decreto 1074 de 2015 y demás normas sobre protección de datos personales.</p>
+        html: `<p>Esta política aplica a los datos personales que recolecta Hotel Camelot Armenia (en adelante, «Hotel Camelot»), hospedaje ubicado en Armenia, Quindío, Colombia, en cumplimiento de la Ley 1581 de 2012, el Decreto 1074 de 2015 y demás normas sobre protección de datos personales.</p>
 <h3>Responsable del tratamiento</h3>
 <p>{businessName} · NIT/C.C. {nit} · Armenia, Quindío, Colombia · Correo: {email} · WhatsApp: {phone}.</p>
 <h3>Qué datos tratamos</h3>
@@ -440,8 +531,8 @@ export default {
       {
         id: 'escnna',
         title: 'Prevención de la explotación sexual de niñas, niños y adolescentes',
-        html: `<p><strong>Advertencia:</strong> en desarrollo de lo dispuesto en el artículo 17 de la Ley 679 de 2001, Camelot City advierte al huésped que la explotación y el abuso sexual de menores de edad en el país son sancionados penal y administrativamente, conforme a las leyes vigentes.</p>
-<p>Camelot City cumple la Ley 1336 de 2009 y el código de conducta contra la ESCNNA. No se permite el ingreso de menores de edad sin sus padres o un adulto autorizado. Denuncia cualquier sospecha: Línea 141 del ICBF, Línea 123 de la Policía Nacional o en <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
+        html: `<p><strong>Advertencia:</strong> en desarrollo de lo dispuesto en el artículo 17 de la Ley 679 de 2001, el Hotel Camelot advierte al huésped que la explotación y el abuso sexual de menores de edad en el país son sancionados penal y administrativamente, conforme a las leyes vigentes.</p>
+<p>El Hotel Camelot cumple la Ley 1336 de 2009 y el código de conducta contra la ESCNNA. No se permite el ingreso de menores de edad sin sus padres o un adulto autorizado. Denuncia cualquier sospecha: Línea 141 del ICBF, Línea 123 de la Policía Nacional o en <a href="https://www.teprotejo.org" rel="noopener" target="_blank">teprotejo.org</a>.</p>`,
       },
       {
         id: 'accesibilidad',
@@ -458,10 +549,10 @@ export default {
 
   merlin: {
     name: 'Merlín',
-    role: 'Conserje digital de Camelot City',
+    role: 'Conserje digital del Hotel Camelot',
     open: 'Abrir el conserje Merlín',
     close: 'Cerrar el conserje',
-    greeting: '¡Bienvenido a Camelot City! Soy Merlín. Pregúntame lo que quieras sobre tu estadía o elige un tema.',
+    greeting: '¡Bienvenido al Hotel Camelot! Soy Merlín. Pregúntame lo que quieras sobre tu estadía o elige un tema.',
     placeholder: 'Escribe tu pregunta…',
     send: 'Enviar',
     fallback: 'Esa pregunta merece un anfitrión de carne y hueso. ¿Te comunico con él?',
@@ -478,11 +569,11 @@ export default {
       { id: 'parking', label: 'Parqueadero', kw: ['parqueadero', 'parqueo', 'carro', 'moto', 'estacionamiento'], a: 'Pregúntanos por la disponibilidad; en el centro hay parqueaderos públicos a pocas cuadras.' },
       { id: 'wifi', label: 'Wi-Fi y trabajo', kw: ['wifi', 'internet', 'trabajar', 'remoto', 'videollamada', 'senal'], a: 'El Wi-Fi es gratuito para todos los huéspedes. Si trabajas con videollamadas, pídenos la habitación con mejor señal.' },
       { id: 'cancel', label: 'Cancelación', kw: ['cancelar', 'cancelacion', 'reembolso', 'devolucion', 'cambiar'], a: 'Cortas: sin costo hasta 72 h antes. Medianas: hasta 7 días antes. Largas: hasta 14 días antes. El detalle está en las políticas.', action: 'legal' },
-      { id: 'todo', label: 'Qué hacer', kw: ['hacer', 'turismo', 'cocora', 'salento', 'filandia', 'parque', 'tour', 'visitar', 'cafe'], a: 'Valle de Cocora, Salento, Filandia, Parque del Café, PANACA, el Jardín Botánico… todo a menos de una hora. Mira nuestra guía con tiempos desde Camelot City.', action: 'guide' },
+      { id: 'todo', label: 'Qué hacer', kw: ['hacer', 'turismo', 'cocora', 'salento', 'filandia', 'parque', 'tour', 'visitar', 'cafe'], a: 'Valle de Cocora, Salento, Filandia, Parque del Café, PANACA, el Jardín Botánico… todo a menos de una hora. Mira nuestra guía con tiempos desde el Hotel Camelot.', action: 'guide' },
       { id: 'access', label: 'Accesibilidad', kw: ['accesible', 'accesibilidad', 'silla', 'escaleras', 'movilidad', 'discapacidad'], a: 'Cuéntanos qué necesitas antes de reservar y te informamos con precisión sobre accesos, escaleras y la habitación más conveniente.' },
     ],
     actions: { calc: 'Abrir la calculadora', long: 'Ver estadías largas', legal: 'Ver políticas', guide: 'Abrir la guía' },
-    waMsg: 'Hola, Camelot City. Vengo de la página web y tengo una pregunta:',
+    waMsg: 'Hola, Hotel Camelot. Vengo de la página web y tengo una pregunta:',
   },
 
   toasts: {

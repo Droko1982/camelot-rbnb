@@ -1,4 +1,4 @@
-# Pendientes para lanzar Camelot City
+# Pendientes para lanzar Hotel Camelot Armenia
 
 Todo se llena en `scripts/config.mjs`; luego se corre `npm run build`. Mientras falten, el sitio funciona en modo vista previa: los botones de reserva muestran "canal en activación" y las políticas dicen "[dato por completar]".
 
@@ -25,8 +25,10 @@ Todo se llena en `scripts/config.mjs`; luego se corre `npm run build`. Mientras 
 
 ## Después del lanzamiento
 
-- [ ] Dominio propio (ver README) y Google Search Console + Bing Webmaster con `sitemap.xml`.
-- [ ] Con el nuevo nombre **Camelot City**: revisar que el dominio, el perfil de Google, Airbnb/Booking y las redes usen el mismo nombre (la vista previa sigue en `/camelot-rbnb/`).
+- [ ] **Dominio propio**: comprar `hotelcamelotarmenia.com` y seguir los pasos del README. Mientras el sitio viva en `droko1982.github.io/camelot-rbnb/`, los buscadores no leen su `robots.txt` (solo vale en la raíz de un dominio) y el posicionamiento será débil.
+- [ ] Google Search Console + Bing Webmaster: verificar con los códigos de `verification` en `config.mjs` y enviar `sitemap.xml`.
+- [ ] Usar exactamente el mismo nombre, **Hotel Camelot Armenia**, y la misma dirección y teléfono en el dominio, el Perfil de Empresa en Google, Airbnb/Booking y las redes. En Salento existe un «Hostel Camelot»: escribir siempre «Armenia» en el nombre evita confusiones.
+- [ ] La palabra «hotel» en el nombre debe coincidir con la categoría con la que se inscriba el RNT.
 - [ ] **Perfil de Empresa en Google** (Google Maps) con fotos, horario y enlace al sitio: es lo que más reservas locales trae.
 - [ ] Publicar en Airbnb y Booking y poner los enlaces en `airbnbUrl` / `bookingUrl` (aparecen solos en Contacto y en los datos SEO).
 - [ ] Reseñas reales: cuando existan, agregar una sección con reseñas verificables. No se publican reseñas inventadas.

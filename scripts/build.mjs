@@ -1,4 +1,4 @@
-// Generador estático de Camelot City: una página real por idioma (mejor SEO internacional).
+// Generador estático de Hotel Camelot Armenia: una página real por idioma (mejor SEO internacional).
 // Uso: node scripts/build.mjs   → escribe index.html, en/, fr/, de/, pt/, sitemap.xml, etc.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ const LOCALE = { es: 'es-CO', en: 'en-US', fr: 'fr-FR', de: 'de-DE', pt: 'pt-BR'
 const ORIGIN = new URL(SITE.baseUrl).origin;
 const BASE = SITE.basePath;
 const TODAY = new Date().toISOString().slice(0, 10);
-const PAGES = ['home', 'long', 'guide', 'legal'];
+const PAGES = ['home', 'rates', 'near', 'long', 'guide', 'legal'];
 const XDEF = LANGS.includes(SITE.xDefault) ? SITE.xDefault : SITE.defaultLang;
 
 // ---------- utilidades ----------
@@ -36,9 +36,10 @@ const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).re
 const hash = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 const V = { css: hash('css/styles.css'), js: hash('js/app.js'), theme: hash('js/theme.js') };
 const money = (lang, n) => new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
-// Logotipo: «Camelot» y la última palabra del nombre en oro («City»).
+// NAME = nombre completo (SEO, pie de página). SHORT = logotipo: la última palabra va en oro («Hotel CAMELOT»).
 const NAME = SITE.name;
-const wordmark = () => { const w = NAME.split(' '); return w.length > 1 ? `${xml(w.slice(0, -1).join(' '))} <span class="brand-accent">${xml(w.at(-1))}</span>` : xml(NAME); };
+const SHORT = SITE.shortName || SITE.name;
+const wordmark = () => { const w = SHORT.split(' '); return w.length > 1 ? `${xml(w.slice(0, -1).join(' '))} <span class="brand-accent">${xml(w.at(-1))}</span>` : xml(SHORT); };
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
 function img(name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
@@ -58,7 +59,9 @@ function vars(lang) {
     checkin: SITE.checkin, checkout: SITE.checkout, quietFrom: SITE.quietFrom, quietTo: SITE.quietTo,
     rooms: SITE.totalRooms, mediumFrom: SITE.tiers.mediumFrom, longFrom: SITE.tiers.longFrom,
     mediumPct: Math.round(SITE.tiers.mediumDiscount * 100), deposit: Math.round(SITE.depositShort * 100),
-    guideUrl: href(lang, 'guide'), longUrl: href(lang, 'long'), legalUrl: href(lang, 'legal'),
+    guideUrl: href(lang, 'guide'), longUrl: href(lang, 'long'), legalUrl: href(lang, 'legal'), ratesUrl: href(lang, 'rates'), nearUrl: href(lang, 'near'),
+    fromNight: money(lang, Math.min(...SITE.rooms.map((r) => r.night))), toNight: money(lang, Math.max(...SITE.rooms.map((r) => r.night))),
+    fromMonth: money(lang, Math.min(...SITE.rooms.map((r) => r.month))),
     date: new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(SITE.legal.policyDate)),
     businessName: SITE.legal.businessName || pend, nit: SITE.legal.nit || pend,
     email: SITE.contact.email || pend, phone: SITE.contact.phoneDisplay || pend,
@@ -93,7 +96,9 @@ function head(lang, page, t, { title, description, image = 'og', preload = '' })
 <meta name="description" content="${attr(description)}">
 <meta name="keywords" content="${attr(t.seo.keywords)}">
 <meta name="author" content="${attr(SITE.author)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="application-name" content="${attr(SHORT)}">
+<meta name="apple-mobile-web-app-title" content="${attr(SHORT)}">${SITE.verification?.google ? `\n<meta name="google-site-verification" content="${attr(SITE.verification.google)}">` : ''}${SITE.verification?.bing ? `\n<meta name="msvalidate.01" content="${attr(SITE.verification.bing)}">` : ''}
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
@@ -109,12 +114,14 @@ ${alts}
 <meta property="og:image" content="${ogImg}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="${attr(t.seo.siteName)}">
 <meta property="og:locale" content="${t.locale}">${ogAlt}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${attr(title)}">
 <meta name="twitter:description" content="${attr(description)}">
 <meta name="twitter:image" content="${ogImg}">
+<meta name="twitter:image:alt" content="${attr(t.seo.siteName)}">
 <meta name="geo.region" content="CO-QUI">
 <meta name="geo.placename" content="Armenia, Quindío">
 <meta name="geo.position" content="${SITE.geo.lat};${SITE.geo.lng}">
@@ -134,12 +141,12 @@ ${preload}<link rel="stylesheet" href="${BASE}css/styles.css?v=${V.css}">
 function header(lang, page, t) {
   const H = (hash) => href(lang, 'home', hash);
   const desk = [
-    [t.nav.stays, H('#estadias')], [t.nav.rooms, H('#habitaciones')], [t.nav.long, href(lang, 'long'), 'long'],
-    [t.nav.guide, href(lang, 'guide'), 'guide'], [t.nav.location, H('#ubicacion')], [t.nav.contact, H('#contacto')],
+    [t.nav.rooms, H('#habitaciones')], [t.nav.calc, href(lang, 'rates'), 'rates'], [t.nav.long, href(lang, 'long'), 'long'],
+    [t.nav.guide, href(lang, 'guide'), 'guide'], [t.nav.location, href(lang, 'near'), 'near'], [t.nav.contact, H('#contacto')],
   ];
   const mob = [
-    [t.nav.stays, H('#estadias')], [t.nav.rooms, H('#habitaciones')], [t.nav.legend, H('#experiencia')], [t.nav.calc, H('#tarifas')],
-    [t.nav.long, href(lang, 'long'), 'long'], [t.nav.guide, href(lang, 'guide'), 'guide'], [t.nav.location, H('#ubicacion')],
+    [t.nav.stays, H('#estadias')], [t.nav.rooms, H('#habitaciones')], [t.nav.legend, H('#experiencia')], [t.nav.calc, href(lang, 'rates'), 'rates'],
+    [t.nav.long, href(lang, 'long'), 'long'], [t.nav.guide, href(lang, 'guide'), 'guide'], [t.nav.location, href(lang, 'near'), 'near'],
     [t.nav.faq, H('#preguntas')], [t.nav.contact, H('#contacto')],
   ];
   const li = (arr) => arr.map(([txt, u, p]) => `<li><a href="${u}"${p === page ? ' aria-current="page"' : ''}>${txt}</a></li>`).join('');
@@ -189,6 +196,7 @@ function footer(lang, t) {
     </div>
     <div><h2 class="footer-title">${t.footer.explore}</h2><ul class="footer-links">
       <li><a href="${href(lang, 'home', '#estadias')}">${t.nav.stays}</a></li><li><a href="${href(lang, 'home', '#habitaciones')}">${t.nav.rooms}</a></li>
+      <li><a href="${href(lang, 'rates')}">${t.nav.calc}</a></li><li><a href="${href(lang, 'near')}">${t.nav.location}</a></li>
       <li><a href="${href(lang, 'long')}">${t.nav.long}</a></li><li><a href="${href(lang, 'guide')}">${t.nav.guide}</a></li>
       <li><a href="${href(lang, 'home', '#preguntas')}">${t.nav.faq}</a></li><li><a href="${href(lang, 'home', '#contacto')}">${t.nav.contact}</a></li></ul></div>
     <div><h2 class="footer-title">${t.footer.legalTitle}</h2><ul class="footer-links">
@@ -214,7 +222,7 @@ function floating(lang, t) {
 </section>
 <a class="to-top" href="#main" data-to-top aria-label="${attr(t.nav.backTop)}">${icon('up')}</a>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<dialog class="lightbox" data-lightbox aria-label="Galería">
+<dialog class="lightbox" data-lightbox aria-label="${attr(t.rooms.eyebrow)}">
   <button class="icon-btn lb-close" type="button" data-lb-close aria-label="${attr(t.nav.close)}">${icon('close')}</button>
   <button class="icon-btn lb-prev" type="button" data-lb-prev aria-label="←">${icon('chevL')}</button>
   <figure class="lb-figure"><img data-lb-img alt=""><figcaption data-lb-cap></figcaption></figure>
@@ -280,13 +288,25 @@ const breadcrumbLd = (lang, t, pageId, name) => ({
 });
 const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: strip(f.q), acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) });
 
+const LODGING_ID = `${ORIGIN}${BASE}#lodging`;
+const WEBSITE_ID = `${ORIGIN}${BASE}#website`;
+// Ficha de cada página: la enlaza con el sitio y con el hotel para que los buscadores entiendan de quién habla.
+const webPageLd = (lang, pageId, meta, imgName) => ({
+  '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${abs(lang, pageId)}#webpage`, url: abs(lang, pageId),
+  name: strip(meta.title), description: strip(meta.description), inLanguage: LOCALE[lang],
+  isPartOf: { '@id': WEBSITE_ID }, about: { '@id': LODGING_ID }, primaryImageOfPage: ORIGIN + full(imgName), dateModified: TODAY,
+});
+
 function lodgingLd(lang, t) {
   const c = SITE.contact;
   const sameAs = [c.airbnbUrl, c.bookingUrl, c.instagram, c.facebook].filter(Boolean);
   const o = {
-    '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id': `${ORIGIN}${BASE}#lodging`,
-    name: NAME, alternateName: strip(t.seo.siteName), description: strip(t.seo.home.description),
-    url: abs(lang, 'home'), image: [ORIGIN + full('hero-armenia'), ORIGIN + full('room-caballero')],
+    '@context': 'https://schema.org', '@type': 'Hotel', '@id': LODGING_ID,
+    name: NAME, alternateName: [SHORT, strip(t.seo.siteName)], description: strip(t.seo.home.description), slogan: strip(t.footer.tagline),
+    url: abs(lang, 'home'), image: [ORIGIN + full('hero-armenia'), ...SITE.rooms.map((r) => ORIGIN + full(r.img))],
+    keywords: strip(t.seo.keywords), knowsLanguage: LANGS,
+    areaServed: [{ '@type': 'City', name: 'Armenia' }, { '@type': 'AdministrativeArea', name: 'Quindío' }],
+    containedInPlace: { '@type': 'City', name: 'Armenia', containedInPlace: { '@type': 'AdministrativeArea', name: 'Quindío, Colombia' } },
     logo: ORIGIN + asset('icons/icon-512.png'),
     address: { '@type': 'PostalAddress', ...(SITE.address.street ? { streetAddress: SITE.address.street } : {}), addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO', ...(SITE.address.postalCode ? { postalCode: SITE.address.postalCode } : {}) },
     geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
@@ -295,7 +315,7 @@ function lodgingLd(lang, t) {
     currenciesAccepted: 'COP', priceRange: `${money('es', Math.min(...SITE.rooms.map((r) => r.night)))} – ${money('es', Math.max(...SITE.rooms.map((r) => r.night)))} COP`,
     availableLanguage: LANGS.map((l) => T[l].name),
     amenityFeature: SITE.amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: strip(t.amenities.items[a]), value: true })),
-    containsPlace: SITE.rooms.map((r) => ({ '@type': 'HotelRoom', name: `${t.rooms.items[r.id].name} — ${t.rooms.items[r.id].type}`, occupancy: { '@type': 'QuantitativeValue', maxValue: r.guests } })),
+    containsPlace: SITE.rooms.map((r) => ({ '@type': 'HotelRoom', name: `${t.rooms.items[r.id].name} — ${t.rooms.items[r.id].type}`, description: strip(t.rooms.items[r.id].desc), image: ORIGIN + full(r.img), occupancy: { '@type': 'QuantitativeValue', maxValue: r.guests }, bed: Object.entries(r.beds || {}).map(([k, n]) => ({ '@type': 'BedDetails', typeOfBed: k === 'double' ? 'Double' : 'Single', numberOfBeds: n })) })),
     founder: { '@type': 'Person', name: SITE.author },
   };
   if (c.phoneDisplay) o.telephone = c.phoneDisplay;
@@ -391,6 +411,7 @@ function homeBody(lang, t) {
       }).join('')}
     </div>
     <p class="swipe-hint" aria-hidden="true">${icon('arrow')}${t.nav.swipe}</p>
+    <a class="link-arrow" href="${href(lang, 'rates')}">${t.rooms.allRates}${icon('arrow')}</a>
   </div>
 </section>
 
@@ -457,6 +478,7 @@ function homeBody(lang, t) {
       ${sectionHead(t.location, { id: 'loc-title' })}
       <ul class="distances">${t.location.items.map((it, i) => `<li class="reveal d${(i % 4) + 1}"><span>${icon(i < 2 ? 'walk' : i === 3 ? 'plane' : 'car')}${it.label}</span><strong>${it.value}</strong></li>`).join('')}</ul>
       <p class="fine">${icon('pin')}${t.location.exact}</p>
+      <a class="link-arrow" href="${href(lang, 'near')}">${t.location.more}${icon('arrow')}</a>
       ${SITE.contact.googleMapsUrl ? `<a class="btn btn-ghost" href="${attr(SITE.contact.googleMapsUrl)}" rel="noopener" target="_blank">${t.location.directions}${icon('external')}</a>` : ''}
     </div>
     <div class="map-box reveal d2" data-map data-lat="${SITE.geo.lat}" data-lng="${SITE.geo.lng}" data-title="${attr(t.location.mapTitle)}">
@@ -542,6 +564,115 @@ function contactSection(lang, t, presetStay = '') {
     </form>
   </div>
 </section>`;
+}
+
+// ---------- tarifas (hotel económico) ----------
+const faqBlock = (t, title, items) => `<section class="section section-faq"><div class="container faq-wrap">
+  ${sectionHead({ eyebrow: t.faq.eyebrow, title }, { center: true })}
+  <div class="faq">${items.map((f) => `<details name="faq" class="reveal"><summary><span>${f.q}</span>${icon('chevron')}</summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
+</div></section>`;
+
+function ratesBody(lang, t) {
+  const R = t.rates;
+  const week = (r) => Math.round((r.night * 7 * (1 - SITE.tiers.mediumDiscount)) / 1000) * 1000;
+  const sIcons = ['whatsapp', 'calendar', 'crown'];
+  const fIcons = ['briefcase', 'key', 'users', 'home'];
+  return `
+<section class="page-hero has-image">
+  <div class="page-hero-media">${img('room-escudero', t.rooms.items.escudero.alt, { sizes: '100vw', eager: true })}${SITE.photosIllustrative ? `<span class="badge badge-hero">${t.rooms.illustrative}</span>` : ''}</div>
+  <div class="container page-hero-inner">
+    ${breadcrumb(lang, t, 'rates', t.nav.calc)}
+    <h1 class="page-title reveal">${R.h1}</h1>
+    <p class="page-lead reveal d1">${R.lead}</p>
+    <div class="hero-ctas reveal d2"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${R.cta}</a></div>
+  </div>
+</section>
+<section class="section"><div class="container two-col">
+  <div><h2 class="section-title reveal">${R.introTitle}</h2>${R.intro.map((p, i) => `<p class="prose reveal d${i + 1}">${p}</p>`).join('')}</div>
+  <figure class="framed reveal d2">${img('room-caballero', t.rooms.items.caballero.alt, { sizes: '(min-width: 1000px) 45vw, 92vw' })}</figure>
+</div></section>
+<section class="section section-soft" id="precios"><div class="container">
+  <div class="rates-card reveal">
+    <h2 class="section-title">${R.tableTitle}</h2>
+    <p class="section-lead">${R.tableLead}</p>
+    <div class="table-scroll"><table class="rates rates-full"><thead><tr><th scope="col">${R.cols.room}</th><th scope="col">${R.cols.night}</th><th scope="col">${R.cols.week}</th><th scope="col">${R.cols.month}</th></tr></thead>
+    <tbody>${SITE.rooms.map((r) => `<tr><th scope="row"><span>${t.rooms.items[r.id].name}</span><small>${t.rooms.items[r.id].type} · ${r.guests === 1 ? t.rooms.guest : fill(t.rooms.guests, { n: r.guests })}</small></th><td><strong>${money(lang, r.night)}</strong></td><td>${money(lang, week(r))}</td><td>${money(lang, r.month)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="swipe-hint" aria-hidden="true">${icon('arrow')}${t.nav.swipe}</p>
+    ${SITE.pricesConfirmed ? '' : `<p class="fine">${t.calc.indicative}</p>`}
+  </div>
+</div></section>
+<section class="section"><div class="container">
+  ${sectionHead({ eyebrow: t.nav.calc, title: R.saveTitle }, { center: true })}
+  <div class="cards-3">${R.save.map((g, i) => `<article class="info-card reveal d${i + 1}">${icon(sIcons[i])}<h3>${g.title}</h3><p>${g.text}</p></article>`).join('')}</div>
+</div></section>
+<section class="section section-soft"><div class="container">
+  ${sectionHead({ eyebrow: t.rooms.eyebrow, title: R.forTitle }, { center: true })}
+  <div class="profiles">${R.for.map((p, i) => `<article class="profile reveal d${(i % 3) + 1}">${icon(fIcons[i])}<h3>${p.title}</h3><p>${p.text}</p></article>`).join('')}</div>
+</div></section>
+<section class="section section-amenities"><div class="container">
+  ${sectionHead({ eyebrow: t.amenities.eyebrow, title: R.includedTitle }, { center: true })}
+  <ul class="amenities">${SITE.amenities.map((a, i) => `<li class="reveal d${(i % 4) + 1}">${icon(a)}<span>${t.amenities.items[a]}</span></li>`).join('')}</ul>
+</div></section>
+${faqBlock(t, R.faqTitle, R.faq)}
+<section class="section section-cta"><div class="container cta-inner">
+  ${castleSvg('crest cta-crest')}
+  <h2 class="section-title reveal">${R.ctaTitle}</h2>
+  <div class="hero-ctas reveal d1"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${R.cta}${icon('arrow')}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'long')}">${t.longBand.cta}</a></div>
+</div></section>`;
+}
+
+// ---------- ubicación (hotel en el centro) ----------
+function nearBody(lang, t) {
+  const N = t.near;
+  const G = t.guide;
+  const nIcons = { terminal: 'bus', airport: 'plane', uniquindio: 'study', hospital: 'health', convention: 'briefcase', stadium: 'compass', malls: 'money', pereira: 'car' };
+  const wIcons = ['compass', 'briefcase', 'health'];
+  const gIcons = ['plane', 'bus', 'car'];
+  return `
+<section class="page-hero has-image">
+  <div class="page-hero-media">${img('hero-armenia', t.hero.slides[0], { sizes: '100vw', eager: true })}</div>
+  <div class="container page-hero-inner">
+    ${breadcrumb(lang, t, 'near', t.nav.location)}
+    <h1 class="page-title reveal">${N.h1}</h1>
+    <p class="page-lead reveal d1">${N.lead}</p>
+    <div class="hero-ctas reveal d2"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${N.cta}</a></div>
+  </div>
+</section>
+<section class="section"><div class="container two-col">
+  <div><h2 class="section-title reveal">${N.introTitle}</h2>${N.intro.map((p, i) => `<p class="prose reveal d${i + 1}">${p}</p>`).join('')}</div>
+  <div>
+    <h2 class="section-title reveal">${N.cityTitle}</h2>
+    <ul class="distances">${t.location.items.slice(0, 2).map((it, i) => `<li class="reveal d${i + 1}"><span>${icon('walk')}${it.label}</span><strong>${it.value}</strong></li>`).join('')}${SITE.nearby.map((n, i) => `<li class="reveal d${(i % 4) + 1}"><span>${icon(nIcons[n.id] || 'pin')}${N.places[n.id]}</span><strong>≈ ${n.min} min ${n.mode === 'walk' ? G.walk : G.car}</strong></li>`).join('')}</ul>
+    <p class="fine">${N.cityLead}</p>
+  </div>
+</div></section>
+<section class="section section-soft"><div class="container">
+  ${sectionHead({ eyebrow: t.guideTeaser.eyebrow, title: N.regionTitle, lead: N.regionLead })}
+  <div class="places-row">
+    ${SITE.places.map((p, i) => {
+      const pl = t.places[p.id];
+      return `<a class="place-card reveal d${(i % 4) + 1}" href="${href(lang, 'guide', `#${p.id}`)}">
+      ${img(p.img, pl.name, { sizes: '(min-width: 1100px) 280px, (min-width: 700px) 45vw, 80vw' })}
+      <span class="place-card-body"><span class="place-time">${icon(p.mode === 'walk' ? 'walk' : 'car')}≈ ${p.min} min · ${p.km} km</span><span class="place-name">${pl.name}</span></span>
+    </a>`;
+    }).join('')}
+  </div>
+  <a class="btn btn-ghost reveal" href="${href(lang, 'guide')}">${t.guideTeaser.cta}${icon('arrow')}</a>
+</div></section>
+<section class="section"><div class="container">
+  ${sectionHead({ eyebrow: t.nav.location, title: G.gettingTitle }, { center: true })}
+  <div class="cards-3">${G.getting.map((g, i) => `<article class="info-card reveal d${i + 1}">${icon(gIcons[i])}<h3>${g.title}</h3><p>${g.text}</p></article>`).join('')}</div>
+</div></section>
+<section class="section section-soft"><div class="container">
+  ${sectionHead({ eyebrow: t.location.eyebrow, title: N.whoTitle }, { center: true })}
+  <div class="cards-3">${N.who.map((g, i) => `<article class="info-card reveal d${i + 1}">${icon(wIcons[i])}<h3>${g.title}</h3><p>${g.text}</p></article>`).join('')}</div>
+</div></section>
+${faqBlock(t, N.faqTitle, N.faq)}
+<section class="section section-cta"><div class="container cta-inner">
+  ${castleSvg('crest cta-crest')}
+  <h2 class="section-title reveal">${N.cta}</h2>
+  <div class="hero-ctas reveal d1"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${t.hero.ctaPrimary}${icon('arrow')}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'rates')}">${t.rooms.allRates}</a></div>
+</div></section>`;
 }
 
 // ---------- estadías largas ----------
@@ -685,7 +816,7 @@ function write(relPath, content) {
 const generatedDirs = new Set();
 for (const l of SITE.languages) {
   if (l !== SITE.defaultLang) generatedDirs.add(l);
-  if (T[l]) for (const p of ['guide', 'long', 'legal']) generatedDirs.add(T[l].slugs[p]);
+  if (T[l]) for (const p of PAGES) if (p !== 'home') generatedDirs.add(T[l].slugs[p]);
 }
 for (const d of generatedDirs) {
   const f = path.join(ROOT, d);
@@ -696,28 +827,42 @@ let count = 0;
 for (const lang of LANGS) {
   const t = deepFill(T[lang], vars(lang));
   const heroPre = `<link rel="preload" as="image" href="${asset('img/hero-armenia-1280.webp')}" imagesrcset="${CREDITS['hero-armenia'].widths.map((w) => `${asset(`img/hero-armenia-${w}.webp`)} ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">\n`;
-  const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, url: abs(lang, 'home'), inLanguage: lang, publisher: { '@id': `${ORIGIN}${BASE}#lodging` } };
-
-  write(rel(lang, 'home') + 'index.html', page(lang, 'home', t, { title: t.seo.home.title, description: t.seo.home.description, preload: heroPre }, homeBody(lang, t), [site, lodgingLd(lang, t), faqLd(t.faq.items)]));
-  write(rel(lang, 'long') + 'index.html', page(lang, 'long', t, { title: t.seo.long.title, description: t.seo.long.description }, longBody(lang, t), [breadcrumbLd(lang, t, 'long', t.nav.long), faqLd(t.long.faq)]));
+  const site = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': WEBSITE_ID, name: NAME, alternateName: [SHORT, strip(t.seo.siteName)], url: abs(lang, 'home'), inLanguage: LOCALE[lang], publisher: { '@id': LODGING_ID } };
+  const meta = (p) => ({ title: t.seo[p].title, description: t.seo[p].description });
   const attractions = {
     '@context': 'https://schema.org', '@type': 'ItemList', name: strip(t.guide.placesTitle),
     itemListElement: SITE.places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: strip(t.places[p.id].name), description: strip(t.places[p.id].desc), image: ORIGIN + full(p.img), geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng }, url: abs(lang, 'guide') + '#' + p.id } })),
   };
-  write(rel(lang, 'guide') + 'index.html', page(lang, 'guide', t, { title: t.seo.guide.title, description: t.seo.guide.description }, guideBody(lang, t), [breadcrumbLd(lang, t, 'guide', t.nav.guide), attractions]));
-  write(rel(lang, 'legal') + 'index.html', page(lang, 'legal', t, { title: t.seo.legal.title, description: t.seo.legal.description }, legalBody(lang, t), [breadcrumbLd(lang, t, 'legal', t.footer.legalTitle)]));
-  count += 4;
+  // Tarifas: cada habitación como oferta del hotel (los precios son los mismos que se ven en la tabla).
+  const offers = {
+    '@context': 'https://schema.org', '@type': 'OfferCatalog', name: strip(t.rates.tableTitle), url: abs(lang, 'rates'),
+    itemListElement: SITE.rooms.map((r) => ({ '@type': 'Offer', name: `${t.rooms.items[r.id].name} — ${t.rooms.items[r.id].type}`, url: abs(lang, 'rates'), price: r.night, priceCurrency: 'COP', availability: 'https://schema.org/InStock', seller: { '@id': LODGING_ID },
+      itemOffered: { '@type': 'HotelRoom', name: `${t.rooms.items[r.id].name} — ${t.rooms.items[r.id].type}`, description: strip(t.rooms.items[r.id].desc), occupancy: { '@type': 'QuantitativeValue', maxValue: r.guests } } })),
+  };
+  const out = {
+    home: [homeBody, [site, lodgingLd(lang, t), webPageLd(lang, 'home', meta('home'), 'hero-armenia'), faqLd(t.faq.items)], heroPre],
+    rates: [ratesBody, [webPageLd(lang, 'rates', meta('rates'), 'room-escudero'), breadcrumbLd(lang, t, 'rates', t.nav.calc), ...(SITE.pricesConfirmed ? [offers] : []), faqLd(t.rates.faq)]],
+    near: [nearBody, [webPageLd(lang, 'near', meta('near'), 'hero-armenia'), breadcrumbLd(lang, t, 'near', t.nav.location), faqLd(t.near.faq)], heroPre],
+    long: [longBody, [webPageLd(lang, 'long', meta('long'), 'room-caballero'), breadcrumbLd(lang, t, 'long', t.nav.long), faqLd(t.long.faq)]],
+    guide: [guideBody, [webPageLd(lang, 'guide', meta('guide'), 'hero-cocora'), breadcrumbLd(lang, t, 'guide', t.nav.guide), attractions]],
+    legal: [legalBody, [webPageLd(lang, 'legal', meta('legal'), 'hero-armenia'), breadcrumbLd(lang, t, 'legal', t.footer.legalTitle)]],
+  };
+  for (const p of PAGES) {
+    const [body, jsonld, preload = ''] = out[p];
+    write(rel(lang, p) + 'index.html', page(lang, p, t, { ...meta(p), preload }, body(lang, t), jsonld));
+  }
+  count += PAGES.length;
 }
 write('404.html', notFoundPage(SITE.defaultLang, deepFill(T[SITE.defaultLang], vars(SITE.defaultLang))));
 
 // sitemap con alternativas hreflang
 const sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'];
 for (const p of PAGES) for (const l of LANGS) {
-  sm.push(`<url><loc>${abs(l, p)}</loc><lastmod>${TODAY}</lastmod><changefreq>${p === 'legal' ? 'yearly' : 'monthly'}</changefreq><priority>${p === 'home' ? '1.0' : p === 'legal' ? '0.3' : '0.8'}</priority>`);
+  sm.push(`<url><loc>${abs(l, p)}</loc><lastmod>${TODAY}</lastmod><changefreq>${p === 'legal' ? 'yearly' : 'monthly'}</changefreq><priority>${p === 'home' ? '1.0' : p === 'legal' ? '0.3' : p === 'rates' || p === 'near' ? '0.9' : '0.8'}</priority>`);
   for (const a of LANGS) sm.push(`  <xhtml:link rel="alternate" hreflang="${a}" href="${abs(a, p)}"/>`);
   sm.push(`  <xhtml:link rel="alternate" hreflang="x-default" href="${abs(XDEF, p)}"/>`);
-  if (p === 'home') for (const n of ['hero-armenia', 'room-caballero', 'room-mesa']) sm.push(`  <image:image><image:loc>${ORIGIN + full(n)}</image:loc></image:image>`);
-  if (p === 'guide') for (const pl of SITE.places) sm.push(`  <image:image><image:loc>${ORIGIN + full(pl.img)}</image:loc></image:image>`);
+  if (p === 'home' || p === 'rates') for (const n of ['hero-armenia', ...SITE.rooms.map((r) => r.img)]) sm.push(`  <image:image><image:loc>${ORIGIN + full(n)}</image:loc></image:image>`);
+  if (p === 'guide' || p === 'near') for (const pl of SITE.places) sm.push(`  <image:image><image:loc>${ORIGIN + full(pl.img)}</image:loc></image:image>`);
   sm.push('</url>');
 }
 sm.push('</urlset>');
@@ -727,13 +872,47 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}${BASE}sitemap
 
 const es = T[SITE.defaultLang];
 const en = T.en || es;
-write('llms.txt', `# ${NAME} — Armenia, Quindío, Colombia\n\n> ${strip(fill(es.seo.home.description, vars(SITE.defaultLang)))}\n\n> ${strip(fill(en.seo.home.description, vars(T.en ? 'en' : SITE.defaultLang)))}\n\n## Pages\n${PAGES.flatMap((p) => LANGS.map((l) => `- [${strip(T[l].seo[p].title)}](${abs(l, p)})`)).join('\n')}\n\n## Facts\n- Type: private hotel-style rooms with private bathroom (short, medium and long stays)\n- Location: city centre of Armenia, Quindío, Colombia (Coffee Cultural Landscape, UNESCO)\n- Check-in ${SITE.checkin} · Check-out ${SITE.checkout}\n- Rooms: ${SITE.totalRooms}\n- Medium stays (${SITE.tiers.mediumFrom}+ nights): ${Math.round(SITE.tiers.mediumDiscount * 100)}% off · Long stays (${SITE.tiers.longFrom}+ nights): monthly rate, utilities and Wi-Fi included\n- Languages on site: ${LANGS.join(', ')}\n`);
+const vEs = vars(SITE.defaultLang);
+const vEn = vars(T.en ? 'en' : SITE.defaultLang);
+const enT = deepFill(en, vEn);
+const usd = (n) => Math.round(n / SITE.fx.USD);
+write('llms.txt', [
+  `# ${NAME} — hotel in downtown Armenia, Quindío, Colombia`,
+  '',
+  `> ${strip(fill(es.seo.home.description, vEs))}`,
+  '',
+  `> ${strip(fill(en.seo.home.description, vEn))}`,
+  '',
+  '## Facts',
+  `- Name: ${NAME} (also "${SHORT}")`,
+  '- Type: affordable hotel with private rooms and private bathrooms; short, medium and long stays',
+  `- Location: city centre (Centro) of Armenia, Quindío, Colombia — Coffee Cultural Landscape (UNESCO). Approx. coordinates ${SITE.geo.lat}, ${SITE.geo.lng}`,
+  `- Rooms: ${SITE.totalRooms} · Check-in ${SITE.checkin} · Check-out ${SITE.checkout} · Quiet hours ${SITE.quietFrom}–${SITE.quietTo}`,
+  `- Nightly rates${SITE.pricesConfirmed ? '' : ' (indicative, confirmed in writing before booking)'}: COP ${Math.min(...SITE.rooms.map((r) => r.night)).toLocaleString('en-US')}–${Math.max(...SITE.rooms.map((r) => r.night)).toLocaleString('en-US')} per room (≈ USD ${usd(Math.min(...SITE.rooms.map((r) => r.night)))}–${usd(Math.max(...SITE.rooms.map((r) => r.night)))})`,
+  `- Medium stays (${SITE.tiers.mediumFrom}+ nights): ${Math.round(SITE.tiers.mediumDiscount * 100)}% off · Long stays (${SITE.tiers.longFrom}+ nights): monthly rate from COP ${Math.min(...SITE.rooms.map((r) => r.month)).toLocaleString('en-US')}, utilities and Wi-Fi included, no co-signer`,
+  `- Amenities: ${SITE.amenities.map((a) => strip(enT.amenities.items[a])).join(', ')}`,
+  `- Booking: direct (WhatsApp, e-mail or the contact form on the site)`,
+  `- Languages on site: ${LANGS.map((l) => T[l].name).join(', ')}`,
+  '',
+  '## Rooms',
+  ...SITE.rooms.map((r) => `- ${enT.rooms.items[r.id].name} (${enT.rooms.items[r.id].type}): up to ${r.guests} guest${r.guests > 1 ? 's' : ''}, private bathroom — COP ${r.night.toLocaleString('en-US')}/night, COP ${r.month.toLocaleString('en-US')}/month`),
+  '',
+  '## Distances (approximate, from downtown Armenia)',
+  ...enT.location.items.map((it) => `- ${strip(it.label)}: ${strip(it.value)}`),
+  ...SITE.places.filter((p) => !['plaza', 'parquecafe', 'cocora'].includes(p.id)).map((p) => `- ${strip(enT.places[p.id].name)}: ≈ ${p.min} min ${p.mode === 'walk' ? 'on foot' : 'by car'} (${p.km} km)`),
+  '',
+  '## Pages',
+  ...PAGES.flatMap((p) => LANGS.map((l) => `- [${strip(fill(T[l].seo[p].title, vars(l)))}](${abs(l, p)})`)),
+  '',
+  '## Frequently asked questions',
+  ...[...enT.faq.items, ...enT.rates.faq, ...enT.near.faq].flatMap((f) => [`### ${strip(f.q)}`, strip(f.a), '']),
+].join('\n'));
 
 write('humans.txt', `/* TEAM */\nConcepto y desarrollo: ${SITE.author}\nUbicación: Armenia, Quindío, Colombia\n\n/* SITE */\nÚltima actualización: ${TODAY}\nIdiomas: ${LANGS.join(', ')}\nEstándares: HTML5, CSS3, JavaScript sin dependencias\n`);
 
 write('manifest.webmanifest', JSON.stringify({
-  name: `${NAME} · Armenia, Quindío`, short_name: NAME, description: strip(fill(es.seo.home.description, vars(SITE.defaultLang))),
-  lang: SITE.defaultLang, start_url: BASE, scope: BASE, display: 'standalone', background_color: '#0E1424', theme_color: '#0E1424',
+  name: NAME, short_name: SHORT, description: strip(fill(es.seo.home.description, vars(SITE.defaultLang))),
+  lang: SITE.defaultLang, dir: 'ltr', categories: ['travel', 'lifestyle'], start_url: BASE, scope: BASE, display: 'standalone', background_color: '#0E1424', theme_color: '#0E1424',
   icons: [
     { src: `${BASE}assets/icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
     { src: `${BASE}assets/icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
@@ -744,6 +923,10 @@ write('manifest.webmanifest', JSON.stringify({
 
 write('assets/icons/favicon.svg', castleStandalone() + '\n');
 write('.nojekyll', '');
+// Con dominio propio, GitHub Pages necesita el archivo CNAME: se genera solo a partir de baseUrl.
+const HOST = new URL(SITE.baseUrl).hostname;
+if (!HOST.endsWith('github.io')) write('CNAME', HOST + '\n');
+else if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.rmSync(path.join(ROOT, 'CNAME'));
 
 const VERSION = crypto.createHash('sha1').update(V.css + V.js + V.theme + TODAY + count).digest('hex').slice(0, 10);
 write('sw.js', `// Service worker de ${NAME} (generado por scripts/build.mjs). Versión ${VERSION}

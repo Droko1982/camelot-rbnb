@@ -1,11 +1,12 @@
 // ============================================================================
-//  CAMELOT CITY · CONFIGURACIÓN CENTRAL  —  EDITA AQUÍ los datos del negocio.
+//  HOTEL CAMELOT ARMENIA · CONFIGURACIÓN CENTRAL  —  EDITA AQUÍ los datos del negocio.
 //  Después de editar:  npm run build   (o: node scripts/build.mjs)
 //  Lo que dice "PENDIENTE" está en PENDIENTES.md.
 // ============================================================================
 
 export const SITE = {
-  name: 'Camelot City',
+  name: 'Hotel Camelot Armenia',   // nombre completo: títulos, datos SEO, pie de página
+  shortName: 'Hotel Camelot',      // nombre corto: logotipo (la última palabra va en oro) y app instalada
 
   // URL pública SIN barra final y ruta base CON barras.
   // Hoy: vista previa en GitHub Pages. Con dominio propio:
@@ -14,6 +15,10 @@ export const SITE = {
   basePath: '/camelot-rbnb/',
 
   author: 'Dr. Mauricio Rodríguez Herrera',
+
+  // Verificación de buscadores: pega aquí SOLO el código (el valor de content="...") que dan
+  // Google Search Console y Bing Webmaster Tools al elegir «etiqueta HTML».
+  verification: { google: '', bing: '' },
 
   contact: {
     whatsapp: '',        // PENDIENTE · solo dígitos con indicativo, ej. '573001234567'
@@ -86,6 +91,18 @@ export const SITE = {
     { id: 'panaca',     img: 'place-panaca',     min: 45, km: 27,  mode: 'car',  lat: 4.6238, lng: -75.7838 },
     { id: 'cocora',     img: 'place-cocora',     min: 55, km: 35,  mode: 'car',  lat: 4.6372, lng: -75.4870 },
     { id: 'filandia',   img: 'place-filandia',   min: 50, km: 32,  mode: 'car',  lat: 4.6747, lng: -75.6583 },
+  ],
+
+  // Puntos de la ciudad para la página «Ubicación» (minutos aproximados desde el centro).
+  nearby: [
+    { id: 'terminal',   min: 10, mode: 'car' },
+    { id: 'airport',    min: 25, mode: 'car' },
+    { id: 'uniquindio', min: 12, mode: 'car' },
+    { id: 'hospital',   min: 12, mode: 'car' },
+    { id: 'convention', min: 12, mode: 'car' },
+    { id: 'stadium',    min: 12, mode: 'car' },
+    { id: 'malls',      min: 10, mode: 'car' },
+    { id: 'pereira',    min: 60, mode: 'car' },
   ],
 
   languages: ['es', 'en', 'fr', 'de', 'pt'],

@@ -167,7 +167,7 @@ main:focus { outline: none; }
 .brand-accent { color: var(--gold-ink); }
 .site-header.is-over-hero:not(.is-scrolled):not(.menu-open) .brand-accent, .brand-footer .brand-accent { color: var(--gold-bright); }
 .brand-sub { font-size: .6rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; opacity: .75; margin-top: .35em; }
-/* Teléfonos: el nombre «Camelot City» y los botones caben en una sola fila */
+/* Teléfonos: el nombre «Hotel Camelot» y los botones caben en una sola fila */
 @media (max-width: 430px) {
   .header-inner { gap: 10px; }
   .brand { gap: .5em; } .crest { width: 30px; }
@@ -498,6 +498,13 @@ body.no-scroll { overflow: hidden; }
 .rates th span { display: block; font-family: var(--font-display); font-size: 1.4rem; }
 .rates small { display: block; font-size: .8rem; color: var(--ink-soft); font-weight: 600; }
 .rates strong { font-family: var(--font-display); font-size: 1.5rem; }
+/* Tabla completa de precios (página de tarifas): noche, 7 noches y mes */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rates-full { min-width: 520px; }
+.rates-full thead th { padding: 0 0 12px; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+.rates-full thead th:first-child { text-align: left; }
+.rates-full td { padding-left: 16px; white-space: nowrap; font-weight: 600; }
+.rates-full tbody tr:last-child th, .rates-full tbody tr:last-child td { border-bottom: 0; }
 .steps { display: grid; gap: 16px; counter-reset: s; }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 .steps li { position: relative; padding: 28px; border-top: 2px solid var(--gold); background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); }

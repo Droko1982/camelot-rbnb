@@ -1,4 +1,4 @@
-"""Genera los íconos PNG y la imagen para redes (og.jpg) a partir del castillo de Camelot City.
+"""Genera los íconos PNG y la imagen para redes (og.jpg) a partir del castillo de Hotel Camelot Armenia.
 
 Uso: python -I scripts/tools/make_icons.py
 Requiere: Pillow. Usa .work/og-base.jpg (lo crea process_images.py) o assets/img/hero-armenia-1280.webp.
@@ -76,8 +76,8 @@ def og():
     castle(d, 80, 120, k, GOLD, (14, 20, 34))
     sans = font(["segoeuib.ttf", "arialbd.ttf"], 26)
     sans2 = font(["segoeui.ttf", "arial.ttf"], 30)
-    # "CAMELOT" en marfil y "CITY" en oro, con el tamaño que quepa en el ancho disponible
-    parts = [("CAMELOT", (243, 235, 220)), (" CITY", GOLD)]
+    # "HOTEL" en marfil y "CAMELOT" en oro, con el tamaño que quepa en el ancho disponible
+    parts = [("HOTEL", (243, 235, 220)), (" CAMELOT", GOLD)]
     size, track = 118, 14
     while True:
         serif = font(["GARABD.TTF", "georgiab.ttf", "constanb.ttf"], size)
@@ -92,9 +92,9 @@ def og():
             d.text((xx, 270 + (118 - size) * 0.6), ch, font=serif, fill=color)
             xx += d.textlength(ch, font=serif) + track
     d.line([(84, 410), (300, 410)], fill=GOLD, width=2)
-    d.text((80, 432), "HOSPEDAJE · ARMENIA, QUINDÍO · COLOMBIA", font=sans, fill=GOLD)
-    d.text((80, 478), "Estadías cortas, medianas y largas", font=sans2, fill=(243, 235, 220))
-    d.text((80, 520), "Short, medium & long stays  ·  ES · EN · FR · DE · PT", font=sans2, fill=(196, 188, 172))
+    d.text((80, 432), "HOTEL EN EL CENTRO · ARMENIA, QUINDÍO · COLOMBIA", font=sans, fill=GOLD)
+    d.text((80, 478), "Hotel económico · Por noche, semana o mes", font=sans2, fill=(243, 235, 220))
+    d.text((80, 520), "Affordable downtown hotel  ·  ES · EN · FR · DE · PT", font=sans2, fill=(196, 188, 172))
     img.save(ROOT / "assets" / "og.jpg", quality=86, optimize=True, progressive=True)
 
 

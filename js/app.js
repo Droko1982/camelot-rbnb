@@ -1,4 +1,4 @@
-/* Camelot City · interacción del sitio (sin dependencias). */
+/* Hotel Camelot Armenia · interacción del sitio (sin dependencias). */
 (() => {
   'use strict';
   const D = document;
@@ -17,7 +17,7 @@
   const fmt = (s, v) => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const brand = S.name || 'Camelot City';
+  const brand = S.name || 'Hotel Camelot Armenia';
   const icon = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
   /* ---------- Cabecera ---------- */

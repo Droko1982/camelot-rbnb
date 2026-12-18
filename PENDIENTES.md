@@ -25,7 +25,7 @@ Todo se llena en `scripts/config.mjs`; luego se corre `npm run build`. Mientras 
 
 ## Después del lanzamiento
 
-- [ ] **Dominio propio**: comprar `hotelcamelotarmenia.com` y seguir los pasos del README. Mientras el sitio viva en `droko1982.github.io/camelot-rbnb/`, los buscadores no leen su `robots.txt` (solo vale en la raíz de un dominio) y el posicionamiento será débil.
+- [x] **Dominio propio**: el sitio vive en https://www.hotelcamelotarmenia.com (DNS en Namecheap apuntando a GitHub Pages).
 - [ ] Google Search Console + Bing Webmaster: verificar con los códigos de `verification` en `config.mjs` y enviar `sitemap.xml`.
 - [ ] Usar exactamente el mismo nombre, **Hotel Camelot Armenia**, y la misma dirección y teléfono en el dominio, el Perfil de Empresa en Google, Airbnb/Booking y las redes. En Salento existe un «Hostel Camelot»: escribir siempre «Armenia» en el nombre evita confusiones.
 - [ ] La palabra «hotel» en el nombre debe coincidir con la categoría con la que se inscriba el RNT.

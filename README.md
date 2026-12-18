@@ -2,7 +2,7 @@
 
 Sitio web del **Hotel Camelot Armenia**: hotel económico con habitaciones privadas en el centro de Armenia (Quindío, Colombia) para **estadías cortas, medianas y largas**.
 
-- **Vista previa:** https://droko1982.github.io/camelot-rbnb/
+- **Sitio:** https://www.hotelcamelotarmenia.com/
 - **Idiomas:** español (raíz), inglés `/en/`, francés `/fr/`, alemán `/de/`, portugués `/pt/`: una página real por idioma, con `hreflang`.
 - **Páginas por idioma (6):** inicio, tarifas («hotel económico en Armenia»), ubicación («hotel en el centro de Armenia»), estadías largas, guía de Armenia y el Quindío, y políticas. En total 30 páginas.
 - **Sin dependencias:** HTML, CSS y JavaScript propios. Las fuentes se alojan en el mismo sitio, sin Google Fonts ni rastreadores.

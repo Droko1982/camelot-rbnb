@@ -9,10 +9,10 @@ export const SITE = {
   shortName: 'Hotel Camelot',      // nombre corto: logotipo (la última palabra va en oro) y app instalada
 
   // URL pública SIN barra final y ruta base CON barras.
-  // Hoy: vista previa en GitHub Pages. Con dominio propio:
-  //   baseUrl: 'https://www.tudominio.com', basePath: '/'
-  baseUrl: 'https://droko1982.github.io/camelot-rbnb',
-  basePath: '/camelot-rbnb/',
+  // Dominio propio (el archivo CNAME se genera solo al construir).
+  // Para volver a la vista previa: baseUrl 'https://droko1982.github.io/camelot-rbnb', basePath '/camelot-rbnb/'
+  baseUrl: 'https://www.hotelcamelotarmenia.com',
+  basePath: '/',
 
   author: 'Dr. Mauricio Rodríguez Herrera',
 

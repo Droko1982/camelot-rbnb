@@ -21,8 +21,8 @@ export const SITE = {
   verification: { google: '', bing: '' },
 
   contact: {
-    whatsapp: '',        // PENDIENTE · solo dígitos con indicativo, ej. '573001234567'
-    phoneDisplay: '',    // PENDIENTE · como se muestra, ej. '+57 300 123 4567'
+    whatsapp: '573160592569',   // solo dígitos con indicativo (57 = Colombia)
+    phoneDisplay: '+57 316 059 2569',
     email: '',           // PENDIENTE · ej. 'reservas@camelot...'
     formEndpoint: '',    // opcional · ej. 'https://formsubmit.co/ajax/<correo>' (si queda vacío, el formulario arma el mensaje para WhatsApp o correo)
     instagram: '',       // opcional · URL completa

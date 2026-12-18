@@ -4,7 +4,7 @@ Todo se llena en `scripts/config.mjs`; luego se corre `npm run build`. Mientras 
 
 ## Imprescindibles
 
-- [ ] **WhatsApp de reservas** → `contact.whatsapp` (solo dígitos, ej. `573001234567`) y `contact.phoneDisplay`.
+- [x] **WhatsApp de reservas**: +57 316 059 2569 (`contact.whatsapp` y `contact.phoneDisplay`).
 - [ ] **Correo de reservas** → `contact.email`. Opcional: activar el formulario con FormSubmit (`formEndpoint: 'https://formsubmit.co/ajax/<correo>'`, y confirmar el primer envío).
 - [ ] **RNT** (Registro Nacional de Turismo) → `legal.rnt`. Es obligatorio para prestar alojamiento turístico y se muestra en el pie de página.
 - [ ] **Responsable de los datos** (razón social o nombre, y NIT o cédula) → `legal.businessName`, `legal.nit`.

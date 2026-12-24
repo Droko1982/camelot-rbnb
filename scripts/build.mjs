@@ -13,13 +13,28 @@ for (const c of SITE.languages) {
   const f = path.join(ROOT, 'scripts', 'i18n', `${c}.mjs`);
   if (fs.existsSync(f)) T[c] = (await import(pathToFileURL(f).href)).default;
 }
+// El español es la base: si a un idioma le falta una clave, se usa la española (npm run check lo delata).
+const mergeT = (base, over) => (Array.isArray(base)
+  ? (Array.isArray(over) ? (over.length === base.length ? base.map((b, i) => mergeT(b, over[i])) : over) : base)
+  : base && typeof base === 'object'
+    ? Object.fromEntries(Object.keys(base).map((k) => [k, over && typeof over === 'object' && k in over ? mergeT(base[k], over[k]) : base[k]]))
+    : (over ?? base));
+for (const c of Object.keys(T)) if (c !== SITE.defaultLang && T[SITE.defaultLang]) T[c] = mergeT(T[SITE.defaultLang], T[c]);
 const LANGS = SITE.languages.filter((c) => T[c]);
 const CREDITS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/credits.json'), 'utf8'));
 const LOCALE = { es: 'es-CO', en: 'en-US', fr: 'fr-FR', de: 'de-DE', pt: 'pt-BR' };
 const ORIGIN = new URL(SITE.baseUrl).origin;
 const BASE = SITE.basePath;
-const TODAY = new Date().toISOString().slice(0, 10);
-const PAGES = ['home', 'rates', 'near', 'long', 'guide', 'legal'];
+// Fecha del día en Colombia (en UTC la madrugada ya sería «mañana»).
+const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
+const CORE_PAGES = ['home', 'rates', 'near', 'long', 'guide', 'legal'];
+const LANDINGS = SITE.landings || [];
+const PAGES = [...CORE_PAGES.slice(0, 5), ...LANDINGS.map((l) => l.id), 'legal'];
+const isLanding = (p) => LANDINGS.some((l) => l.id === p);
+// Fecha real de la última modificación de cada página: solo cambia cuando cambia su contenido.
+const MOD_FILE = path.join(ROOT, 'scripts/data/lastmod.json');
+const MOD = fs.existsSync(MOD_FILE) ? JSON.parse(fs.readFileSync(MOD_FILE, 'utf8')) : {};
+const MOD_TOKEN = '%%LASTMOD%%';
 const XDEF = LANGS.includes(SITE.xDefault) ? SITE.xDefault : SITE.defaultLang;
 
 // ---------- utilidades ----------
@@ -33,7 +48,8 @@ const asset = (p) => `${BASE}assets/${p}`;
 const fill = (s, v) => String(s).replace(/\{([a-zA-Z]+)\}/g, (m, k) => (v[k] !== undefined ? String(v[k]) : m));
 const deepFill = (o, v) => (typeof o === 'string' ? fill(o, v) : Array.isArray(o) ? o.map((x) => deepFill(x, v)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, x]) => [k, k === 'kw' ? x : deepFill(x, v)])) : o);
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-const hash = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+const sha = (txt) => crypto.createHash('sha1').update(txt).digest('hex');
+const hash = (f) => sha(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n')).slice(0, 8);
 const V = { css: hash('css/styles.css'), js: hash('js/app.js'), theme: hash('js/theme.js') };
 const money = (lang, n) => new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
 // NAME = nombre completo (SEO, pie de página). SHORT = logotipo: la última palabra va en oro («Hotel CAMELOT»).
@@ -63,8 +79,18 @@ function vars(lang) {
     fromNight: money(lang, Math.min(...SITE.rooms.map((r) => r.night))), toNight: money(lang, Math.max(...SITE.rooms.map((r) => r.night))),
     fromMonth: money(lang, Math.min(...SITE.rooms.map((r) => r.month))),
     date: new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(SITE.legal.policyDate)),
-    businessName: SITE.legal.businessName || pend, nit: SITE.legal.nit || pend,
+    businessName: SITE.legal.businessName || NAME, nit: SITE.legal.nit || pend,
     email: SITE.contact.email || pend, phone: SITE.contact.phoneDisplay || pend,
+    // Precio de cada habitación ({nightEscudero}, {nightMesa}…) y precio por persona de la familiar
+    ...Object.fromEntries(SITE.rooms.map((r) => [`night${r.id[0].toUpperCase()}${r.id.slice(1)}`, money(lang, r.night)])),
+    perPersonMesa: (() => { const r = SITE.rooms.find((x) => x.id === 'mesa') || SITE.rooms.at(-1); return money(lang, Math.round(r.night / r.guests / 1000) * 1000); })(),
+    fxDate: new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(SITE.fxDate || TODAY)),
+    // Responsable de los datos y canal de contacto: solo se muestra lo que ya existe (nada de «dato por completar»).
+    responsible: [
+      xml(SITE.legal.businessName || NAME), SITE.legal.nit && `${t.legal.idLabel} ${xml(SITE.legal.nit)}`, `Armenia, Quindío, ${t.legal.country}`,
+      SITE.contact.email && `${t.legal.mailLabel}: ${xml(SITE.contact.email)}`, SITE.contact.phoneDisplay && `WhatsApp: ${xml(SITE.contact.phoneDisplay)}`,
+    ].filter(Boolean).join(' · ') + '.',
+    writeUs: fill(SITE.contact.email ? t.legal.writeEmail : t.legal.writeWa, { email: SITE.contact.email, phone: SITE.contact.phoneDisplay || pend }),
     credits: creditsHtml(),
   };
 }
@@ -80,8 +106,8 @@ const wa = SITE.contact.whatsapp;
 const waHref = (text) => (wa ? `https://wa.me/${wa}?text=${encodeURIComponent(text)}` : '#contacto');
 
 // ---------- piezas comunes ----------
-function head(lang, page, t, { title, description, image = 'og', preload = '' }) {
-  const alts = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, page)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${abs(XDEF, page)}">`;
+function head(lang, page, t, { title, description, image = 'og', preload = '', noindex = false }) {
+  const alts = noindex ? '' : LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, page)}">`).join('') + (noindex ? '' : `<link rel="alternate" hreflang="x-default" href="${abs(XDEF, page)}">`);
   const ogAlt = LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${T[l].locale}">`).join('');
   const csp = [
     "default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self' data:", "font-src 'self'",
@@ -96,7 +122,7 @@ function head(lang, page, t, { title, description, image = 'og', preload = '' })
 <meta name="description" content="${attr(description)}">
 <meta name="keywords" content="${attr(t.seo.keywords)}">
 <meta name="author" content="${attr(SITE.author)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
 <meta name="application-name" content="${attr(SHORT)}">
 <meta name="apple-mobile-web-app-title" content="${attr(SHORT)}">${SITE.verification?.google ? `\n<meta name="google-site-verification" content="${attr(SITE.verification.google)}">` : ''}${SITE.verification?.bing ? `\n<meta name="msvalidate.01" content="${attr(SITE.verification.bing)}">` : ''}
 <meta http-equiv="Content-Security-Policy" content="${csp}">
@@ -104,14 +130,12 @@ function head(lang, page, t, { title, description, image = 'og', preload = '' })
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F2E8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1424">
-<link rel="canonical" href="${abs(lang, page)}">
-${alts}
+${noindex ? '' : `<link rel="canonical" href="${abs(lang, page)}">\n${alts}`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${attr(t.seo.siteName)}">
 <meta property="og:title" content="${attr(title)}">
 <meta property="og:description" content="${attr(description)}">
-<meta property="og:url" content="${abs(lang, page)}">
-<meta property="og:image" content="${ogImg}">
+${noindex ? '' : `<meta property="og:url" content="${abs(lang, page)}">\n<meta property="og:updated_time" content="${MOD_TOKEN}T12:00:00-05:00">\n`}<meta property="og:image" content="${ogImg}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -180,7 +204,7 @@ function footer(lang, t) {
   const L = href(lang, 'legal');
   const c = SITE.contact;
   const contactLines = [
-    c.phoneDisplay && `<li><a href="${waHref(t.merlin.waMsg)}" rel="noopener" target="_blank">${icon('whatsapp')}${xml(c.phoneDisplay)}</a></li>`,
+    c.phoneDisplay && `<li><a href="${waHref(t.merlin.waMsg)}" data-wa="pie" rel="noopener" target="_blank">${icon('whatsapp')}${xml(c.phoneDisplay)}</a></li>`,
     c.email && `<li><a href="mailto:${c.email}">${icon('mail')}${xml(c.email)}</a></li>`,
     `<li>${icon('pin')}${xml(SITE.address.street ? `${SITE.address.street}, ` : '')}${xml(SITE.address.area)}, Armenia, Quindío, Colombia</li>`,
     c.instagram && `<li><a href="${attr(c.instagram)}" rel="noopener me" target="_blank">${icon('instagram')}Instagram</a></li>`,
@@ -205,6 +229,7 @@ function footer(lang, t) {
     <div><h2 class="footer-title">${t.footer.contactTitle}</h2><ul class="footer-links footer-contact">${contactLines}</ul>
       <ul class="footer-langs">${LANGS.map((l) => `<li><a href="${href(l, 'home')}" hreflang="${l}" lang="${l}" data-set-lang="${l}">${T[l].short}</a></li>`).join('')}</ul></div>
   </div>
+  ${LANDINGS.length ? `<nav class="container footer-landings" aria-label="${attr(t.footer.landingsTitle)}"><h2 class="footer-title">${t.footer.landingsTitle}</h2><ul>${LANDINGS.map((l) => `<li><a href="${href(lang, l.id)}">${t.landings[l.id].nav}</a></li>`).join('')}</ul></nav>` : ''}
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
   <div class="container footer-bottom"><p>© ${new Date().getFullYear()} ${xml(NAME)} · ${t.footer.rights} · <fl-credit-group>${t.footer.madeBy.replace(/\.$/, '')}&nbsp;<a class="fl-credit" href="https://fastlabstudio.com/${lang}" target="_blank" rel="noopener" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></fl-credit-group></p></div>
 </footer>`;
@@ -212,7 +237,9 @@ function footer(lang, t) {
 
 function floating(lang, t) {
   const m = t.merlin;
-  return `<button class="merlin-fab" type="button" data-merlin-open aria-expanded="false" aria-controls="merlin" aria-label="${attr(m.open)}">${icon('merlin')}<span class="merlin-fab-label">${m.name}</span></button>
+  const bar = `<div class="book-bar" data-book-bar>${wa ? `<a class="btn btn-primary" href="${waHref(t.merlin.waMsg)}" data-wa="barra" rel="noopener" target="_blank">${icon('whatsapp')}${t.contact.whatsapp}</a>` : ''}<a class="btn btn-ghost" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${t.stays.cta}</a></div>`;
+  return `${bar}
+<button class="merlin-fab" type="button" data-merlin-open aria-expanded="false" aria-controls="merlin" aria-label="${attr(m.open)}">${icon('merlin')}<span class="merlin-fab-label">${m.name}</span></button>
 <section class="merlin" id="merlin" aria-label="${attr(m.name)} — ${attr(m.role)}" hidden>
   <header class="merlin-head"><span class="merlin-avatar">${icon('merlin')}</span><div><p class="merlin-name">${m.name}</p><p class="merlin-role">${m.role}</p></div>
   <button class="icon-btn" type="button" data-merlin-close aria-label="${attr(m.close)}">${icon('close')}</button></header>
@@ -236,7 +263,7 @@ function clientData(lang, page, t) {
   const galleryAlt = [...SITE.rooms.map((r) => t.rooms.items[r.id].alt), t.rooms.items.caballero.alt, t.rooms.items.mesa.alt];
   const data = {
     name: NAME, lang, locale: LOCALE[lang], page, base: BASE,
-    urls: { home: href(lang, 'home'), long: href(lang, 'long'), guide: href(lang, 'guide'), legal: href(lang, 'legal') },
+    urls: { home: href(lang, 'home'), long: href(lang, 'long'), guide: href(lang, 'guide'), legal: href(lang, 'legal'), rates: href(lang, 'rates') },
     sw: `${BASE}sw.js`,
     cfg: {
       whatsapp: SITE.contact.whatsapp, email: SITE.contact.email, formEndpoint: SITE.contact.formEndpoint,
@@ -294,12 +321,12 @@ const WEBSITE_ID = `${ORIGIN}${BASE}#website`;
 const webPageLd = (lang, pageId, meta, imgName) => ({
   '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${abs(lang, pageId)}#webpage`, url: abs(lang, pageId),
   name: strip(meta.title), description: strip(meta.description), inLanguage: LOCALE[lang],
-  isPartOf: { '@id': WEBSITE_ID }, about: { '@id': LODGING_ID }, primaryImageOfPage: ORIGIN + full(imgName), dateModified: TODAY,
+  isPartOf: { '@id': WEBSITE_ID }, about: { '@id': LODGING_ID }, primaryImageOfPage: ORIGIN + full(imgName), dateModified: MOD_TOKEN,
 });
 
 function lodgingLd(lang, t) {
   const c = SITE.contact;
-  const sameAs = [c.airbnbUrl, c.bookingUrl, c.instagram, c.facebook].filter(Boolean);
+  const sameAs = [c.airbnbUrl, c.bookingUrl, c.tripadvisorUrl, c.instagram, c.facebook].filter(Boolean);
   const o = {
     '@context': 'https://schema.org', '@type': 'Hotel', '@id': LODGING_ID,
     name: NAME, alternateName: [SHORT, strip(t.seo.siteName)], description: strip(t.seo.home.description), slogan: strip(t.footer.tagline),
@@ -316,15 +343,83 @@ function lodgingLd(lang, t) {
     availableLanguage: LANGS.map((l) => T[l].name),
     amenityFeature: SITE.amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: strip(t.amenities.items[a]), value: true })),
     containsPlace: SITE.rooms.map((r) => ({ '@type': 'HotelRoom', name: `${t.rooms.items[r.id].name} — ${t.rooms.items[r.id].type}`, description: strip(t.rooms.items[r.id].desc), image: ORIGIN + full(r.img), occupancy: { '@type': 'QuantitativeValue', maxValue: r.guests }, bed: Object.entries(r.beds || {}).map(([k, n]) => ({ '@type': 'BedDetails', typeOfBed: k === 'double' ? 'Double' : 'Single', numberOfBeds: n })) })),
-    founder: { '@type': 'Person', name: SITE.author },
+    potentialAction: { '@type': 'ReserveAction', name: strip(t.nav.book), target: { '@type': 'EntryPoint', urlTemplate: abs(lang, 'home') + '#tarifas', inLanguage: LOCALE[lang], actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] }, result: { '@type': 'LodgingReservation', name: strip(t.calc.eyebrow) } },
   };
-  if (c.phoneDisplay) o.telephone = c.phoneDisplay;
+  if (c.whatsapp) {
+    o.telephone = '+' + c.whatsapp;
+    o.contactPoint = { '@type': 'ContactPoint', contactType: 'reservations', telephone: '+' + c.whatsapp, url: `https://wa.me/${c.whatsapp}`, availableLanguage: LANGS, areaServed: 'CO' };
+  }
   if (c.email) o.email = c.email;
   if (sameAs.length) o.sameAs = sameAs;
+  if (SITE.legal.rnt) o.identifier = { '@type': 'PropertyValue', propertyID: 'RNT', name: 'Registro Nacional de Turismo', value: SITE.legal.rnt };
   if (SITE.pricesConfirmed) {
     o.makesOffer = SITE.rooms.map((r) => ({ '@type': 'Offer', name: t.rooms.items[r.id].name, priceSpecification: { '@type': 'UnitPriceSpecification', price: r.night, priceCurrency: 'COP', unitCode: 'DAY' } }));
   }
   return o;
+}
+
+// Copia compacta del hotel para las páginas internas: así «about» y «seller» apuntan a un nodo que sí está en la página.
+const HOTEL_KEEP = ['@context', '@type', '@id', 'name', 'alternateName', 'url', 'logo', 'image', 'telephone', 'email', 'address', 'geo', 'hasMap', 'priceRange', 'checkinTime', 'checkoutTime', 'sameAs', 'identifier'];
+const hotelRef = (lang, t) => { const o = lodgingLd(lang, t); return Object.fromEntries(HOTEL_KEEP.filter((k) => k in o).map((k) => [k, o[k]])); };
+
+const bedsText = (t, r) => {
+  const out = [];
+  const b = r.beds || {};
+  if (b.double) out.push(fill(b.double === 1 ? t.rooms.bedDouble : t.rooms.bedsDouble, { n: b.double }));
+  if (b.single) out.push(fill(b.single === 1 ? t.rooms.bedSingle : t.rooms.bedsSingle, { n: b.single }));
+  return out.join(' + ');
+};
+
+// Tarjeta de habitación (inicio y páginas por intención). En el inicio el botón lleva a la calculadora de la misma página.
+function roomCard(lang, t, r, i, { calcHref = '#tarifas' } = {}) {
+  const it = t.rooms.items[r.id];
+  return `<article class="room-card reveal d${(i % 4) + 1}">
+        <button class="room-media" type="button" data-gallery="${SITE.rooms.indexOf(r)}" aria-label="${attr(it.name)} — ${attr(it.alt)}">
+          ${img(r.img, it.alt, { sizes: '(min-width: 1100px) 290px, (min-width: 700px) 45vw, 92vw' })}
+          ${SITE.photosIllustrative ? `<span class="badge">${t.rooms.illustrative}</span>` : ''}
+        </button>
+        <div class="room-body">
+          <p class="room-type">${it.type}</p>
+          <h3 class="room-name">${it.name}</h3>
+          <p class="room-desc">${it.desc}</p>
+          <ul class="room-meta"><li>${icon('users')}${r.guests === 1 ? t.rooms.guest : fill(t.rooms.guests, { n: r.guests })}</li><li>${icon('bed')}${bedsText(t, r)}</li><li>${icon('bath')}${t.rooms.privateBath}</li></ul>
+          <div class="room-price"><span class="from">${t.rooms.from}</span><strong>${money(lang, r.night)}</strong><span>/ ${t.rooms.perNight}</span>
+          <span class="month">${money(lang, r.month)} / ${t.rooms.perMonth}</span>${SITE.pricesConfirmed ? '' : `<span class="tag-indicative">${t.rooms.indicative}</span>`}</div>
+          <a class="btn btn-ghost btn-block" href="${calcHref}" data-room="${r.id}">${t.rooms.ask}</a>
+        </div>
+      </article>`;
+}
+
+// Enlaces relacionados: cada página apunta a las que siguen naturalmente (texto del enlace descriptivo).
+const RELATED = {
+  rates: ['families', 'business', 'long', 'near'], near: ['terminal', 'airport', 'cafepark', 'guide'], long: ['business', 'rates', 'near', 'guide'],
+  guide: ['salento', 'cafepark', 'terminal', 'near'], terminal: ['airport', 'salento', 'near', 'rates'], airport: ['terminal', 'near', 'rates', 'guide'],
+  cafepark: ['families', 'salento', 'guide', 'rates'], salento: ['cafepark', 'terminal', 'guide', 'rates'], families: ['cafepark', 'rates', 'guide', 'near'],
+  business: ['long', 'rates', 'near', 'airport'],
+};
+const pageLabel = (t, p) => (isLanding(p) ? t.landings[p].nav : { home: t.nav.home, rates: t.nav.calc, near: t.nav.location, long: t.nav.long, guide: t.nav.guide, legal: t.footer.legalTitle }[p]);
+const pageH1 = (t, p) => (isLanding(p) ? t.landings[p].h1 : { rates: t.rates.h1, near: t.near.h1, long: t.long.h1, guide: t.guide.h1 }[p]);
+function related(lang, t, pageId) {
+  const ids = (RELATED[pageId] || []).filter((p) => PAGES.includes(p));
+  if (!ids.length) return '';
+  return `<section class="section section-soft section-related"><div class="container">
+  <h2 class="section-title reveal">${t.landing.relatedTitle}</h2>
+  <ul class="related">${ids.map((p, i) => `<li class="reveal d${i + 1}"><a href="${href(lang, p)}"><span class="related-kicker">${pageLabel(t, p)}</span><span class="related-title">${pageH1(t, p)}</span>${icon('arrow')}</a></li>`).join('')}</ul>
+</div></section>`;
+}
+
+// Reseñas reales (config.reviews). Sin reseñas no hay sección; nunca se marcan como AggregateRating.
+function reviewsSection(lang, t) {
+  const list = (SITE.reviews || []).filter((r) => r && r.name && r.text);
+  if (!list.length) return '';
+  const url = SITE.contact.googleReviewUrl;
+  return `<section class="section section-reviews" id="resenas" aria-labelledby="rev-title">
+  <div class="container">
+    ${sectionHead(t.reviews, { id: 'rev-title', center: true })}
+    <div class="reviews">${list.map((r, i) => `<figure class="review reveal d${(i % 3) + 1}"${r.lang && r.lang !== lang ? ` lang="${attr(r.lang)}"` : ''}><blockquote><p>${xml(r.text)}</p></blockquote><figcaption><strong>${xml(r.name)}</strong>${[r.source, r.date].filter(Boolean).map((x) => `<span>${xml(x)}</span>`).join('')}</figcaption></figure>`).join('')}</div>
+    ${url ? `<a class="btn btn-ghost reveal" href="${attr(url)}" rel="noopener" target="_blank">${icon('star')}${t.reviews.cta}${icon('external')}</a>` : ''}
+  </div>
+</section>`;
 }
 
 // ---------- página de inicio ----------
@@ -336,13 +431,6 @@ function homeBody(lang, t) {
   const presets = { short: 2, medium: 7, long: 30 };
   const minNight = Math.min(...SITE.rooms.map((r) => r.night));
 
-  const bedsText = (r) => {
-    const out = [];
-    const b = r.beds || {};
-    if (b.double) out.push(fill(b.double === 1 ? t.rooms.bedDouble : t.rooms.bedsDouble, { n: b.double }));
-    if (b.single) out.push(fill(b.single === 1 ? t.rooms.bedSingle : t.rooms.bedsSingle, { n: b.single }));
-    return out.join(' + ');
-  };
 
   return `
 <section class="hero" aria-labelledby="hero-title">
@@ -351,18 +439,19 @@ function homeBody(lang, t) {
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <h1 id="hero-title" class="hero-h1"><span class="eyebrow eyebrow-light reveal">${t.hero.eyebrow}</span><span class="hero-title reveal d1">${t.hero.title}</span></h1>
-    <p class="hero-lead reveal d2">${t.hero.lead}</p>
-    <div class="hero-ctas reveal d3"><a class="btn btn-primary btn-lg" href="#tarifas">${icon('calendar')}${t.hero.ctaPrimary}</a><a class="btn btn-glass btn-lg" href="#habitaciones">${t.hero.ctaSecondary}${icon('arrow')}</a></div>
-    <ul class="hero-chips reveal d4">${t.hero.chips.map((c) => `<li>${icon('check')}${c}</li>`).join('')}</ul>
+    <h1 id="hero-title" class="hero-h1"><span class="eyebrow eyebrow-light">${t.hero.eyebrow}</span><span class="hero-title">${t.hero.title}</span></h1>
+    <p class="hero-lead">${t.hero.lead}</p>
+    <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#tarifas">${icon('calendar')}${t.hero.ctaPrimary}</a><a class="btn btn-glass btn-lg" href="#habitaciones">${t.hero.ctaSecondary}${icon('arrow')}</a></div>
+    <ul class="hero-chips">${t.hero.chips.map((c) => `<li>${icon('check')}${c}</li>`).join('')}</ul>
   </div>
-  <form class="quick-book reveal d5" data-quickbook>
+  <form class="quick-book" data-quickbook>
     <label class="qb-field"><span>${icon('calendar')}${t.calc.checkin}</span><input type="date" name="in" required></label>
     <label class="qb-field"><span>${icon('calendar')}${t.calc.checkout}</span><input type="date" name="out" required></label>
     <label class="qb-field qb-guests"><span>${icon('users')}${t.calc.guests}</span><select name="guests">${guestsOpts(2)}</select></label>
     <button class="btn btn-primary" type="submit">${t.stays.cta}${icon('arrow')}</button>
   </form>
   <div class="hero-dots" data-dots aria-hidden="true">${slides.map((_, i) => `<span${i === 0 ? ' class="is-active"' : ''}></span>`).join('')}</div>
+  <button class="hero-pause" type="button" data-slides-toggle aria-label="${attr(t.hero.pause)}" data-pause="${attr(t.hero.pause)}" data-play="${attr(t.hero.play)}" hidden>${icon('pause', 'ico ico-pause')}${icon('play', 'ico ico-play')}</button>
 </section>
 
 <section class="section section-stays" id="estadias" aria-labelledby="stays-title">
@@ -391,24 +480,7 @@ function homeBody(lang, t) {
   <div class="container">
     ${sectionHead(t.rooms, { id: 'rooms-title' })}
     <div class="rooms-grid">
-      ${SITE.rooms.map((r, i) => {
-        const it = t.rooms.items[r.id];
-        return `<article class="room-card reveal d${(i % 4) + 1}">
-        <button class="room-media" type="button" data-gallery="${i}" aria-label="${attr(it.name)} — ${attr(it.alt)}">
-          ${img(r.img, it.alt, { sizes: '(min-width: 1100px) 290px, (min-width: 700px) 45vw, 92vw' })}
-          ${SITE.photosIllustrative ? `<span class="badge">${t.rooms.illustrative}</span>` : ''}
-        </button>
-        <div class="room-body">
-          <p class="room-type">${it.type}</p>
-          <h3 class="room-name">${it.name}</h3>
-          <p class="room-desc">${it.desc}</p>
-          <ul class="room-meta"><li>${icon('users')}${r.guests === 1 ? t.rooms.guest : fill(t.rooms.guests, { n: r.guests })}</li><li>${icon('bed')}${bedsText(r)}</li><li>${icon('bath')}${t.rooms.privateBath}</li></ul>
-          <div class="room-price"><span class="from">${t.rooms.from}</span><strong>${money(lang, r.night)}</strong><span>/ ${t.rooms.perNight}</span>
-          <span class="month">${money(lang, r.month)} / ${t.rooms.perMonth}</span>${SITE.pricesConfirmed ? '' : `<span class="tag-indicative">${t.rooms.indicative}</span>`}</div>
-          <a class="btn btn-ghost btn-block" href="#tarifas" data-room="${r.id}">${t.rooms.ask}</a>
-        </div>
-      </article>`;
-      }).join('')}
+      ${SITE.rooms.map((r, i) => roomCard(lang, t, r, i)).join('')}
     </div>
     <p class="swipe-hint" aria-hidden="true">${icon('arrow')}${t.nav.swipe}</p>
     <a class="link-arrow" href="${href(lang, 'rates')}">${t.rooms.allRates}${icon('arrow')}</a>
@@ -456,7 +528,7 @@ function homeBody(lang, t) {
         <dl class="calc-lines" data-lines></dl>
         <p class="calc-warn" data-warn hidden></p>
         <p class="calc-note" data-note></p>
-        <div class="calc-actions"><button class="btn btn-primary" type="button" data-calc-wa>${icon('whatsapp')}${t.calc.send}</button><button class="btn btn-ghost" type="button" data-calc-mail>${icon('mail')}${t.calc.sendMail}</button></div>
+        <div class="calc-actions"><button class="btn btn-primary" type="button" data-calc-wa>${icon('whatsapp')}${t.calc.send}</button>${SITE.contact.email ? `<button class="btn btn-ghost" type="button" data-calc-mail>${icon('mail')}${t.calc.sendMail}</button>` : ''}</div>
         <p class="fine">${SITE.pricesConfirmed ? '' : t.calc.indicative}</p>
       </div>
     </div>
@@ -479,6 +551,7 @@ function homeBody(lang, t) {
       <ul class="distances">${t.location.items.map((it, i) => `<li class="reveal d${(i % 4) + 1}"><span>${icon(i < 2 ? 'walk' : i === 3 ? 'plane' : 'car')}${it.label}</span><strong>${it.value}</strong></li>`).join('')}</ul>
       <p class="fine">${icon('pin')}${t.location.exact}</p>
       <a class="link-arrow" href="${href(lang, 'near')}">${t.location.more}${icon('arrow')}</a>
+      ${LANDINGS.length ? `<ul class="chip-links" aria-label="${attr(t.footer.landingsTitle)}">${LANDINGS.map((l) => `<li><a href="${href(lang, l.id)}">${t.landings[l.id].nav}</a></li>`).join('')}</ul>` : ''}
       ${SITE.contact.googleMapsUrl ? `<a class="btn btn-ghost" href="${attr(SITE.contact.googleMapsUrl)}" rel="noopener" target="_blank">${t.location.directions}${icon('external')}</a>` : ''}
     </div>
     <div class="map-box reveal d2" data-map data-lat="${SITE.geo.lat}" data-lng="${SITE.geo.lng}" data-title="${attr(t.location.mapTitle)}">
@@ -518,6 +591,7 @@ function homeBody(lang, t) {
   </div>
 </section>
 
+${reviewsSection(lang, t)}
 <section class="section section-faq" id="preguntas" aria-labelledby="faq-title">
   <div class="container faq-wrap">
     ${sectionHead({ eyebrow: t.faq.eyebrow, title: t.faq.title }, { id: 'faq-title', center: true })}
@@ -532,7 +606,7 @@ function contactSection(lang, t, presetStay = '') {
   const c = SITE.contact;
   const C = t.contact;
   const channels = [
-    c.whatsapp && `<a class="channel" href="${waHref(t.merlin.waMsg)}" rel="noopener" target="_blank">${icon('whatsapp')}<span><strong>${C.whatsapp}</strong>${xml(c.phoneDisplay || '')}</span></a>`,
+    c.whatsapp && `<a class="channel" href="${waHref(t.merlin.waMsg)}" data-wa="contacto" rel="noopener" target="_blank">${icon('whatsapp')}<span><strong>${C.whatsapp}</strong>${xml(c.phoneDisplay || '')}</span></a>`,
     c.email && `<a class="channel" href="mailto:${c.email}">${icon('mail')}<span><strong>${C.mail}</strong>${xml(c.email)}</span></a>`,
     c.airbnbUrl && `<a class="channel" href="${attr(c.airbnbUrl)}" rel="noopener" target="_blank">${icon('home')}<span><strong>${C.airbnb}</strong>Airbnb</span></a>`,
     c.bookingUrl && `<a class="channel" href="${attr(c.bookingUrl)}" rel="noopener" target="_blank">${icon('external')}<span><strong>${C.booking}</strong>Booking.com</span></a>`,
@@ -582,9 +656,9 @@ function ratesBody(lang, t) {
   <div class="page-hero-media">${img('room-escudero', t.rooms.items.escudero.alt, { sizes: '100vw', eager: true })}${SITE.photosIllustrative ? `<span class="badge badge-hero">${t.rooms.illustrative}</span>` : ''}</div>
   <div class="container page-hero-inner">
     ${breadcrumb(lang, t, 'rates', t.nav.calc)}
-    <h1 class="page-title reveal">${R.h1}</h1>
-    <p class="page-lead reveal d1">${R.lead}</p>
-    <div class="hero-ctas reveal d2"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${R.cta}</a></div>
+    <h1 class="page-title">${R.h1}</h1>
+    <p class="page-lead">${R.lead}</p>
+    <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${R.cta}</a></div>
   </div>
 </section>
 <section class="section"><div class="container two-col">
@@ -614,6 +688,7 @@ function ratesBody(lang, t) {
   <ul class="amenities">${SITE.amenities.map((a, i) => `<li class="reveal d${(i % 4) + 1}">${icon(a)}<span>${t.amenities.items[a]}</span></li>`).join('')}</ul>
 </div></section>
 ${faqBlock(t, R.faqTitle, R.faq)}
+${related(lang, t, 'rates')}
 <section class="section section-cta"><div class="container cta-inner">
   ${castleSvg('crest cta-crest')}
   <h2 class="section-title reveal">${R.ctaTitle}</h2>
@@ -633,9 +708,9 @@ function nearBody(lang, t) {
   <div class="page-hero-media">${img('hero-armenia', t.hero.slides[0], { sizes: '100vw', eager: true })}</div>
   <div class="container page-hero-inner">
     ${breadcrumb(lang, t, 'near', t.nav.location)}
-    <h1 class="page-title reveal">${N.h1}</h1>
-    <p class="page-lead reveal d1">${N.lead}</p>
-    <div class="hero-ctas reveal d2"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${N.cta}</a></div>
+    <h1 class="page-title">${N.h1}</h1>
+    <p class="page-lead">${N.lead}</p>
+    <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${N.cta}</a></div>
   </div>
 </section>
 <section class="section"><div class="container two-col">
@@ -668,6 +743,7 @@ function nearBody(lang, t) {
   <div class="cards-3">${N.who.map((g, i) => `<article class="info-card reveal d${i + 1}">${icon(wIcons[i])}<h3>${g.title}</h3><p>${g.text}</p></article>`).join('')}</div>
 </div></section>
 ${faqBlock(t, N.faqTitle, N.faq)}
+${related(lang, t, 'near')}
 <section class="section section-cta"><div class="container cta-inner">
   ${castleSvg('crest cta-crest')}
   <h2 class="section-title reveal">${N.cta}</h2>
@@ -684,9 +760,9 @@ function longBody(lang, t) {
   <div class="page-hero-media">${img('room-caballero', '', { sizes: '100vw', eager: true })}${SITE.photosIllustrative ? `<span class="badge badge-hero">${t.rooms.illustrative}</span>` : ''}</div>
   <div class="container page-hero-inner">
     ${breadcrumb(lang, t, 'long', t.nav.long)}
-    <h1 class="page-title reveal">${L.h1}</h1>
-    <p class="page-lead reveal d1">${L.lead}</p>
-    <div class="hero-ctas reveal d2"><a class="btn btn-primary btn-lg" href="#contacto">${L.cta}${icon('arrow')}</a></div>
+    <h1 class="page-title">${L.h1}</h1>
+    <p class="page-lead">${L.lead}</p>
+    <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#contacto">${L.cta}${icon('arrow')}</a></div>
   </div>
 </section>
 <section class="section"><div class="container">
@@ -715,6 +791,7 @@ function longBody(lang, t) {
   ${sectionHead({ eyebrow: t.faq.eyebrow, title: L.faqTitle }, { center: true })}
   <div class="faq">${L.faq.map((f) => `<details name="faq" class="reveal"><summary><span>${f.q}</span>${icon('chevron')}</summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
 </div></section>
+${related(lang, t, 'long')}
 ${contactSection(lang, t, 'long')}`;
 }
 
@@ -728,8 +805,8 @@ function guideBody(lang, t) {
   <div class="page-hero-media">${img('hero-cocora', t.hero.slides[1], { sizes: '100vw', eager: true })}</div>
   <div class="container page-hero-inner">
     ${breadcrumb(lang, t, 'guide', t.nav.guide)}
-    <h1 class="page-title reveal">${G.h1}</h1>
-    <p class="page-lead reveal d1">${G.lead}</p>
+    <h1 class="page-title">${G.h1}</h1>
+    <p class="page-lead">${G.lead}</p>
   </div>
 </section>
 <section class="section"><div class="container two-col">
@@ -767,10 +844,60 @@ function guideBody(lang, t) {
   <div><h2 class="section-title reveal">${G.foodTitle}</h2><ul class="food">${G.food.map((f, i) => `<li class="reveal d${i + 1}">${icon(i === 0 ? 'coffee' : 'food')}<div><h3>${f.name}</h3><p>${f.desc}</p></div></li>`).join('')}</ul></div>
   <div><h2 class="section-title reveal">${G.tipsTitle}</h2><ul class="food">${G.tips.map((f, i) => `<li class="reveal d${i + 1}">${icon(tIcons[i])}<div><h3>${f.title}</h3><p>${f.text}</p></div></li>`).join('')}</ul></div>
 </div></section>
+<section class="section section-soft" id="temporadas"><div class="container">
+  ${sectionHead({ eyebrow: t.nav.guide, title: G.seasonsTitle, lead: G.seasonsLead }, { center: true })}
+  <div class="cards-3">${G.seasons.map((x, i) => `<article class="info-card reveal d${(i % 3) + 1}">${icon('calendar')}<p class="stay-tag">${x.when}</p><h3>${x.title}</h3><p>${x.text}</p></article>`).join('')}</div>
+</div></section>
+${related(lang, t, 'guide')}
 <section class="section section-cta"><div class="container cta-inner">
   ${castleSvg('crest cta-crest')}
   <h2 class="section-title reveal">${G.cta}</h2>
   <div class="hero-ctas reveal d1"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${t.hero.ctaPrimary}${icon('arrow')}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'home', '#habitaciones')}">${t.hero.ctaSecondary}</a></div>
+</div></section>`;
+}
+
+// ---------- páginas por intención de búsqueda (terminal, aeropuerto, Parque del Café…) ----------
+function landingBody(lang, t, L) {
+  const d = t.landings[L.id];
+  const rooms = (L.rooms || []).map((id) => SITE.rooms.find((r) => r.id === id)).filter(Boolean);
+  const waText = fill(t.landing.waMsg, { page: strip(d.nav) });
+  const waBtn = (cls) => (wa ? `<a class="btn ${cls} btn-lg" href="${waHref(waText)}" data-wa="${L.id}" rel="noopener" target="_blank">${icon('whatsapp')}${t.landing.whatsapp}</a>` : '');
+  return `
+<section class="page-hero has-image">
+  <div class="page-hero-media">${img(L.img, strip(d.h1), { sizes: '100vw', eager: true })}${L.img.startsWith('room-') && SITE.photosIllustrative ? `<span class="badge badge-hero">${t.rooms.illustrative}</span>` : ''}</div>
+  <div class="container page-hero-inner">
+    ${breadcrumb(lang, t, L.id, d.nav)}
+    <h1 class="page-title">${d.h1}</h1>
+    <p class="page-lead">${d.lead}</p>
+    <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${icon('calendar')}${t.hero.ctaPrimary}</a>${waBtn('btn-glass')}</div>
+  </div>
+</section>
+<section class="section"><div class="container two-col">
+  <div><h2 class="section-title reveal">${d.introTitle}</h2>${d.intro.map((p, i) => `<p class="prose reveal d${i + 1}">${p}</p>`).join('')}</div>
+  <div>
+    <h2 class="section-title reveal">${d.factsTitle}</h2>
+    <ul class="distances">${d.facts.map((x, i) => `<li class="reveal d${(i % 4) + 1}"><span>${icon('clock')}${x.label}</span><strong>${x.value}</strong></li>`).join('')}</ul>
+    <p class="fine">${t.near.cityLead}</p>
+  </div>
+</div></section>
+<section class="section section-soft"><div class="container">
+  ${sectionHead({ eyebrow: t.landing.eyebrow, title: d.cardsTitle }, { center: true })}
+  <div class="cards-3">${d.cards.map((c, i) => `<article class="info-card reveal d${i + 1}">${icon((L.icons || [])[i] || 'sparkle')}<h3>${c.title}</h3><p>${c.text}</p></article>`).join('')}</div>
+</div></section>
+<section class="section section-rooms"><div class="container">
+  ${sectionHead({ eyebrow: t.rooms.eyebrow, title: d.roomsTitle, lead: t.landing.roomsLead })}
+  <div class="rooms-grid rooms-pair">
+    ${rooms.map((r, i) => roomCard(lang, t, r, i, { calcHref: href(lang, 'home', '#tarifas') })).join('')}
+  </div>
+  <p class="swipe-hint" aria-hidden="true">${icon('arrow')}${t.nav.swipe}</p>
+  <a class="link-arrow" href="${href(lang, 'rates')}">${t.rooms.allRates}${icon('arrow')}</a>
+</div></section>
+${faqBlock(t, d.faqTitle, d.faq)}
+${related(lang, t, L.id)}
+<section class="section section-cta"><div class="container cta-inner">
+  ${castleSvg('crest cta-crest')}
+  <h2 class="section-title reveal">${d.cta}</h2>
+  <div class="hero-ctas reveal d1"><a class="btn btn-primary btn-lg" href="${href(lang, 'home', '#tarifas')}">${t.hero.ctaPrimary}${icon('arrow')}</a>${waBtn('btn-ghost')}</div>
 </div></section>`;
 }
 
@@ -781,9 +908,9 @@ function legalBody(lang, t) {
 <section class="page-hero is-plain">
   <div class="container page-hero-inner">
     ${breadcrumb(lang, t, 'legal', t.footer.legalTitle)}
-    <h1 class="page-title reveal">${Lg.h1}</h1>
-    <p class="page-lead reveal d1">${Lg.lead}</p>
-    <p class="fine reveal d2">${Lg.updated}</p>
+    <h1 class="page-title">${Lg.h1}</h1>
+    <p class="page-lead">${Lg.lead}</p>
+    <p class="fine">${Lg.updated}</p>
   </div>
 </section>
 <section class="section legal-section"><div class="container legal-grid">
@@ -800,8 +927,7 @@ function notFoundPage(lang, t) {
     <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="${href(lang, 'home')}">${t.notFound.cta}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'guide')}">${t.nav.guide}</a></div>
     <ul class="footer-langs">${LANGS.map((l) => `<li><a href="${href(l, 'home')}" hreflang="${l}" lang="${l}">${T[l].name}</a></li>`).join('')}</ul>
   </div></section>`;
-  return page(lang, 'home', t, { title: t.seo.notFound.title, description: t.seo.notFound.description }, body, [])
-    .replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', '<meta name="robots" content="noindex">')
+  return page(lang, 'home', t, { title: t.seo.notFound.title, description: t.seo.notFound.description, noindex: true }, body, [])
     .replace('class="page-home"', 'class="page-404"');
 }
 
@@ -824,10 +950,20 @@ for (const d of generatedDirs) {
 }
 
 let count = 0;
+const NEWMOD = {};
+const preloadImg = (name) => `<link rel="preload" as="image" href="${asset(`img/${name}-${CREDITS[name].widths[1] ?? CREDITS[name].widths[0]}.webp`)}" imagesrcset="${CREDITS[name].widths.map((w) => `${asset(`img/${name}-${w}.webp`)} ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">\n`;
+// Escribe la página con su fecha real: si el contenido no cambió desde la última construcción, conserva la fecha anterior.
+function writePage(lang, p, html) {
+  const key = rel(lang, p) || '/';
+  const h = sha(html.replace(/\?v=[0-9a-f]{8}/g, '').replace(/©\s*\d{4}/g, '')).slice(0, 12);
+  const date = MOD[key]?.hash === h ? MOD[key].date : TODAY;
+  NEWMOD[key] = { hash: h, date };
+  write(rel(lang, p) + 'index.html', html.split(MOD_TOKEN).join(date));
+}
 for (const lang of LANGS) {
   const t = deepFill(T[lang], vars(lang));
-  const heroPre = `<link rel="preload" as="image" href="${asset('img/hero-armenia-1280.webp')}" imagesrcset="${CREDITS['hero-armenia'].widths.map((w) => `${asset(`img/hero-armenia-${w}.webp`)} ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">\n`;
   const site = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': WEBSITE_ID, name: NAME, alternateName: [SHORT, strip(t.seo.siteName)], url: abs(lang, 'home'), inLanguage: LOCALE[lang], publisher: { '@id': LODGING_ID } };
+  const hotel = hotelRef(lang, t);
   const meta = (p) => ({ title: t.seo[p].title, description: t.seo[p].description });
   const attractions = {
     '@context': 'https://schema.org', '@type': 'ItemList', name: strip(t.guide.placesTitle),
@@ -839,36 +975,54 @@ for (const lang of LANGS) {
     itemListElement: SITE.rooms.map((r) => ({ '@type': 'Offer', name: `${t.rooms.items[r.id].name} — ${t.rooms.items[r.id].type}`, url: abs(lang, 'rates'), price: r.night, priceCurrency: 'COP', availability: 'https://schema.org/InStock', seller: { '@id': LODGING_ID },
       itemOffered: { '@type': 'HotelRoom', name: `${t.rooms.items[r.id].name} — ${t.rooms.items[r.id].type}`, description: strip(t.rooms.items[r.id].desc), occupancy: { '@type': 'QuantitativeValue', maxValue: r.guests } } })),
   };
+  // [cuerpo, datos estructurados propios, foto de cabecera]. El sitio y el hotel van en todas las páginas.
   const out = {
-    home: [homeBody, [site, lodgingLd(lang, t), webPageLd(lang, 'home', meta('home'), 'hero-armenia'), faqLd(t.faq.items)], heroPre],
-    rates: [ratesBody, [webPageLd(lang, 'rates', meta('rates'), 'room-escudero'), breadcrumbLd(lang, t, 'rates', t.nav.calc), ...(SITE.pricesConfirmed ? [offers] : []), faqLd(t.rates.faq)]],
-    near: [nearBody, [webPageLd(lang, 'near', meta('near'), 'hero-armenia'), breadcrumbLd(lang, t, 'near', t.nav.location), faqLd(t.near.faq)], heroPre],
-    long: [longBody, [webPageLd(lang, 'long', meta('long'), 'room-caballero'), breadcrumbLd(lang, t, 'long', t.nav.long), faqLd(t.long.faq)]],
-    guide: [guideBody, [webPageLd(lang, 'guide', meta('guide'), 'hero-cocora'), breadcrumbLd(lang, t, 'guide', t.nav.guide), attractions]],
-    legal: [legalBody, [webPageLd(lang, 'legal', meta('legal'), 'hero-armenia'), breadcrumbLd(lang, t, 'legal', t.footer.legalTitle)]],
+    home: [homeBody, [lodgingLd(lang, t), webPageLd(lang, 'home', meta('home'), 'hero-armenia'), faqLd(t.faq.items)], 'hero-armenia'],
+    rates: [ratesBody, [hotel, webPageLd(lang, 'rates', meta('rates'), 'room-escudero'), breadcrumbLd(lang, t, 'rates', t.nav.calc), ...(SITE.pricesConfirmed ? [offers] : []), faqLd(t.rates.faq)], 'room-escudero'],
+    near: [nearBody, [hotel, webPageLd(lang, 'near', meta('near'), 'hero-armenia'), breadcrumbLd(lang, t, 'near', t.nav.location), faqLd(t.near.faq)], 'hero-armenia'],
+    long: [longBody, [hotel, webPageLd(lang, 'long', meta('long'), 'room-caballero'), breadcrumbLd(lang, t, 'long', t.nav.long), faqLd(t.long.faq)], 'room-caballero'],
+    guide: [guideBody, [hotel, webPageLd(lang, 'guide', meta('guide'), 'hero-cocora'), breadcrumbLd(lang, t, 'guide', t.nav.guide), attractions], 'hero-cocora'],
+    legal: [legalBody, [hotel, webPageLd(lang, 'legal', meta('legal'), 'hero-armenia'), breadcrumbLd(lang, t, 'legal', t.footer.legalTitle)], ''],
   };
+  for (const L of LANDINGS) {
+    out[L.id] = [(lg, tt) => landingBody(lg, tt, L), [hotel, webPageLd(lang, L.id, meta(L.id), L.img), breadcrumbLd(lang, t, L.id, t.landings[L.id].nav), faqLd(t.landings[L.id].faq)], L.img];
+  }
   for (const p of PAGES) {
-    const [body, jsonld, preload = ''] = out[p];
-    write(rel(lang, p) + 'index.html', page(lang, p, t, { ...meta(p), preload }, body(lang, t), jsonld));
+    const [body, jsonld, hero = ''] = out[p];
+    writePage(lang, p, page(lang, p, t, { ...meta(p), preload: hero ? preloadImg(hero) : '' }, body(lang, t), [site, ...jsonld]));
   }
   count += PAGES.length;
 }
 write('404.html', notFoundPage(SITE.defaultLang, deepFill(T[SITE.defaultLang], vars(SITE.defaultLang))));
+// Guarda las fechas (ordenadas) para la próxima construcción.
+fs.writeFileSync(MOD_FILE, JSON.stringify(Object.fromEntries(Object.keys(NEWMOD).sort().map((k) => [k, NEWMOD[k]])), null, 2) + '\n');
+const modKey = (l, p) => NEWMOD[rel(l, p) || '/'].date;
+const LAST = Object.values(NEWMOD).map((x) => x.date).sort().at(-1);
 
 // sitemap con alternativas hreflang
 const sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'];
 for (const p of PAGES) for (const l of LANGS) {
-  sm.push(`<url><loc>${abs(l, p)}</loc><lastmod>${TODAY}</lastmod><changefreq>${p === 'legal' ? 'yearly' : 'monthly'}</changefreq><priority>${p === 'home' ? '1.0' : p === 'legal' ? '0.3' : p === 'rates' || p === 'near' ? '0.9' : '0.8'}</priority>`);
+  sm.push(`<url><loc>${abs(l, p)}</loc><lastmod>${modKey(l, p)}</lastmod><changefreq>${p === 'legal' ? 'yearly' : 'monthly'}</changefreq><priority>${p === 'home' ? '1.0' : p === 'legal' ? '0.3' : p === 'rates' || p === 'near' ? '0.9' : '0.8'}</priority>`);
   for (const a of LANGS) sm.push(`  <xhtml:link rel="alternate" hreflang="${a}" href="${abs(a, p)}"/>`);
   sm.push(`  <xhtml:link rel="alternate" hreflang="x-default" href="${abs(XDEF, p)}"/>`);
   if (p === 'home' || p === 'rates') for (const n of ['hero-armenia', ...SITE.rooms.map((r) => r.img)]) sm.push(`  <image:image><image:loc>${ORIGIN + full(n)}</image:loc></image:image>`);
   if (p === 'guide' || p === 'near') for (const pl of SITE.places) sm.push(`  <image:image><image:loc>${ORIGIN + full(pl.img)}</image:loc></image:image>`);
+  if (isLanding(p)) { const L = LANDINGS.find((x) => x.id === p); for (const n of [L.img, ...(L.rooms || []).map((id) => SITE.rooms.find((r) => r.id === id)?.img).filter(Boolean)]) sm.push(`  <image:image><image:loc>${ORIGIN + full(n)}</image:loc></image:image>`); }
   sm.push('</url>');
 }
 sm.push('</urlset>');
 write('sitemap.xml', sm.join('\n') + '\n');
 
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'meta-externalagent', 'MistralAI-User', 'CCBot'];
+write('robots.txt', [
+  '# ' + NAME + ' — todo el sitio se puede rastrear.',
+  'User-agent: *', 'Allow: /', '',
+  '# Buscadores y asistentes de IA: bienvenidos. Resumen para modelos de lenguaje en /llms.txt',
+  ...AI_BOTS.map((b) => 'User-agent: ' + b), 'Allow: /', '',
+  `Sitemap: ${ORIGIN}${BASE}sitemap.xml`, '',
+].join('\n'));
+// IndexNow: el archivo de la clave vive en la raíz (lo lee Bing/Yandex al recibir el aviso de scripts/indexnow.mjs).
+if (/^[a-f0-9]{8,128}$/i.test(SITE.indexNowKey || '')) write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);
 
 const es = T[SITE.defaultLang];
 const en = T.en || es;
@@ -891,7 +1045,9 @@ write('llms.txt', [
   `- Nightly rates${SITE.pricesConfirmed ? '' : ' (indicative, confirmed in writing before booking)'}: COP ${Math.min(...SITE.rooms.map((r) => r.night)).toLocaleString('en-US')}–${Math.max(...SITE.rooms.map((r) => r.night)).toLocaleString('en-US')} per room (≈ USD ${usd(Math.min(...SITE.rooms.map((r) => r.night)))}–${usd(Math.max(...SITE.rooms.map((r) => r.night)))})`,
   `- Medium stays (${SITE.tiers.mediumFrom}+ nights): ${Math.round(SITE.tiers.mediumDiscount * 100)}% off · Long stays (${SITE.tiers.longFrom}+ nights): monthly rate from COP ${Math.min(...SITE.rooms.map((r) => r.month)).toLocaleString('en-US')}, utilities and Wi-Fi included, no co-signer`,
   `- Amenities: ${SITE.amenities.map((a) => strip(enT.amenities.items[a])).join(', ')}`,
-  `- Booking: direct (WhatsApp, e-mail or the contact form on the site)`,
+  `- Booking: direct, no platform commission${SITE.contact.whatsapp ? ` — WhatsApp ${SITE.contact.phoneDisplay} (https://wa.me/${SITE.contact.whatsapp})` : ''}${SITE.contact.email ? `, e-mail ${SITE.contact.email}` : ''}, or the calculator and contact form on the site`,
+  '- Prices are per room (not per person), taxes included, breakfast not included',
+  `- Not to be confused with: the country Armenia, or "Hostel Camelot" in Salento. This hotel is in the city of Armenia, capital of the Quindío department, Colombia`,
   `- Languages on site: ${LANGS.map((l) => T[l].name).join(', ')}`,
   '',
   '## Rooms',
@@ -905,10 +1061,10 @@ write('llms.txt', [
   ...PAGES.flatMap((p) => LANGS.map((l) => `- [${strip(fill(T[l].seo[p].title, vars(l)))}](${abs(l, p)})`)),
   '',
   '## Frequently asked questions',
-  ...[...enT.faq.items, ...enT.rates.faq, ...enT.near.faq].flatMap((f) => [`### ${strip(f.q)}`, strip(f.a), '']),
+  ...[...enT.faq.items, ...enT.rates.faq, ...enT.near.faq, ...enT.long.faq, ...LANDINGS.flatMap((l) => enT.landings[l.id].faq)].flatMap((f) => [`### ${strip(f.q)}`, strip(f.a), '']),
 ].join('\n'));
 
-write('humans.txt', `/* TEAM */\nConcepto y desarrollo: ${SITE.author}\nUbicación: Armenia, Quindío, Colombia\n\n/* SITE */\nÚltima actualización: ${TODAY}\nIdiomas: ${LANGS.join(', ')}\nEstándares: HTML5, CSS3, JavaScript sin dependencias\n`);
+write('humans.txt', `/* TEAM */\nConcepto y desarrollo: ${SITE.author}\nUbicación: Armenia, Quindío, Colombia\n\n/* SITE */\nÚltima actualización: ${LAST}\nIdiomas: ${LANGS.join(', ')}\nEstándares: HTML5, CSS3, JavaScript sin dependencias\n`);
 
 write('manifest.webmanifest', JSON.stringify({
   name: NAME, short_name: SHORT, description: strip(fill(es.seo.home.description, vars(SITE.defaultLang))),
@@ -928,7 +1084,7 @@ const HOST = new URL(SITE.baseUrl).hostname;
 if (!HOST.endsWith('github.io')) write('CNAME', HOST + '\n');
 else if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.rmSync(path.join(ROOT, 'CNAME'));
 
-const VERSION = crypto.createHash('sha1').update(V.css + V.js + V.theme + TODAY + count).digest('hex').slice(0, 10);
+const VERSION = sha(V.css + V.js + V.theme + Object.values(NEWMOD).map((x) => x.hash).join('')).slice(0, 10);
 write('sw.js', `// Service worker de ${NAME} (generado por scripts/build.mjs). Versión ${VERSION}
 const CACHE = 'camelot-${VERSION}';
 const CORE = ${JSON.stringify([BASE, `${BASE}css/styles.css?v=${V.css}`, `${BASE}js/app.js?v=${V.js}`, `${BASE}js/theme.js?v=${V.theme}`, `${BASE}assets/fonts/cormorant-latin.woff2`, `${BASE}assets/fonts/manrope-latin.woff2`, `${BASE}assets/icons/favicon.svg`, `${BASE}404.html`])};

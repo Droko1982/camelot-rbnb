@@ -1,6 +1,7 @@
 /* Hotel Camelot Armenia · interacción del sitio (sin dependencias). */
 (() => {
   'use strict';
+  window.__camelotReady = 1;
   const D = document;
   const root = D.documentElement;
   const dataEl = D.getElementById('camelot-data');
@@ -12,6 +13,11 @@
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } },
+  };
+  // Datos de la visita (no son preferencias): solo duran mientras la pestaña está abierta.
+  const session = {
+    get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* sin almacenamiento */ } },
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = (s, v) => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
@@ -31,7 +37,7 @@
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
+  requestAnimationFrame(onScroll);
 
   // Menú móvil
   const menuBtn = $('[data-menu-btn]');
@@ -83,7 +89,7 @@
 
   /* ---------- Aparición al hacer scroll ---------- */
   const reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('is-in'));
@@ -91,11 +97,39 @@
   /* ---------- Carrusel del hero ---------- */
   const slides = $$('.hero-slide');
   const dots = $$('[data-dots] span');
-  if (slides.length > 1 && !reduce) {
+  const slidesToggle = $('[data-slides-toggle]');
+  if (slides.length > 1) {
+    // Con ahorro de datos o red 2G solo se muestra la primera foto.
+    const con = navigator.connection || {};
+    const lite = con.saveData || /(^|-)2g$/.test(con.effectiveType || '');
+    const every = reduce ? 10000 : 7000;
     let i = 0;
+    let timer = 0;
+    let on = false;
+    let paused = false;
     const show = (n) => { slides[i].classList.remove('is-active'); dots[i]?.classList.remove('is-active'); i = n; slides[i].classList.add('is-active'); dots[i]?.classList.add('is-active'); };
-    let timer = setInterval(() => show((i + 1) % slides.length), 7000);
-    D.addEventListener('visibilitychange', () => { clearInterval(timer); if (!D.hidden) timer = setInterval(() => show((i + 1) % slides.length), 7000); });
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const start = () => { stop(); if (on && !paused && !D.hidden) timer = setInterval(() => show((i + 1) % slides.length), every); };
+    // Las demás fotos se cargan cuando la página ya terminó: no compiten con la primera.
+    const ready = () => {
+      on = true;
+      slides.forEach((s) => s.classList.add('is-ready'));
+      if (slidesToggle) {
+        slidesToggle.hidden = false;
+        slidesToggle.addEventListener('click', () => {
+          paused = !paused;
+          slidesToggle.classList.toggle('is-paused', paused);
+          slidesToggle.setAttribute('aria-label', paused ? slidesToggle.dataset.play : slidesToggle.dataset.pause);
+          if (paused) stop(); else start();
+        });
+      }
+      start();
+    };
+    if (!lite) {
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(ready, { timeout: 2500 }) : setTimeout(ready, 1200));
+      if (D.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+    }
+    D.addEventListener('visibilitychange', () => { if (D.hidden) stop(); else start(); });
   }
 
   /* ---------- Avisos (toasts) ---------- */
@@ -148,9 +182,45 @@
   }
 
   /* ---------- Canales (WhatsApp / correo) ---------- */
-  const waUrl = (text) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
-  function openWhatsApp(text) {
-    if (cfg.whatsapp) { window.open(waUrl(text), '_blank', 'noopener'); return true; }
+  // De dónde llegó la visita (campaña, buscador, red social, asistente de IA…). Se calcula una vez por visita.
+  const origin = (() => {
+    const saved = session.get('camelot-origin');
+    if (saved) return saved;
+    const clean = (v) => norm(v || '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toUpperCase();
+    let src = '';
+    let camp = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      src = clean(q.get('utm_source')).slice(0, 18);
+      camp = clean(q.get('utm_campaign')).slice(0, 14);
+      if (!src) src = q.get('gclid') ? 'GOOGLE-ADS' : q.get('fbclid') ? 'FACEBOOK' : '';
+    } catch { /* URL sin parámetros legibles */ }
+    if (!src) {
+      let host = '';
+      try { host = D.referrer ? new URL(D.referrer).hostname.replace(/^www\./, '') : ''; } catch { /* referente inválido */ }
+      if (host && host !== location.hostname.replace(/^www\./, '')) {
+        const known = [[/gemini\.|bard\./, 'GEMINI'], [/chatgpt|openai/, 'CHATGPT'], [/perplexity/, 'PERPLEXITY'], [/claude\.ai|anthropic/, 'CLAUDE'], [/copilot/, 'COPILOT'],
+          [/google\./, 'GOOGLE'], [/bing\./, 'BING'], [/duckduckgo/, 'DUCKDUCKGO'], [/yahoo\./, 'YAHOO'], [/yandex\./, 'YANDEX'], [/ecosia/, 'ECOSIA'],
+          [/instagram/, 'INSTAGRAM'], [/facebook|fb\.com|fb\.me/, 'FACEBOOK'], [/tiktok/, 'TIKTOK'], [/youtube|youtu\.be/, 'YOUTUBE'], [/^t\.co$|twitter\.|^x\.com$/, 'X'],
+          [/tripadvisor/, 'TRIPADVISOR'], [/booking\./, 'BOOKING'], [/airbnb/, 'AIRBNB'], [/whatsapp|wa\.me/, 'WHATSAPP']];
+        src = (known.find(([re]) => re.test(host)) || [0, 'ENLACE'])[1];
+      }
+    }
+    const val = (src || 'DIRECTO') + (camp ? `-${camp}` : '');
+    session.set('camelot-origin', val);
+    return val;
+  })();
+  // Referencia al final del mensaje: página o botón de origen, canal e idioma. El huésped la ve antes de enviar.
+  const withRef = (text, section) => `${text}\n\n— Ref: WEB-${String(section || S.page || 'web').toUpperCase()}-${origin} · ${String(S.lang || '').toUpperCase()}`;
+  const waUrl = (text, section) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(withRef(text, section))}`;
+  // Enlaces de WhatsApp escritos en la página: reciben la misma referencia al tocarlos (sin guion siguen funcionando).
+  D.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="https://wa.me/"]');
+    if (!a || a.dataset.refDone || !cfg.whatsapp) return;
+    try { const text = new URL(a.href).searchParams.get('text') || ''; a.href = waUrl(text, a.dataset.wa); a.dataset.refDone = '1'; } catch { /* se deja el enlace como está */ }
+  }, true);
+  function openWhatsApp(text, section) {
+    if (cfg.whatsapp) { window.open(waUrl(text, section), '_blank', 'noopener'); return true; }
     channelPending(text);
     return false;
   }
@@ -209,7 +279,8 @@
     const tiers = cfg.tiers;
     const key = nights >= tiers.longFrom ? 'long' : nights >= tiers.mediumFrom ? 'medium' : 'short';
     const base = room.night * nights;
-    let total = key === 'long' ? (room.month / 30) * nights : key === 'medium' ? base * (1 - tiers.mediumDiscount) : base;
+    // Una estadía mediana nunca cuesta más que el mes completo de la misma habitación.
+    let total = key === 'long' ? (room.month / 30) * nights : key === 'medium' ? Math.min(base * (1 - tiers.mediumDiscount), room.month) : base;
     total = Math.min(total, base);
     const durationOff = base - total;
     const direct = cfg.direct ? total * cfg.direct : 0;
@@ -248,8 +319,11 @@
   if (calcForm) {
     calcForm.addEventListener('input', computeQuote);
     calcForm.addEventListener('change', computeQuote);
-    $('[data-calc-wa]', calcBox).addEventListener('click', () => openWhatsApp(quoteText()));
-    $('[data-calc-mail]', calcBox).addEventListener('click', () => openMail(`${brand} — ` + (quote ? `${quote.tierName} · ${quote.nightsTxt}` : t.calc.title.replace(/<[^>]+>/g, '')), quoteText()));
+    // Si viene de «Consultar esta habitación» en otra página, la calculadora abre con esa habitación.
+    const preRoom = session.get('camelot-room');
+    if (preRoom && cfg.rooms.some((r) => r.id === preRoom)) { calcForm.elements.room.value = preRoom; session.set('camelot-room', ''); }
+    $('[data-calc-wa]', calcBox).addEventListener('click', () => openWhatsApp(quoteText(), 'calc'));
+    $('[data-calc-mail]', calcBox)?.addEventListener('click', () => openMail(`${brand} — ` + (quote ? `${quote.tierName} · ${quote.nightsTxt}` : t.calc.title.replace(/<[^>]+>/g, '')), quoteText()));
     if (!calcForm.elements.in.value && !calcForm.elements.out.value) {
       const d0 = new Date(Date.now() + 7 * DAY);
       calcForm.elements.in.value = iso(d0);
@@ -281,8 +355,28 @@
       calcForm.elements.room.value = r.dataset.room;
       if (!calcForm.elements.in.value) setDates(null, 2);
       computeQuote(); goCalc();
-    }
+    } else if (r) session.set('camelot-room', r.dataset.room);
   });
+
+  /* ---------- Barra de reserva del teléfono ---------- */
+  const bookBar = $('[data-book-bar]');
+  if (bookBar) {
+    // Aparece al bajar y se esconde donde estorbaría: junto a la calculadora, el contacto y el pie.
+    const seen = new Set();
+    let barTick = false;
+    const syncBar = () => {
+      barTick = false;
+      const show = scrollY > 520 && !seen.size;
+      bookBar.classList.toggle('is-visible', show);
+      D.body.classList.toggle('has-book-bar', show);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => { entries.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target))); syncBar(); }, { rootMargin: '-12% 0px -12% 0px' });
+      [D.getElementById('tarifas'), D.getElementById('contacto'), $('.site-footer')].forEach((el) => el && io.observe(el));
+    }
+    addEventListener('scroll', () => { if (!barTick) { barTick = true; requestAnimationFrame(syncBar); } }, { passive: true });
+    requestAnimationFrame(syncBar);
+  }
 
   // Reserva rápida del hero
   const qb = $('[data-quickbook]');
@@ -388,16 +482,30 @@
       if (cfg.formEndpoint) {
         const btn = $('button[type="submit"]', cf);
         btn.disabled = true; status.textContent = C.sending;
+        const ctrl = new AbortController();
+        const limit = setTimeout(() => ctrl.abort(), 12000);
         try {
           const res = await fetch(cfg.formEndpoint, {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ name: f.name.value, email: f.email.value, phone: f.phone.value, dates: f.dates.value, guests: f.guests.value, stay: stayLabel, message: f.message.value, lang: S.lang, _subject: `${brand} — ${stayLabel}`, _template: 'table', _captcha: 'false' }),
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: ctrl.signal,
+            body: JSON.stringify({ name: f.name.value, email: f.email.value, phone: f.phone.value, dates: f.dates.value, guests: f.guests.value, stay: stayLabel, message: f.message.value, lang: S.lang, page: S.page, origin, _subject: `${brand} — ${stayLabel}`, _template: 'table', _captcha: 'false' }),
           });
-          if (!res.ok) throw new Error(res.status);
+          // El servicio responde 200 aunque el formulario no esté activado: solo cuenta si confirma el envío.
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || String(data.success) !== 'true') throw new Error(String(res.status));
           status.textContent = C.success; status.classList.add('is-ok'); cf.reset();
-        } catch { status.textContent = C.error; status.classList.add('is-err'); }
+        } catch {
+          status.textContent = C.error; status.classList.add('is-err');
+          // Lo escrito no se pierde: un toque lo manda por WhatsApp.
+          if (cfg.whatsapp) {
+            const b = D.createElement('button');
+            b.type = 'button'; b.className = 'btn btn-primary btn-sm'; b.textContent = t.calc.send;
+            b.addEventListener('click', () => openWhatsApp(text, 'form'));
+            status.append(b);
+          }
+        }
+        clearTimeout(limit);
         btn.disabled = false;
-      } else if (cfg.whatsapp) { openWhatsApp(text); status.textContent = C.success; status.classList.add('is-ok'); }
+      } else if (cfg.whatsapp) { openWhatsApp(text, 'form'); status.textContent = C.waOpened || C.success; status.classList.add('is-ok'); }
       else if (cfg.email) { openMail(`${brand} — ${stayLabel}`, text); }
       else { status.textContent = C.channelPending; status.classList.add('is-err'); }
     });
@@ -449,7 +557,7 @@
       const tp = e.target.closest('[data-topic]');
       if (tp) { const topic = M.topics.find((x) => x.id === tp.dataset.topic); say(esc(topic.label), 'user'); lastQ = topic.label; answer(topic); }
       if (e.target.closest('[data-more]')) renderChips(true);
-      if (e.target.closest('[data-merlin-host]')) openWhatsApp(lastQ ? `${M.waMsg}\n${lastQ}` : M.waMsg);
+      if (e.target.closest('[data-merlin-host]')) openWhatsApp(lastQ ? `${M.waMsg}\n${lastQ}` : M.waMsg, 'merlin');
       if (e.target.closest('a[href]')) open(false);
     });
     form.addEventListener('submit', (e) => {

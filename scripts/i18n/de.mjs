@@ -8,7 +8,9 @@ export default {
   name: 'Deutsch',
   short: 'DE',
 
-  slugs: { guide: 'reisefuehrer-armenia-quindio', long: 'langzeitaufenthalte', legal: 'richtlinien', rates: 'guenstiges-hotel-armenia-quindio', near: 'hotel-zentrum-armenia-lage' },
+  slugs: { guide: 'reisefuehrer-armenia-quindio', long: 'langzeitaufenthalte', legal: 'richtlinien', rates: 'guenstiges-hotel-armenia-quindio', near: 'hotel-zentrum-armenia-lage',
+    terminal: 'hotel-nahe-busbahnhof-armenia-kolumbien', airport: 'hotel-nahe-flughafen-el-eden-armenia-kolumbien', cafepark: 'hotel-nahe-parque-del-cafe-armenia-quindio',
+    salento: 'von-armenia-nach-salento-und-cocora-tal-kolumbien', families: 'hotel-fuer-familien-und-gruppen-armenia-kolumbien', business: 'hotel-fuer-geschaeftsreisen-armenia-quindio' },
 
   seo: {
     siteName: 'Hotel Camelot Armenia · Hotel im Zentrum von Armenia, Quindío',
@@ -21,7 +23,7 @@ export default {
       description: 'Preise im Hotel Camelot Armenia: Zimmer mit eigenem Bad und WLAN ab {fromNight} pro Nacht im Zentrum von Armenia. {mediumPct} % Rabatt ab {mediumFrom} Nächten und Monatspreis.',
     },
     near: {
-      title: 'Hotel im Zentrum von Armenia nahe Parque del Café | Hotel Camelot',
+      title: 'Hotel im Zentrum von Armenia, Kolumbien: Lage | Hotel Camelot',
       description: 'Hotel im Zentrum von Armenia, Quindío: 8 Min. zu Fuß zur Plaza de Bolívar, 10 Min. zum Busbahnhof, 25 Min. zum Flughafen El Edén und 30 Min. zum Parque del Café.',
     },
     guide: {
@@ -33,8 +35,32 @@ export default {
       description: 'Möbliertes Privatzimmer monatsweise im Zentrum von Armenia, Kolumbien: Nebenkosten und WLAN inklusive, ohne Bürgen. Ideal für Arbeit, Gesundheit oder Studium.',
     },
     legal: {
-      title: 'Richtlinien, Datenschutz und Hausordnung | Hotel Camelot Armenia',
+      title: 'Richtlinien, Datenschutz und Hausordnung | Hotel Camelot',
       description: 'Datenschutzerklärung (Gesetz 1581 von 2012), Beherbergungsbedingungen, Stornierung, Hausordnung und ESCNNA-Prävention des Hotel Camelot Armenia, Quindío.',
+    },
+    terminal: {
+      title: 'Hotel nahe dem Busbahnhof in Armenia, Kolumbien | Hotel Camelot',
+      description: 'Günstiges Hotel etwa 10 Taximinuten vom Busbahnhof von Armenia, Quindío. Privatzimmer mit eigenem Bad ab {fromNight} pro Nacht, Ankunft per WhatsApp abgestimmt.',
+    },
+    airport: {
+      title: 'Hotel nahe Flughafen El Edén in Armenia, Kolumbien | Hotel Camelot',
+      description: 'Günstiges Hotel im Zentrum von Armenia, etwa 25 Taximinuten vom Internationalen Flughafen El Edén (AXM). Privatzimmer mit eigenem Bad ab {fromNight} pro Nacht.',
+    },
+    cafepark: {
+      title: 'Günstiges Hotel nahe Parque del Café, Quindío | Hotel Camelot',
+      description: 'Im Zentrum von Armenia übernachten und in etwa 30 Minuten am Parque del Café sein. Familienzimmer für bis zu 5 Personen mit eigenem Bad ab {nightMesa} pro Nacht.',
+    },
+    salento: {
+      title: 'Von Armenia nach Salento & ins Cocora-Tal, Quindío | Hotel Camelot',
+      description: 'Von Armenia nach Salento und ins Cocora-Tal mit Bus, Willys-Jeep oder Auto: Zeiten, Schritte, Tipps. Übernachten im Zentrum von Armenia ab {fromNight} pro Nacht.',
+    },
+    families: {
+      title: 'Hotel für Familien & Gruppen in Armenia, Kolumbien | Hotel Camelot',
+      description: 'Familienzimmer (bis 5 Personen) im Zentrum von Armenia mit eigenem Bad und WLAN, ab {nightMesa} pro Nacht und Zimmer. Für Gruppen kombinieren wir mehrere Zimmer.',
+    },
+    business: {
+      title: 'Hotel für Geschäftsreisen in Armenia, Kolumbien | Hotel Camelot',
+      description: 'Hotel im Zentrum von Armenia für Geschäftsreisen: Privatzimmer mit WLAN und eigenem Bad ab {fromNight}, E-Rechnung sowie Wochen- und Monatspreise für Ihr Team.',
     },
     notFound: { title: 'Seite nicht gefunden | Hotel Camelot Armenia', description: 'Diese Seite existiert nicht. Kehren Sie zur Startseite des Hotel Camelot Armenia zurück, Ihrem Hotel im Zentrum von Armenia, Quindío.' },
     keywords: 'Hotel Camelot Armenia, Hotel Camelot, Hotel Armenia Kolumbien, Hotels in Armenia Quindío, günstiges Hotel Armenia Kolumbien, preiswertes Hotel Armenia Quindío, Hotel Zentrum Armenia, Hotel nahe Plaza de Bolívar, Hotel nahe Parque del Café, Hotel nahe Flughafen El Edén, Unterkunft Armenia Quindío, Übernachten in Armenia Kolumbien, Familienhotel Armenia Kolumbien, möbliertes Zimmer monatsweise Armenia, Langzeitaufenthalt Armenia Kolumbien, Hotel Kaffeeregion Kolumbien, Hotel Kaffeedreieck Kolumbien, Eje Cafetero Hotel',
@@ -75,6 +101,8 @@ export default {
       'Bunte Fassaden in Filandia, Quindío',
     ],
     scroll: 'Das Hotel Camelot entdecken',
+    pause: 'Fotowechsel anhalten',
+    play: 'Fotowechsel fortsetzen',
   },
 
   stays: {
@@ -188,7 +216,7 @@ export default {
     monthly: 'Entspricht {amount} pro Monat',
     deposit: 'Anzahlung zur Bestätigung ({pct} %)',
     depositLong: 'Bei Langzeitaufenthalten: erster Monat und rückzahlbare Kaution gemäß Vereinbarung.',
-    approx: 'Beträge in {cur} sind Näherungswerte; bezahlt wird in kolumbianischen Pesos.',
+    approx: 'Beträge in {cur} sind Näherungswerte mit Referenzkurs vom {fxDate}; bezahlt wird in kolumbianischen Pesos.',
     indicative: 'Richtpreis, vorbehaltlich Verfügbarkeit. Den endgültigen Preis bestätigen wir Ihnen schriftlich.',
     send: 'Per WhatsApp anfragen',
     sendMail: 'Per E-Mail anfragen',
@@ -260,7 +288,7 @@ export default {
       { q: 'Eignet sich das WLAN zum Arbeiten oder Lernen?', a: 'Ja, das WLAN ist für alle Gäste kostenlos. Wenn Ihre Arbeit von Videocalls abhängt, fragen Sie uns nach dem Zimmer mit dem besten Empfang.' },
       { q: 'Wie komme ich vom Flughafen oder vom Busbahnhof zu Ihnen?', a: 'Vom Internationalen Flughafen El Edén (AXM) sind es etwa 25 Minuten mit dem Taxi, vom Busbahnhof Terminal de Transportes de Armenia etwa 10 Minuten. Die Wegbeschreibung erhalten Sie bei der Buchung.' },
       { q: 'Welche Zahlungsmittel akzeptieren Sie?', a: 'Die verfügbaren Zahlungsmittel bestätigen wir bei der Buchung (Überweisung, digitale Zahlung und Bargeld). Abgerechnet wird in kolumbianischen Pesos; Beträge in US-Dollar und Euro zeigen wir als Näherungswerte zur Orientierung an.' },
-      { q: 'Stellen Sie Rechnungen aus?', a: 'Ja. Fordern Sie die Rechnung bei der Buchung mit den Daten der Person oder des Unternehmens an. Wenn Sie als Ausländer nicht in Kolumbien ansässig sind, fragen Sie uns nach der im kolumbianischen Steuerrecht vorgesehenen Befreiung von der Mehrwertsteuer (IVA) auf Übernachtungen.' },
+      { q: 'Stellen Sie Rechnungen aus?', a: 'Ja. Fordern Sie die Rechnung bei der Buchung mit den Daten der Person oder des Unternehmens an. Wenn Sie als Ausländer nicht in Kolumbien ansässig sind, fragen Sie uns nach der im geltenden kolumbianischen Steuerrecht vorgesehenen Vergünstigung bei der Mehrwertsteuer (IVA) auf Übernachtungen.' },
       { q: 'Sind Haustiere erlaubt?', a: 'Bitte fragen Sie vor der Buchung bei uns nach. Assistenzhunde sind jederzeit willkommen.' },
       { q: 'Gibt es Parkplätze?', a: 'Fragen Sie uns nach der Verfügbarkeit. Im Zentrum gibt es öffentliche Parkplätze nur wenige Straßen entfernt.' },
       { q: 'Wie lauten die Stornierungsbedingungen?', a: 'Kurzaufenthalte: kostenlos bis 72 Stunden vor Anreise. Mittlere Aufenthalte: bis 7 Tage vorher. Langzeitaufenthalte: bis 14 Tage vorher. Alle Einzelheiten finden Sie in unseren Richtlinien.' },
@@ -288,6 +316,7 @@ export default {
     submit: 'Anfrage senden',
     sending: 'Wird gesendet …',
     success: 'Vielen Dank! Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen.',
+    waOpened: 'Wir haben WhatsApp mit Ihrer fertig vorbereiteten Anfrage geöffnet: Sie müssen nur noch auf „Senden“ tippen.',
     error: 'Das Formular konnte nicht gesendet werden. Bitte versuchen Sie es per WhatsApp oder E-Mail.',
     required: 'Bitte füllen Sie die Pflichtfelder aus und akzeptieren Sie die Datenschutzerklärung.',
     channelPending: 'Wir richten gerade unsere Buchungskanäle ein. Schon bald können Sie uns hier schreiben.',
@@ -308,6 +337,7 @@ export default {
     escnna: 'Das Hotel Camelot lehnt die sexuelle Ausbeutung und den sexuellen Missbrauch von Kindern und Jugendlichen entschieden ab. Gesetz 679 von 2001 und Gesetz 1336 von 2009.',
     rights: 'Alle Rechte vorbehalten.',
     madeBy: 'Website von',
+    landingsTitle: 'Hotel Camelot für Ihre Reise',
     links: { privacy: 'Datenschutz', terms: 'Beherbergungsbedingungen', cancel: 'Stornierung', rules: 'Hausordnung', escnna: 'ESCNNA-Prävention', a11y: 'Barrierefreiheit', credits: 'Bildnachweise' },
   },
 
@@ -357,6 +387,16 @@ export default {
       { day: 'Tag 5', title: 'Jardín Botánico und Kaffeefinca', text: 'Schmetterlingshaus in Calarcá und Rundgang über eine Finca, auf dem Sie den Kaffee von der Bohne bis zur Tasse erleben.' },
       { day: 'Tag 6', title: 'PANACA', text: 'Kolumbianisches Landleben hautnah – ideal, wenn Sie mit Kindern reisen.' },
       { day: 'Tag 7', title: 'Erholung', text: 'Parque de la Vida, Museo del Oro Quimbaya und ein guter Kaffee zum Ausklang der Woche.' },
+    ],
+    seasonsTitle: 'Wann Sie kommen sollten: Reisezeiten und Feste',
+    seasonsLead: 'Das Quindío lässt sich das ganze Jahr über bereisen. Zu diesen Terminen ist mehr los – und auch die Nachfrage ist höher: Es lohnt sich, frühzeitig zu buchen.',
+    seasons: [
+      { when: 'Januar', title: 'Hochsaison und Feste in Salento', text: 'Die Ferien zum Jahresende reichen bis zum langen Wochenende um Dreikönig, und Salento feiert in den ersten Tagen des Monats sein Gründungsfest.' },
+      { when: 'März oder April', title: 'Karwoche (Semana Santa)', text: 'Eine der besucherstärksten Wochen in der Kaffeeregion: Es lohnt sich, das Hotel und die Eintrittskarten für die Parks rechtzeitig zu buchen.' },
+      { when: 'Juni und Juli', title: 'Ferien zur Jahresmitte', text: 'Hochsaison in den Themenparks. Calarcá feiert die Fiesta Nacional del Café, das nationale Kaffeefest, mit dem traditionellen Yipao-Umzug.' },
+      { when: 'Oktober', title: 'Stadtfest von Armenia', text: 'Rund um den 14. Oktober feiert die Stadt ihren Gründungstag mit den Fiestas Cuyabras: Yipao-Umzug, Konzerte und kulturelle Darbietungen.' },
+      { when: 'Dezember', title: 'Kerzen, Laternen und Lichterglanz', text: 'Am 7. und 8. Dezember entzündet Quimbaya die Lichter seines Festival de Velas y Faroles, des Kerzen- und Laternenfests, und die Dörfer des Quindío erstrahlen in weihnachtlicher Festbeleuchtung.' },
+      { when: 'Ganzjährig', title: 'Lange Wochenenden', text: 'Kolumbien hat viele dreitägige Wochenenden, und an diesen Terminen sind die Unterkünfte stark ausgelastet: Wenn Sie an einem langen Wochenende reisen, buchen Sie rechtzeitig vorher.' },
     ],
     tipsTitle: 'Praktische Tipps',
     tips: [
@@ -433,7 +473,7 @@ export default {
     faq: [
       { q: 'Was kostet eine Nacht im Hotel Camelot Armenia?', a: 'Die Preise liegen zwischen {fromNight} und {toNight} pro Nacht, je nach Zimmer und Anzahl der Gäste. Es sind Preise pro Zimmer, eigenes Bad und WLAN inklusive.' },
       { q: 'Wie bekomme ich den besten Preis?', a: 'Buchen Sie direkt bei uns und bleiben Sie, wenn möglich, länger: Ab {mediumFrom} Nächten gibt es {mediumPct} % Rabatt, und ab {longFrom} Nächten gilt der Monatspreis.' },
-      { q: 'Sind Steuern im Preis enthalten?', a: 'Die Preise werden in kolumbianischen Pesos abgerechnet und enthalten die anfallenden Steuern. Wenn Sie als Ausländer nicht in Kolumbien ansässig sind, fragen Sie uns nach der im kolumbianischen Steuerrecht vorgesehenen Befreiung von der Mehrwertsteuer (IVA) auf Übernachtungen.' },
+      { q: 'Sind Steuern im Preis enthalten?', a: 'Die Preise werden in kolumbianischen Pesos abgerechnet und enthalten die anfallenden Steuern. Wenn Sie als Ausländer nicht in Kolumbien ansässig sind, fragen Sie uns nach der im geltenden kolumbianischen Steuerrecht vorgesehenen Vergünstigung bei der Mehrwertsteuer (IVA) auf Übernachtungen.' },
       { q: 'Muss ich für die Buchung eine Anzahlung leisten?', a: 'Kurze und mittlere Aufenthalte werden mit einer Anzahlung von {deposit} % bestätigt. Langzeitaufenthalte mit der ersten Monatsmiete und einer rückzahlbaren Kaution.' },
       { q: 'Ändern sich die Preise in der Hochsaison?', a: 'Sie können an langen Wochenenden, in der Karwoche, in den Ferien zur Jahresmitte und zum Jahresende variieren, wenn das Quindío mehr Besucher empfängt. Deshalb bestätigen wir Ihnen den Endpreis schriftlich, bevor Sie zahlen.' },
       { q: 'Gibt es Preise für Unternehmen und Gruppen?', a: 'Ja. Nennen Sie uns Ihre Reisedaten und die Personenzahl, und wir senden Ihnen ein Angebot. Wir stellen elektronische Rechnungen auf den Namen Ihres Unternehmens aus.' },
@@ -481,19 +521,240 @@ export default {
     cta: 'Ihr Hotel im Zentrum buchen',
   },
 
+  reviews: {
+    eyebrow: 'Bewertungen',
+    title: 'Was <em>unsere Gäste</em> sagen',
+    lead: 'Echte Meinungen von Menschen, die im Hotel Camelot Armenia übernachtet haben.',
+    cta: 'Bewerten Sie uns auf Google',
+  },
+
+  landing: {
+    eyebrow: 'Hotel Camelot Armenia',
+    whatsapp: 'Per WhatsApp schreiben',
+    roomsLead: 'Preise pro Zimmer und Nacht, eigenes Bad und WLAN inklusive. Ab {mediumFrom} Nächten {mediumPct} % günstiger.',
+    relatedTitle: 'Das könnte Sie auch interessieren',
+    waMsg: 'Hallo Hotel Camelot, ich habe auf Ihrer Website die Seite „{page}“ gesehen und möchte gern die Verfügbarkeit anfragen.',
+  },
+
+  landings: {
+    terminal: {
+      nav: 'Nahe dem Busbahnhof',
+      h1: 'Hotel nahe dem Busbahnhof von Armenia (Terminal de Transportes)',
+      lead: 'Sie kommen mit dem Bus an, nehmen ein Taxi und sind in etwa 10 Minuten in Ihrem Zimmer im Zentrum: privat, mit eigenem Bad und WLAN, ab {fromNight} pro Nacht.',
+      introTitle: 'Vom Busbahnhof in Ihr Zimmer',
+      intro: [
+        'Am Terminal de Transportes de Armenia, dem Busbahnhof der Stadt, kommen Busse aus Bogotá, Medellín, Cali, Pereira, Manizales und Ibagué an; von hier starten auch die Busse in die Dörfer des Quindío. Das Hotel Camelot Armenia liegt im Stadtzentrum, etwa 10 Taximinuten vom Busbahnhof entfernt – Sie müssen also nicht mit Ihrem Gepäck quer durch Armenia fahren.',
+        'Wenn Sie nachts oder in den frühen Morgenstunden ankommen, schreiben Sie uns per WhatsApp die voraussichtliche Ankunftszeit Ihres Busses: Wir stimmen Ihre Ankunft ab und senden Ihnen den genauen Standort, den Sie dem Taxifahrer zeigen können. Und wenn Ihr Bus erst nach der Check-out-Zeit abfährt, bewahren wir Ihr Gepäck auf, während Sie das Zentrum erkunden.',
+      ],
+      factsTitle: 'Ungefähre Zeiten',
+      facts: [
+        { label: 'Vom Hotel zum Busbahnhof (Terminal de Transportes)', value: '≈ 10 Min. mit dem Taxi' },
+        { label: 'Vom Hotel zur Plaza de Bolívar', value: '≈ 8 Min. zu Fuß' },
+        { label: 'Bus vom Busbahnhof nach Salento', value: '≈ 1 Std.' },
+        { label: 'Bus vom Busbahnhof nach Filandia', value: '≈ 1 Std.' },
+        { label: 'Bus vom Busbahnhof nach Montenegro und zum Parque del Café', value: '≈ 40 Min.' },
+      ],
+      cardsTitle: 'Warum in der Nähe des Busbahnhofs übernachten',
+      cards: [
+        { title: 'Späte Ankunft, frühe Abfahrt', text: 'Wir stimmen Ihre Ankunft per WhatsApp ab, auch wenn Ihr Bus Verspätung hat. Und wenn Sie frühmorgens den ersten Bus nehmen, sind Sie nur wenige Minuten vom Busbahnhof entfernt.' },
+        { title: 'Ausgangspunkt für die Dörfer', text: 'Vom Busbahnhof fahren häufig Busse nach Salento, Filandia, Montenegro, Quimbaya und Calarcá. Sie fahren am selben Tag hin und zurück und übernachten im Zentrum.' },
+        { title: 'Alles nur wenige Straßen entfernt', text: 'Restaurants, Geldautomaten, Apotheken und Supermärkte in der Nähe des Hotels – damit Sie gleich nach der Busfahrt alles Nötige erledigen können.' },
+      ],
+      roomsTitle: 'Zimmer für einen Zwischenstopp oder mehrere Tage',
+      faqTitle: 'Fragen zum Busbahnhof',
+      faq: [
+        { q: 'Wie weit ist das Hotel vom Busbahnhof Terminal de Transportes de Armenia entfernt?', a: 'Etwa 10 Minuten mit dem Taxi, je nach Verkehr. Den genauen Standort senden wir Ihnen mit der Buchungsbestätigung per WhatsApp, damit Sie ihn an den Fahrer weitergeben können.' },
+        { q: 'Kann ich nachts oder in den frühen Morgenstunden ankommen?', a: 'Schreiben Sie uns vor der Reise die voraussichtliche Ankunftszeit Ihres Busses, und wir stimmen Ihren Check-in per WhatsApp ab. Regulär ist der Check-in ab {checkin} Uhr.' },
+        { q: 'Kann ich mein Gepäck dalassen, wenn mein Bus erst später fährt?', a: 'Ja. Am An- oder Abreisetag bewahren wir Ihr Gepäck auf, damit Sie das Zentrum ohne Koffer erkunden können.' },
+        { q: 'Wie komme ich vom Hotel nach Salento, Filandia oder zum Parque del Café?', a: 'Mit dem Taxi zum Busbahnhof und von dort mit den Bussen, die tagsüber nach Salento, Filandia und Montenegro fahren. In unserem <a href="{guideUrl}">Quindío-Reiseführer</a> finden Sie die Fahrzeiten für jede Strecke.' },
+      ],
+      cta: 'Ihr Hotel nahe dem Busbahnhof buchen',
+    },
+    airport: {
+      nav: 'Nahe dem Flughafen El Edén',
+      h1: 'Hotel nahe dem Flughafen El Edén in Armenia',
+      lead: 'Vom Internationalen Flughafen El Edén (AXM) ins Zentrum von Armenia sind es etwa 25 Minuten mit dem Taxi. Sie landen, erholen sich in einem Privatzimmer mit eigenem Bad und brechen am nächsten Tag auf, um das Quindío zu erkunden.',
+      introTitle: 'Vom Flugzeug ins Zentrum von Armenia',
+      intro: [
+        'Der Internationale Flughafen El Edén liegt in der Gemeinde La Tebaida, etwa 15 Kilometer vom Zentrum von Armenia entfernt. Am praktischsten ist es, in der Stadt zu übernachten: Dort finden Sie Restaurants, Geldautomaten und Verkehrsverbindungen in das gesamte Departamento.',
+        'Das Hotel Camelot Armenia liegt im Zentrum, etwa 25 Taximinuten vom Flughafen entfernt. Nennen Sie uns die Ankunftszeit Ihres Fluges: Wir stimmen Ihren Check-in per WhatsApp ab und senden Ihnen den genauen Standort. Wenn Sie über den Flughafen Matecaña in Pereira (PEI) anreisen, dauert die Fahrt über die Landstraße rund eine Stunde.',
+      ],
+      factsTitle: 'Ungefähre Zeiten ab dem Hotel',
+      facts: [
+        { label: 'Internationaler Flughafen El Edén (AXM)', value: '≈ 25 Min. mit dem Taxi' },
+        { label: 'Flughafen Matecaña in Pereira (PEI)', value: '≈ 1 Std. mit dem Auto' },
+        { label: 'Busbahnhof (Terminal de Transportes de Armenia)', value: '≈ 10 Min. mit dem Taxi' },
+        { label: 'Plaza de Bolívar', value: '≈ 8 Min. zu Fuß' },
+        { label: 'Parque del Café', value: '≈ 30 Min. mit dem Auto' },
+      ],
+      cardsTitle: 'Gedacht für alle, die mit dem Flugzeug anreisen',
+      cards: [
+        { title: 'Erste oder letzte Nacht', text: 'Ideal, wenn Ihr Flug spät ankommt oder früh startet: Sie übernachten in Armenia und vermeiden nächtliche Fahrten über Land in die Dörfer.' },
+        { title: 'Abgestimmte Ankunft', text: 'Sie schreiben uns die Ankunftszeit Ihres Fluges, und wir erwarten Sie. Hat der Flug Verspätung, geben Sie uns per WhatsApp Bescheid, und wir passen Ihre Ankunft an.' },
+        { title: 'Internationale Reisende', text: 'Diese Website und unser Concierge Merlin stehen in fünf Sprachen zur Verfügung, und wir zeigen Richtpreise in US-Dollar und Euro an. Bezahlt wird in kolumbianischen Pesos.' },
+      ],
+      roomsTitle: 'Zimmer zum Ausruhen nach dem Flug',
+      faqTitle: 'Fragen zum Flughafen',
+      faq: [
+        { q: 'Wie lange dauert die Fahrt vom Flughafen El Edén zum Hotel?', a: 'Etwa 25 Minuten mit dem Taxi bis ins Zentrum von Armenia, je nach Verkehr. Der Flughafen liegt in La Tebaida, etwa 15 km von der Stadt entfernt.' },
+        { q: 'Wie komme ich vom Flughafen zum Hotel?', a: 'Am einfachsten nehmen Sie am Ausgang des Flughafens ein zugelassenes Taxi oder bestellen eine Fahrt per App. Den genauen Standort senden wir Ihnen mit der Buchungsbestätigung per WhatsApp.' },
+        { q: 'Mein Flug landet vor der Check-in-Zeit – was mache ich?', a: 'Check-in ist ab {checkin} Uhr. Wenn Sie früher landen, bewahren wir Ihr Gepäck auf, und wenn das Zimmer schon bereit ist, können Sie es früher beziehen.' },
+        { q: 'Eignet sich das Hotel als Stützpunkt, wenn ich über Pereira anreise?', a: 'Ja. Vom Flughafen Matecaña in Pereira (PEI) nach Armenia ist es rund eine Stunde über die Landstraße, mit dem Bus oder dem Taxi.' },
+      ],
+      cta: 'Ihr Hotel nahe dem Flughafen buchen',
+    },
+    cafepark: {
+      nav: 'Nahe dem Parque del Café',
+      h1: 'Günstiges Hotel nahe dem Parque del Café',
+      lead: 'Der Parque del Café liegt in Montenegro, etwa 30 Autominuten vom Zentrum von Armenia entfernt. Übernachten Sie in der Stadt – zu günstigen Preisen und mit Restaurants und Verkehrsanbindung nur wenige Straßen entfernt.',
+      introTitle: 'Armenia als Ausgangspunkt für den Parque del Café',
+      intro: [
+        'Der Parque del Café ist einer der meistbesuchten Themenparks Kolumbiens: Fahrgeschäfte, die Show del Café, Wege durch Kaffeeplantagen und das Kaffeemuseum (Museo del Café). Er liegt in der Gemeinde Montenegro, etwa 13 Kilometer von Armenia entfernt.',
+        'Vom Hotel Camelot Armenia aus sind Sie in etwa 30 Minuten mit dem Auto oder Taxi dort; Sie können auch am Busbahnhof (Terminal de Transportes) einen Bus nach Montenegro und zum Parque del Café nehmen. Nach der Rückkehr haben Sie das Zentrum von Armenia zum Abendessen und Ausruhen, und am nächsten Tag können Sie nach PANACA, Salento oder Filandia weiterfahren, ohne das Hotel zu wechseln.',
+      ],
+      factsTitle: 'Ungefähre Zeiten ab dem Hotel',
+      facts: [
+        { label: 'Parque del Café (Montenegro)', value: '≈ 30 Min. mit dem Auto' },
+        { label: 'PANACA (Quimbaya)', value: '≈ 45 Min. mit dem Auto' },
+        { label: 'Jardín Botánico und Mariposario (Calarcá)', value: '≈ 25 Min. mit dem Auto' },
+        { label: 'Salento und Valle de Cocora', value: '≈ 55 Min. mit dem Auto' },
+        { label: 'Busbahnhof (Terminal de Transportes de Armenia)', value: '≈ 10 Min. mit dem Taxi' },
+      ],
+      cardsTitle: 'Tipps für Ihren Besuch',
+      cards: [
+        { title: 'Kalender prüfen', text: 'In der Nebensaison ist der Park nicht jeden Tag geöffnet. Prüfen Sie Kalender und Preise auf der offiziellen Website, bevor Sie die Eintrittskarten kaufen.' },
+        { title: 'Früh aufbrechen', text: 'Seien Sie zur Öffnung da, um die Attraktionen mit kürzeren Warteschlangen zu nutzen. Ein ganzer Tag reicht für das Wichtigste.' },
+        { title: 'Parks kombinieren', text: 'Mit zwei oder drei Nächten in Armenia können Sie an einem Tag den Parque del Café und am nächsten PANACA oder Salento und Cocora besuchen.' },
+      ],
+      roomsTitle: 'Zimmer für Familien und Gruppen',
+      faqTitle: 'Fragen zum Parque del Café',
+      faq: [
+        { q: 'Wie weit ist das Hotel vom Parque del Café entfernt?', a: 'Etwa 30 Minuten mit dem Auto (rund 13 km). Der Park liegt in der Gemeinde Montenegro, Quindío.' },
+        { q: 'Wie komme ich ohne Auto vom Hotel zum Parque del Café?', a: 'Mit dem Taxi direkt ab dem Hotel oder mit dem Taxi zum Busbahnhof (Terminal de Transportes) und von dort mit dem Bus nach Montenegro und zum Parque del Café.' },
+        { q: 'Haben Sie Zimmer für Familien?', a: 'Ja. Das Zimmer Tafelrunde bietet Platz für bis zu 5 Gäste ab {nightMesa} pro Nacht, das Zimmer Bruderschaft für bis zu 3 ab {nightHermandad}. Die Preise gelten pro Zimmer, nicht pro Person.' },
+        { q: 'Verkaufen Sie Eintrittskarten für den Park?', a: 'Nein, wir verkaufen keine Eintrittskarten. Wir empfehlen, sie über die offiziellen Kanäle des Parks zu kaufen; zu Öffnungszeiten und Anfahrt beraten wir Sie gern.' },
+      ],
+      cta: 'Ihren Stützpunkt nahe dem Parque del Café buchen',
+    },
+    salento: {
+      nav: 'Nach Salento und Cocora',
+      h1: 'So kommen Sie von Armenia nach Salento und ins Valle de Cocora',
+      lead: 'Salento liegt rund eine Stunde von Armenia entfernt, das Valle de Cocora eine weitere halbe Stunde mit dem Willys-Jeep. Sie können am selben Tag hin- und zurückfahren und im Zentrum von Armenia übernachten.',
+      introTitle: 'Ein Tag in Salento und Cocora ab Armenia',
+      intro: [
+        'Salento ist das meistbesuchte Dorf des Quindío und das Tor zum Valle de Cocora (Cocora-Tal), der Heimat der Wachspalme, des Nationalbaums Kolumbiens. Von Armenia aus ist die Fahrt kurz und unkompliziert; deshalb übernachten viele Reisende in der Stadt und besuchen Salento als Tagesausflug.',
+        'In Armenia zu übernachten hat praktische Vorteile: mehr Restaurants und Geldautomaten, Verkehrsverbindungen in alle Gemeinden und mehr freie Unterkünfte an langen Wochenenden und in der Hochsaison, wenn es in Salento voll wird.',
+      ],
+      factsTitle: 'Zeiten für die Strecke',
+      facts: [
+        { label: 'Vom Hotel zum Busbahnhof (Terminal de Transportes)', value: '≈ 10 Min. mit dem Taxi' },
+        { label: 'Bus von Armenia nach Salento', value: '≈ 1 Std.' },
+        { label: 'Willys-Jeep von Salento ins Valle de Cocora', value: '≈ 30 Min.' },
+        { label: 'Von Armenia nach Salento mit dem Auto', value: '≈ 45 Min.' },
+        { label: 'Wanderung zwischen den Wachspalmen', value: '1 bis 5 Stunden' },
+      ],
+      cardsTitle: 'Schritt für Schritt',
+      cards: [
+        { title: 'Von Armenia nach Salento', text: 'Vom Busbahnhof Terminal de Transportes de Armenia fahren den ganzen Tag über Busse nach Salento. Die Fahrt dauert rund eine Stunde und endet in der Nähe des Hauptplatzes.' },
+        { title: 'Von Salento nach Cocora', text: 'Am Hauptplatz von Salento steigen Sie in die Willys-Jeeps zum Valle de Cocora. Sie fahren ab, sobald sie voll sind, und die Fahrt dauert etwa 30 Minuten.' },
+        { title: 'Die Rückfahrt', text: 'Fahren Sie mit dem Jeep zurück nach Salento, essen Sie Forelle zu Mittag und bummeln Sie über die Calle Real. Kehren Sie vor Einbruch der Dunkelheit nach Armenia zurück und erkundigen Sie sich in Salento, wann der letzte Bus fährt.' },
+      ],
+      roomsTitle: 'Ihr Stützpunkt in Armenia',
+      faqTitle: 'Fragen zu Salento und Cocora',
+      faq: [
+        { q: 'Wie lange dauert die Fahrt von Armenia nach Salento?', a: 'Rund eine Stunde mit dem Bus ab dem Busbahnhof Terminal de Transportes de Armenia und etwa 45 Minuten mit dem Auto oder Taxi, je nach Verkehr.' },
+        { q: 'Kann man das Valle de Cocora besuchen und am selben Tag nach Armenia zurückkehren?', a: 'Ja. Brechen Sie früh in Armenia auf, kommen Sie am Vormittag in Salento an, fahren Sie mit dem Willys-Jeep nach Cocora hinauf, wandern Sie zwischen den Wachspalmen und kehren Sie am späten Nachmittag nach Armenia zurück.' },
+        { q: 'Was nehme ich ins Valle de Cocora mit?', a: 'Regenjacke, Schuhe mit gutem Profil oder Stiefel, Sonnenschutz, Wasser und Bargeld für die Jeeps und den Eintritt zu den Wanderwegen. Das Wetter schlägt schnell um, und nachmittags regnet es häufig.' },
+        { q: 'Übernachtet man besser in Armenia oder in Salento?', a: 'Das hängt von Ihrer Reise ab. Salento ist ideal, wenn Sie im Dorf bleiben möchten; Armenia lohnt sich, wenn Sie auch Filandia, den Parque del Café oder PANACA kennenlernen, Flughafen und Busbahnhof bequem erreichen und ein größeres Angebot an Dienstleistungen nutzen möchten.' },
+      ],
+      cta: 'Ihren Stützpunkt für Salento und Cocora buchen',
+    },
+    families: {
+      nav: 'Familien und Gruppen',
+      h1: 'Hotel für Familien und Gruppen in Armenia, Quindío',
+      lead: 'Zimmer für 3 und bis zu 5 Personen mit eigenem Bad im Zentrum von Armenia. Sie zahlen pro Zimmer, nicht pro Person: ab {nightMesa} pro Nacht für fünf.',
+      introTitle: 'Gemeinsam reisen und weniger zahlen',
+      intro: [
+        'Wer mit der Familie oder in der Gruppe reist, weiß: Die Unterkunft fällt im Reisebudget am stärksten ins Gewicht. Im Hotel Camelot Armenia gilt der Preis pro Zimmer: Das Zimmer Tafelrunde bietet Platz für bis zu 5 Gäste ab {nightMesa} pro Nacht, also rund {perPersonMesa} pro Person, und das Zimmer Bruderschaft für bis zu 3 ab {nightHermandad}.',
+        'Für größere Gruppen – etwa Sportmannschaften, Ausflugsgruppen, Betriebsausflüge oder Familien, die gemeinsam reisen – kombinieren wir mehrere Zimmer und senden Ihnen ein einziges schriftliches Angebot. Vom Zentrum von Armenia aus erreichen Sie den Parque del Café, PANACA, Salento und Filandia in weniger als einer Stunde.',
+      ],
+      factsTitle: 'Familienausflüge in der Nähe des Hotels',
+      facts: [
+        { label: 'Parque del Café', value: '≈ 30 Min. mit dem Auto' },
+        { label: 'PANACA', value: '≈ 45 Min. mit dem Auto' },
+        { label: 'Jardín Botánico und Mariposario', value: '≈ 25 Min. mit dem Auto' },
+        { label: 'Parque de la Vida', value: '≈ 10 Min. mit dem Auto' },
+        { label: 'Salento und Valle de Cocora', value: '≈ 55 Min. mit dem Auto' },
+      ],
+      cardsTitle: 'Was Familien am häufigsten fragen',
+      cards: [
+        { title: 'Preis pro Zimmer', text: 'Der Preis gilt pro Zimmer und nicht pro Person. Wir bestätigen Ihnen den Gesamtpreis schriftlich vor der Buchung – ohne überraschende Zusatzkosten.' },
+        { title: 'Minderjährige', text: 'Minderjährige übernachten mit ihren Eltern oder mit einem schriftlich bevollmächtigten Erwachsenen und werden mit ihrem Ausweisdokument registriert, wie es das kolumbianische Gesetz vorschreibt.' },
+        { title: 'Gruppen', text: 'Nennen Sie uns die Personenzahl und die Reisedaten: Wir stellen die Zimmeraufteilung zusammen und erstellen ein einziges Angebot für die ganze Gruppe.' },
+      ],
+      roomsTitle: 'Zimmer für drei, für fünf oder für die ganze Gruppe',
+      faqTitle: 'Fragen von Familien und Gruppen',
+      faq: [
+        { q: 'Wie viele Personen passen in ein Zimmer?', a: 'Das Zimmer Tafelrunde bietet Platz für bis zu 5 Gäste, das Zimmer Bruderschaft für bis zu 3. Für mehr Personen kombinieren wir mehrere Zimmer.' },
+        { q: 'Zahlen Kinder?', a: 'Der Preis gilt pro Zimmer, nicht pro Person: Für Kinder fällt kein Aufpreis an, solange die Höchstbelegung des Zimmers nicht überschritten wird.' },
+        { q: 'Gibt es Rabatt für Gruppen?', a: 'Wir senden Ihnen ein Angebot je nach Anzahl der Zimmer und Nächte. Ab {mediumFrom} Nächten gilt der Rabatt von {mediumPct} %. Schreiben Sie uns die Reisedaten und die Personenzahl.' },
+        { q: 'Welche Dokumente verlangen Sie für Minderjährige?', a: 'Das Ausweisdokument des Minderjährigen (Geburtsurkunde oder Kinderausweis) und das seiner Eltern. Reist er mit einem anderen Erwachsenen, zusätzlich eine schriftliche Vollmacht der Eltern.' },
+      ],
+      cta: 'Angebot für Ihre Familien- oder Gruppenreise anfordern',
+    },
+    business: {
+      nav: 'Firmen und Geschäftsreisen',
+      h1: 'Hotel für Unternehmen und Geschäftsreisen in Armenia',
+      lead: 'Privatzimmer mit WLAN und eigenem Bad im Zentrum von Armenia, elektronische Rechnung auf den Namen Ihres Unternehmens und Preise pro Nacht, pro Woche oder pro Monat für Ihre Mitarbeitenden.',
+      introTitle: 'Praktisch zum Arbeiten, einfach abzurechnen',
+      intro: [
+        'Im Zentrum von Armenia konzentrieren sich Banken, Notariate, Gerichte, Behörden und Geschäfte. Wenn Sie hier übernachten, erledigen Sie Ihre Termine zu Fuß und sind mit dem Taxi in wenigen Minuten im Norden der Stadt, bei den Kliniken, den Universitäten und im Kongresszentrum.',
+        'Unternehmen, die Mitarbeitende für Bauprojekte, Audits, Kundenbesuche, Schulungen oder Arbeitseinsätze nach Armenia entsenden, bieten wir einen Preis pro Nacht ab {fromNight}, {mediumPct} % Rabatt ab {mediumFrom} Nächten und einen Monatspreis ab {fromMonth} inklusive Nebenkosten. Wir stellen elektronische Rechnungen aus und senden Ihnen das Angebot schriftlich.',
+      ],
+      factsTitle: 'Nur Minuten vom Hotel entfernt',
+      facts: [
+        { label: 'Bankenviertel und Notariate im Zentrum', value: 'zu Fuß' },
+        { label: 'Kongresszentrum von Armenia', value: '≈ 12 Min. mit dem Auto' },
+        { label: 'Universität des Quindío', value: '≈ 12 Min. mit dem Auto' },
+        { label: 'Busbahnhof (Terminal de Transportes de Armenia)', value: '≈ 10 Min. mit dem Taxi' },
+        { label: 'Flughafen El Edén (AXM)', value: '≈ 25 Min. mit dem Taxi' },
+      ],
+      cardsTitle: 'Was eine Geschäftsreise braucht',
+      cards: [
+        { title: 'Elektronische Rechnung', text: 'Auf den Namen des Unternehmens oder der Person Ihrer Wahl. Fordern Sie sie bei der Buchung mit der Steuernummer (NIT) und den Rechnungsdaten an.' },
+        { title: 'WLAN und Arbeitsecke', text: 'Kostenloses WLAN in allen Zimmern. Wenn Sie Videocalls führen, fragen Sie uns nach dem Zimmer mit dem besten Empfang.' },
+        { title: 'Aufenthalte über Wochen oder Monate', text: 'Für lange Projekte: Monatspreis inklusive Nebenkosten, WLAN und Reinigung, ohne Bürgen und ohne Mietvertrag.' },
+      ],
+      roomsTitle: 'Zimmer für Ihr Team',
+      faqTitle: 'Fragen von Unternehmen',
+      faq: [
+        { q: 'Stellen Sie elektronische Rechnungen auf den Namen des Unternehmens aus?', a: 'Ja. Senden Sie uns bei der Buchung die Steuernummer (NIT), den Firmennamen und die E-Mail-Adresse für die Rechnungsstellung.' },
+        { q: 'Gibt es Preise für Unternehmen?', a: 'Ja. Unternehmen mit häufigen Reisen oder mit Mitarbeitenden auf Dienstreise senden wir ein Angebot je nach Anzahl der Nächte. Schreiben Sie uns per WhatsApp mit den Reisedaten.' },
+        { q: 'Kann ich mehrere Mitarbeitende unterbringen?', a: 'Ja. Wir haben {rooms} Zimmer: Wir teilen Einzelzimmer oder gemeinsam genutzte Zimmer zu und senden Ihnen ein einziges Angebot.' },
+        { q: 'Wie wird bezahlt?', a: 'Die Zahlungsmittel bestätigen wir bei der Buchung (Überweisung, digitale Zahlung oder Bargeld). Kurze und mittlere Aufenthalte werden mit einer Anzahlung von {deposit} % bestätigt.' },
+      ],
+      cta: 'Angebot für Ihr Unternehmen anfordern',
+    },
+  },
+
   legal: {
     h1: 'Richtlinien und Hausordnung',
     lead: 'Klare Regeln für einen entspannten Aufenthalt. Bei Fragen schreiben Sie uns gern.',
     updated: 'Zuletzt aktualisiert: {date}',
     toc: 'Auf dieser Seite',
     pendingData: '[Angabe folgt]',
+    idLabel: 'NIT/C.C.',
+    country: 'Kolumbien',
+    mailLabel: 'E-Mail',
+    writeEmail: 'Schreiben Sie uns an {email} oder per WhatsApp an {phone}.',
+    writeWa: 'Schreiben Sie uns per WhatsApp an {phone}.',
     sections: [
       {
         id: 'privacidad',
         title: 'Datenschutzerklärung und Datenverarbeitung',
         html: `<p>Diese Richtlinie gilt für die personenbezogenen Daten, die das Hotel Camelot Armenia (im Folgenden „Hotel Camelot“), eine Unterkunft in Armenia, Quindío, Kolumbien, erhebt. Sie entspricht dem Gesetz 1581 von 2012, dem Dekret 1074 von 2015 und den übrigen Vorschriften zum Schutz personenbezogener Daten.</p>
 <h3>Verantwortliche Stelle</h3>
-<p>{businessName} · NIT/C.C. {nit} · Armenia, Quindío, Kolumbien · E-Mail: {email} · WhatsApp: {phone}.</p>
+<p>{responsible}</p>
 <h3>Welche Daten wir verarbeiten</h3>
 <ul><li>Identifikations- und Kontaktdaten: Name, Personalausweis oder Reisepass, Staatsangehörigkeit, Telefonnummer und E-Mail-Adresse.</li><li>Buchungsdaten: Reisedaten, Anzahl der Gäste, Zimmer, Zahlungen und Rechnungsstellung.</li><li>Daten, die Sie uns freiwillig mitteilen, etwa Bedürfnisse im Hinblick auf Barrierefreiheit. Handelt es sich um sensible Daten, verarbeiten wir sie nur mit Ihrer ausdrücklichen Einwilligung und ausschließlich, um Sie zu betreuen.</li><li>Daten Minderjähriger: ausschließlich die für ihre Registrierung erforderlichen Daten, die von ihren Eltern oder gesetzlichen Vertretern übermittelt werden.</li></ul>
 <h3>Wofür wir sie verwenden</h3>
@@ -501,7 +762,7 @@ export default {
 <h3>Ihre Rechte</h3>
 <p>Sie können Ihre Daten einsehen, aktualisieren und berichtigen; einen Nachweis Ihrer Einwilligung verlangen; über die Verwendung Ihrer Daten informiert werden; Ihre Einwilligung widerrufen oder die Löschung verlangen, sofern keine gesetzliche Aufbewahrungspflicht besteht; kostenlos auf Ihre Daten zugreifen und bei der Superintendencia de Industria y Comercio (SIC) Beschwerde einlegen.</p>
 <h3>So machen Sie Ihre Rechte geltend</h3>
-<p>Schreiben Sie uns an {email} oder per WhatsApp. Anfragen beantworten wir innerhalb von höchstens 10 Werktagen (um weitere 5 verlängerbar) und Beschwerden innerhalb von höchstens 15 Werktagen (um weitere 8 verlängerbar), wie es das Gesetz 1581 von 2012 vorsieht.</p>
+<p>{writeUs} Anfragen beantworten wir innerhalb von höchstens 10 Werktagen (um weitere 5 verlängerbar) und Beschwerden innerhalb von höchstens 15 Werktagen (um weitere 8 verlängerbar), wie es das Gesetz 1581 von 2012 vorsieht.</p>
 <h3>Aufbewahrung und Sicherheit</h3>
 <p>Wir bewahren die Daten für die Dauer unserer Geschäftsbeziehung und so lange auf, wie es die tourismusrechtlichen, handelsrechtlichen und steuerlichen Vorschriften verlangen. Wir treffen angemessene Sicherheitsmaßnahmen, und nur Personen, die die Daten benötigen, haben Zugriff darauf.</p>
 <h3>Besucher aus der Europäischen Union, dem Vereinigten Königreich und Brasilien</h3>
@@ -510,12 +771,12 @@ export default {
       {
         id: 'cookies',
         title: 'Cookies und Datenschutz auf dieser Website',
-        html: `<ul><li><strong>Keine Tracking- oder Werbe-Cookies.</strong> Diese Website verwendet weder Analysedienste von Drittanbietern noch Social-Media-Pixel.</li><li>Wir speichern in Ihrem eigenen Browser (lokaler Speicher) nur Ihre Einstellungen: Sprache, hellen oder dunklen Modus, Währung und ob Sie den Datenschutzhinweis bereits gesehen haben. Sie können diese Angaben jederzeit in Ihrem Browser löschen.</li><li>Die OpenStreetMap-Karte wird nur geladen, wenn Sie auf „Karte laden“ klicken.</li><li>Wenn Sie uns per WhatsApp oder über Plattformen wie Airbnb schreiben, gelten zusätzlich die Richtlinien dieser Unternehmen.</li><li>Die Website wird bei GitHub Pages (GitHub, Inc., Vereinigte Staaten) gehostet; GitHub kann aus Sicherheitsgründen technische Daten wie die IP-Adresse protokollieren.</li></ul>`,
+        html: `<ul><li><strong>Keine Tracking- oder Werbe-Cookies.</strong> Diese Website verwendet weder Analysedienste von Drittanbietern noch Social-Media-Pixel.</li><li>Wir speichern in Ihrem eigenen Browser (lokaler Speicher) nur Ihre Einstellungen: Sprache, hellen oder dunklen Modus, Währung und ob Sie den Datenschutzhinweis bereits gesehen haben. Sie können diese Angaben jederzeit in Ihrem Browser löschen. Solange der Tab geöffnet ist, merken wir uns außerdem, über welche Suchmaschine, welches Netzwerk oder welche Kampagne Sie gekommen sind, um diesen Hinweis an die WhatsApp-Nachricht anzuhängen, die Sie selbst absenden; beim Schließen des Tabs wird er gelöscht.</li><li>Die OpenStreetMap-Karte wird nur geladen, wenn Sie auf „Karte laden“ klicken.</li><li>Wenn Sie uns per WhatsApp oder über Plattformen wie Airbnb schreiben, gelten zusätzlich die Richtlinien dieser Unternehmen.</li><li>Die Website wird bei GitHub Pages (GitHub, Inc., Vereinigte Staaten) gehostet; GitHub kann aus Sicherheitsgründen technische Daten wie die IP-Adresse protokollieren.</li></ul>`,
       },
       {
         id: 'terminos',
         title: 'Beherbergungsbedingungen',
-        html: `<ul><li><strong>Beherbergungsvertrag.</strong> Die schriftlich bestätigte Buchung begründet einen Beherbergungsvertrag nach kolumbianischem Recht (Código de Comercio und tourismusrechtliche Vorschriften). Die auf dieser Website angezeigten Preise sind Richtpreise, bis wir sie Ihnen schriftlich bestätigen.</li><li><strong>Bestätigung.</strong> Kurze und mittlere Aufenthalte werden mit einer Anzahlung von {deposit} % bestätigt, Langzeitaufenthalte mit dem ersten Monat und einer rückzahlbaren Kaution gemäß der unterzeichneten Beherbergungsvereinbarung.</li><li><strong>Registrierung.</strong> Jeder Gast legt bei der Ankunft ein gültiges Ausweisdokument (Cédula oder Reisepass) vor. Die Daten werden in der Tarjeta de Registro Hotelero erfasst und bei ausländischen Gästen an Migración Colombia gemeldet.</li><li><strong>Minderjährige.</strong> Sie werden nur in Begleitung ihrer Eltern oder eines schriftlich bevollmächtigten Erwachsenen beherbergt; dabei ist eine Geburtsurkunde oder ein anderes Dokument vorzulegen, das das Verwandtschaftsverhältnis belegt.</li><li><strong>Belegung.</strong> Jedes Zimmer hat eine Höchstbelegung. Besuch muss angemeldet und registriert werden; aus Sicherheitsgründen darf er nicht übernachten, ohne als Gast registriert zu sein.</li><li><strong>Zahlungen und Rechnung.</strong> Die Preise werden in kolumbianischen Pesos abgerechnet und enthalten die jeweils anfallenden Steuern. Wir stellen elektronische Rechnungen aus. Nicht in Kolumbien ansässige Ausländer können die im Estatuto Tributario (kolumbianisches Steuergesetzbuch) vorgesehene Mehrwertsteuerbefreiung (IVA) in Anspruch nehmen, sofern die Voraussetzungen erfüllt sind.</li><li><strong>Sorgfalt mit der Unterkunft.</strong> Der Gast haftet für Schäden, die er im Zimmer oder in den Gemeinschaftsbereichen verursacht. Wir empfehlen, keine Wertgegenstände offen liegen zu lassen.</li><li><strong>Hausrecht.</strong> Wir können die Beherbergung aus Sicherheitsgründen oder bei schwerwiegenden Verstößen gegen diese Regeln verweigern oder beenden – niemals jedoch aus diskriminierenden Gründen.</li><li><strong>Plattformen.</strong> Wenn Sie über Airbnb, Booking oder eine andere Plattform buchen, gelten zusätzlich deren Bedingungen und Stornierungsrichtlinien.</li><li><strong>Beschwerden und Reklamationen.</strong> Schreiben Sie uns, und wir antworten Ihnen innerhalb der gesetzlichen Fristen. Gemäß dem Gesetz 1480 von 2011 können Sie sich an die Superintendencia de Industria y Comercio wenden.</li></ul>`,
+        html: `<ul><li><strong>Beherbergungsvertrag.</strong> Die schriftlich bestätigte Buchung begründet einen Beherbergungsvertrag nach kolumbianischem Recht (Código de Comercio und tourismusrechtliche Vorschriften). Die auf dieser Website angezeigten Preise sind Richtpreise, bis wir sie Ihnen schriftlich bestätigen.</li><li><strong>Bestätigung.</strong> Kurze und mittlere Aufenthalte werden mit einer Anzahlung von {deposit} % bestätigt, Langzeitaufenthalte mit dem ersten Monat und einer rückzahlbaren Kaution gemäß der unterzeichneten Beherbergungsvereinbarung.</li><li><strong>Registrierung.</strong> Jeder Gast legt bei der Ankunft ein gültiges Ausweisdokument (Cédula oder Reisepass) vor. Die Daten werden in der Tarjeta de Registro Hotelero erfasst und bei ausländischen Gästen an Migración Colombia gemeldet.</li><li><strong>Minderjährige.</strong> Sie werden nur in Begleitung ihrer Eltern oder eines schriftlich bevollmächtigten Erwachsenen beherbergt; dabei ist eine Geburtsurkunde oder ein anderes Dokument vorzulegen, das das Verwandtschaftsverhältnis belegt.</li><li><strong>Belegung.</strong> Jedes Zimmer hat eine Höchstbelegung. Besuch muss angemeldet und registriert werden; aus Sicherheitsgründen darf er nicht übernachten, ohne als Gast registriert zu sein.</li><li><strong>Zahlungen und Rechnung.</strong> Die Preise werden in kolumbianischen Pesos abgerechnet und enthalten die jeweils anfallenden Steuern. Wir stellen elektronische Rechnungen aus. Nicht in Kolumbien ansässige Ausländer können die im geltenden Estatuto Tributario (kolumbianisches Steuergesetzbuch) vorgesehene Mehrwertsteuervergünstigung (IVA) in Anspruch nehmen, sofern die Voraussetzungen erfüllt sind.</li><li><strong>Sorgfalt mit der Unterkunft.</strong> Der Gast haftet für Schäden, die er im Zimmer oder in den Gemeinschaftsbereichen verursacht. Wir empfehlen, keine Wertgegenstände offen liegen zu lassen.</li><li><strong>Hausrecht.</strong> Wir können die Beherbergung aus Sicherheitsgründen oder bei schwerwiegenden Verstößen gegen diese Regeln verweigern oder beenden – niemals jedoch aus diskriminierenden Gründen.</li><li><strong>Plattformen.</strong> Wenn Sie über Airbnb, Booking oder eine andere Plattform buchen, gelten zusätzlich deren Bedingungen und Stornierungsrichtlinien.</li><li><strong>Beschwerden und Reklamationen.</strong> Schreiben Sie uns, und wir antworten Ihnen innerhalb der gesetzlichen Fristen. Gemäß dem Gesetz 1480 von 2011 können Sie sich an die Superintendencia de Industria y Comercio wenden.</li></ul>`,
       },
       {
         id: 'cancelacion',

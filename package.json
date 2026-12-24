@@ -7,8 +7,12 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/check-i18n.mjs"
+    "check": "node scripts/check-i18n.mjs",
+    "build": "node scripts/build.mjs && node scripts/check-site.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

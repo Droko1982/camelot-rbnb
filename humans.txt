@@ -3,6 +3,6 @@ Concepto y desarrollo: Dr. Mauricio Rodríguez Herrera
 Ubicación: Armenia, Quindío, Colombia
 
 /* SITE */
-Última actualización: 2026-12-18
+Última actualización: 2026-12-23
 Idiomas: es, en, fr, de, pt
 Estándares: HTML5, CSS3, JavaScript sin dependencias

@@ -19,6 +19,9 @@ export const SITE = {
   // Verificación de buscadores: pega aquí SOLO el código (el valor de content="...") que dan
   // Google Search Console y Bing Webmaster Tools al elegir «etiqueta HTML».
   verification: { google: '', bing: '' },
+  // Clave de IndexNow (Bing, Yandex, Seznam, Naver): el archivo <clave>.txt se genera solo.
+  // Después de publicar cambios:  npm run indexnow
+  indexNowKey: '72fcfe441fdc04a477c6dbd60b5a45b9',
 
   contact: {
     whatsapp: '573160592569',   // solo dígitos con indicativo (57 = Colombia)
@@ -30,6 +33,8 @@ export const SITE = {
     airbnbUrl: '',       // PENDIENTE · URL del anuncio cuando exista
     bookingUrl: '',      // opcional · URL en Booking.com
     googleMapsUrl: '',   // opcional · enlace "Cómo llegar" de Google Maps
+    googleReviewUrl: '', // opcional · enlace «Escribir una reseña» del Perfil de Empresa en Google (g.page/r/.../review)
+    tripadvisorUrl: '',  // opcional · URL de la ficha en Tripadvisor
   },
 
   legal: {
@@ -57,6 +62,9 @@ export const SITE = {
   quietTo: '07:00',
 
   // ---- Tarifas (COP). INDICATIVAS hasta que el dueño las confirme. ----------
+  // Fijadas el 23-dic-2026 para quedar por debajo de los hoteles económicos comparables del centro
+  // (doble con baño privado: 65.000–95.000 la noche en temporada baja; mes amoblado: 1,4–1,8 millones).
+  // Son por habitación, con impuestos incluidos y sin desayuno. Revisar cada temporada.
   pricesConfirmed: false,       // true = quita la etiqueta "tarifa indicativa"
   tiers: {
     mediumFrom: 7,              // noches desde las que aplica "estadía mediana"
@@ -66,16 +74,17 @@ export const SITE = {
   directBookingDiscount: 0,     // ej. 0.05 = 5 % por reservar directo (0 = no se muestra)
   depositShort: 0.3,            // anticipo para confirmar estadías cortas y medianas
   // Tasas de referencia para mostrar precios aproximados en otras monedas.
-  fx: { USD: 4000, EUR: 4400 },
+  fx: { USD: 3470, EUR: 3655 },
+  fxDate: '2026-12-23',         // fecha de esas tasas (se muestra junto a los valores en USD/EUR). Actualizar cada mes.
 
   // Fotos de habitaciones: true = muestra la etiqueta "imagen ilustrativa".
   photosIllustrative: true,
 
   rooms: [
-    { id: 'escudero',  img: 'room-escudero',  guests: 1, beds: { double: 1 }, night: 85000,  month: 1450000 },
-    { id: 'caballero', img: 'room-caballero', guests: 2, beds: { double: 1 }, night: 120000, month: 1850000 },
-    { id: 'hermandad', img: 'room-hermandad', guests: 3, beds: { double: 1, single: 1 }, night: 150000, month: 2200000 },
-    { id: 'mesa',      img: 'room-mesa',      guests: 5, beds: { double: 2, single: 1 }, night: 210000, month: 2900000 },
+    { id: 'escudero',  img: 'room-escudero',  guests: 1, beds: { double: 1 }, night: 60000,  month: 1100000 },
+    { id: 'caballero', img: 'room-caballero', guests: 2, beds: { double: 1 }, night: 75000,  month: 1350000 },
+    { id: 'hermandad', img: 'room-hermandad', guests: 3, beds: { double: 1, single: 1 }, night: 105000, month: 1750000 },
+    { id: 'mesa',      img: 'room-mesa',      guests: 5, beds: { double: 2, single: 1 }, night: 155000, month: 2400000 },
   ],
 
   // Servicios que se muestran. Quita los que no apliquen (ver PENDIENTES.md).
@@ -104,6 +113,21 @@ export const SITE = {
     { id: 'malls',      min: 10, mode: 'car' },
     { id: 'pereira',    min: 60, mode: 'car' },
   ],
+
+  // Páginas por intención de búsqueda (una por idioma). Los textos están en scripts/i18n/*.mjs → landings.
+  // img = foto de cabecera · rooms = habitaciones que se recomiendan · icons = íconos de las tres tarjetas.
+  landings: [
+    { id: 'terminal', img: 'hero-armenia',     rooms: ['escudero', 'caballero'], icons: ['clock', 'bus', 'pin'] },
+    { id: 'airport',  img: 'place-plaza',      rooms: ['escudero', 'caballero'], icons: ['plane', 'whatsapp', 'globe'] },
+    { id: 'cafepark', img: 'place-parquecafe', rooms: ['hermandad', 'mesa'],     icons: ['calendar', 'clock', 'compass'] },
+    { id: 'salento',  img: 'hero-cocora',      rooms: ['caballero', 'hermandad'], icons: ['bus', 'car', 'compass'] },
+    { id: 'families', img: 'room-mesa',        rooms: ['hermandad', 'mesa'],     icons: ['money', 'shield', 'users'] },
+    { id: 'business', img: 'room-detalle',     rooms: ['escudero', 'caballero'], icons: ['invoice', 'wifi', 'calendar'] },
+  ],
+
+  // Reseñas REALES de huéspedes (nunca inventadas). Mientras la lista esté vacía, la sección no se muestra.
+  // Ejemplo: { name: 'Laura G.', text: 'Muy limpio y central…', source: 'Google', date: '2027-01', lang: 'es' }
+  reviews: [],
 
   languages: ['es', 'en', 'fr', 'de', 'pt'],
   defaultLang: 'es',
